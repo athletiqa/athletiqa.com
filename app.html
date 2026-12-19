@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <title>Athletiqa app</title>
-<meta name="claude:search" content="Landing page for the free Athletiqa app: an evidence coach called IQ that grades how strong the science is behind fitness and nutrition advice, plus food, workout and progress tracking and a community chat. Shows the live app in a phone frame, compares the free app with the private club, and has a beta sign-up. Black luxury-gym website style with big uppercase type and pencil-sketch placeholders.">
+<meta name="claude:search" content="Athletiqa app page: the free tracker app for food, workouts, runs, progress and supplements, its community, beta sign-up, a free-versus-club comparison and FAQ. Club details live on the membership page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,17 +50,97 @@ nav .logo{font-size:15px}
 nav .links{display:flex;gap:4px 18px;flex:1}
 nav .links a{text-decoration:none;font-size:15.5px;padding:10px 0}
 nav .links a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 nav .cta{display:flex;align-items:center;gap:28px;margin-left:auto}
 nav .btn{min-height:48px;padding:12px 24px}
-#menu{display:none;background:none;border:1px solid #555;color:#fff;font:600 14px var(--sans);text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;cursor:pointer}
-@media(max-width:1020px){nav .links{display:none;position:absolute;top:72px;left:0;right:0;background:#000;flex-direction:column;padding:8px var(--pad) 24px;border-bottom:1px solid #1d1d1d}
-nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{display:block}nav .cta .u{display:none}}
-@media(max-width:520px){nav .btn{padding:10px 14px;font-size:13px}nav .wrap{gap:12px}nav .cta{gap:12px}}
+#menu{display:none;place-items:center;width:44px;height:44px;padding:0;margin-right:-10px;background:none;border:0;color:#fff;cursor:pointer}
+#menu .bars,#menu .bars::before,#menu .bars::after{display:block;width:22px;height:2px;background:currentColor;border-radius:1px;transition:transform .3s,background-color .2s}
+#menu .bars{position:relative}
+#menu .bars::before,#menu .bars::after{content:"";position:absolute;left:0}
+#menu .bars::before{top:-7px}#menu .bars::after{top:7px}
+nav.open #menu .bars{background-color:transparent}
+nav.open #menu .bars::before{transform:translateY(7px) rotate(45deg)}
+nav.open #menu .bars::after{transform:translateY(-7px) rotate(-45deg)}
+nav .links .m-apply{display:none}
+@media(max-width:1020px){nav .links .m-apply{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:56px;margin-top:auto;padding:14px 24px;border:1px solid #fff;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.05em}nav .links .m-apply:hover{background:#fff;color:#000;text-decoration:none}}
+@media(max-width:1020px){nav .links{display:none;position:fixed;inset:72px 0 0;z-index:40;background:#000;flex-direction:column;padding:16px var(--pad) calc(28px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #1d1d1d}
+nav.open .links{display:flex}nav .links a{font-size:30px;line-height:1.1;padding:16px 0;border-bottom:1px solid #1d1d1d}nav .links a:hover{text-decoration:none;color:var(--dim)}#menu{display:grid}nav .cta .u{display:none}}
+@media(max-width:520px){nav .btn{padding:10px 14px;font-size:13px;white-space:nowrap}nav .wrap{gap:12px}nav .cta{gap:10px}}
+@media(max-width:400px){nav .logo{font-size:13px;--ls:.24em}nav .btn{padding:10px 12px}#menu{margin-right:-6px}}
 
+html.nav-open{overflow:hidden}
+/* ---------- static app mockup (hero) ---------- */
+.mk-stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.mk-stage::before{content:"";position:absolute;inset:4% -12%;background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 70%);filter:blur(10px);pointer-events:none}
+.mk{position:relative;width:min(100%,340px,calc((100svh - 210px) * .464));aspect-ratio:9/19.4;padding:13px;border-radius:60px;container-type:inline-size;
+ background:linear-gradient(135deg,#f7f7f9 0%,#c4c6cb 16%,#eef0f2 34%,#a7a9ae 58%,#e9eaec 80%,#b5b7bc 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(0,0,0,.22),0 50px 110px -30px rgba(0,0,0,.95)}
+.mk::before,.mk::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#9c9ea3,#e4e5e8)}
+.mk::before{left:-3px;top:19%;height:7%;box-shadow:0 12cqw 0 #c3c5c9,0 25cqw 0 #c3c5c9}
+.mk::after{right:-3px;top:28%;height:13%;background:linear-gradient(270deg,#9c9ea3,#e4e5e8)}
+.mk-screen{position:relative;height:100%;border-radius:47px;overflow:hidden;background:#000;color:#fff;box-shadow:0 0 0 5px #000;font-size:3.95cqw;line-height:1.25;letter-spacing:-.01em;font-family:var(--sans)}
+.mk-screen svg{display:block}
+.mk-island{position:absolute;top:.75em;left:50%;transform:translateX(-50%);width:7.2em;height:2.05em;border-radius:1.2em;background:#000;z-index:4}
+.mk-status{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:3.5em;padding:.25em 2em 0 2.3em;font-weight:600;color:#0b0b0c}
+.mk-status .ic{display:flex;gap:.35em;align-items:center}
+.mk-hero{position:relative;height:49%;background:radial-gradient(90% 70% at 50% 38%,#fbfaf8,#e7e5e1 70%,#d9d6d1);overflow:hidden}
+.mk-hero img{position:absolute;left:50%;top:9%;width:112%;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply}
+.mk-hero img.photo{inset:0;width:100%;height:100%;transform:none;mix-blend-mode:normal;object-fit:cover;object-position:50% 38%}
+.mk-hero::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 64%,#000 90%)}
+.mk-row img{filter:brightness(.94)}
+.mk-top{position:absolute;top:3.6em;left:1em;right:1em;z-index:3;display:flex;gap:.55em}
+.mk-top span{width:2.55em;height:2.55em;border-radius:50%;display:grid;place-items:center;background:rgba(18,18,20,.5);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff}
+.mk-top span:first-child{margin-right:auto}
+.mk-top svg{width:1.3em;height:1.3em}
+.mk-title{position:absolute;left:1.2em;right:1.2em;bottom:.7em;z-index:2}
+.mk-title strong{display:block;font-size:1.85em;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.mk-title p{margin:.35em 0 .45em;color:#e6e6ea;font-size:.98em}
+.mk-meta{display:flex;align-items:center;gap:.4em;font-size:.72em;color:#c7c7cc;font-weight:500}
+.mk-meta i{font-style:normal;border:1px solid rgba(255,255,255,.45);border-radius:.3em;padding:0 .35em;font-size:.86em;line-height:1.45;letter-spacing:.02em}
+.mk-body{position:relative;margin-top:-1px;background:#000;padding:.5em 1.2em 0}
+.mk-cta{display:flex;align-items:center;justify-content:center;gap:.5em;height:3.1em;border-radius:2em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#ff7a3d;font-weight:600;font-size:1em}
+.mk-cta b{width:1.35em;height:1.35em;border-radius:50%;background:#ff7a3d;display:grid;place-items:center}
+.mk-cta b::before{content:"";border-left:.42em solid #000;border-top:.27em solid transparent;border-bottom:.27em solid transparent;margin-left:.1em}
+.mk-desc{position:relative;margin:.85em 0 1em;font-size:.8em;line-height:1.4;color:#98989f;max-height:2.8em;overflow:hidden}
+.mk-desc em{position:absolute;right:0;bottom:0;font-style:normal;font-weight:700;color:#fff;padding-left:2.5em;background:linear-gradient(90deg,transparent,#000 2em)}
+.mk-h{font-size:1.15em;font-weight:600;letter-spacing:-.02em;margin-bottom:.6em}
+.mk-row{display:flex;align-items:center;gap:.8em;margin-bottom:.6em}
+.mk-row img{flex:none;width:6.4em;height:4.3em;object-fit:cover;object-position:50% 40%;border-radius:.7em;background:#fff}
+.mk-row div{flex:1;min-width:0}
+.mk-row b{display:block;font-weight:600;font-size:.9em}
+.mk-row small{display:block;color:#98989f;font-size:.74em;margin-top:.15em}
+.mk-row svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-dock{position:absolute;left:.9em;right:.9em;bottom:1.5em;z-index:3;display:flex;gap:.5em}
+.mk-tabs,.mk-plus{background:rgba(44,44,48,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 30px -8px rgba(0,0,0,.7)}
+.mk-tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);padding:.3em;border-radius:2.2em;height:3.9em}
+.mk-tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;border-radius:1.9em;font-size:.6em;font-weight:600;color:#e5e5ea}
+.mk-tabs div svg{width:2.25em;height:2.25em}
+.mk-tabs .on{background:rgba(255,255,255,.1);color:#ff7a3d}
+.mk-plus{flex:none;width:3.9em;height:3.9em;border-radius:50%;display:grid;place-items:center;color:#fff}
+.mk-plus svg{width:1.5em;height:1.5em}
+.mk-home{position:absolute;bottom:.5em;left:50%;transform:translateX(-50%);width:9.2em;height:.3em;border-radius:1em;background:#fff;z-index:3}
+.mk-badge{display:inline-flex;align-items:center;gap:.35em;margin-bottom:.5em;font-size:.66em;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.35em .7em .35em .5em;border-radius:2em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mk-badge svg{width:1.25em;height:1.25em}
+.mk-iq{display:flex;align-items:center;gap:.75em;margin:.75em 0 1em;padding:.75em .8em;border-radius:1.1em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-iq .ic{flex:none;width:2.6em;height:2.6em;border-radius:.75em;display:grid;place-items:center;font-weight:700;font-size:.9em;background:linear-gradient(145deg,#2c2c30,#0c0c0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mk-iq div{flex:1;min-width:0}
+.mk-iq b{display:block;font-weight:600;font-size:.86em}
+.mk-iq small{display:block;color:#98989f;font-size:.74em;margin-top:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-grade{display:inline-flex;align-items:center;gap:.3em;margin-top:.35em;font-size:.62em;font-weight:700;letter-spacing:.1em;color:#ff7a3d}
+.mk-grade i{width:.55em;height:.55em;border-radius:50%;border:1px solid #ff7a3d}
+.mk-grade i.f{background:#ff7a3d}
+.mk-iq>svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-tile{flex:none;width:6.4em;height:4.3em;border-radius:.7em;display:grid;place-items:center;background:linear-gradient(145deg,#2a2a2e,#111113);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#ff7a3d}
+.mk-tile svg{width:1.7em!important;height:1.7em!important;transform:none!important;color:#ff7a3d!important}
+.mk-row small em{font-style:normal;color:#ff7a3d}
+.hero2 .prev{margin-top:18px}
+@media(max-width:1080px){.mk{width:min(100%,340px)}}
 /* pencil placeholders */
 .ph{margin:0;position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;aspect-ratio:4/3}
 .ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph path{vector-effect:non-scaling-stroke}
+.ph.photo{background:#1a1a1a}
+.ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;line-height:1.3;color:var(--lead);background:rgba(227,224,218,.88);padding:4px 7px;border:1px solid rgba(42,41,39,.35);max-width:calc(100% - 20px)}
 
 /* hero */
@@ -79,11 +164,21 @@ nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{di
 @media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.cards article{border-right:1px solid var(--line)}}
 
 /* experiences */
-.exp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 64px}
-.exp ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
-.exp li{border-left:1px solid #444;padding:4px 0 4px 26px;margin-bottom:12px;break-inside:avoid;color:var(--soft);font-size:17px}
+.exp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;align-items:end;margin-bottom:40px}
+.exp .grid p{font-size:19px}
+.exp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.stiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stile{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);transition:border-color .3s}
+.stile:hover{border-color:#8d8d8d}
+.stile .ph{aspect-ratio:4/5}
+.stile h3{padding:20px 18px 8px;font-size:26px}
+.stile p{padding:0 18px;font-size:15.5px;margin:0 0 16px;flex:1}
+.stile .u{padding:0 18px 20px;text-decoration:underline}
+.stile:hover .u{text-decoration-thickness:2px}
+.exp .also{margin-top:28px}
 @media(max-width:760px){.exp .grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.exp ul{columns:1}}
+@media(max-width:960px){.stiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stiles{grid-template-columns:minmax(0,1fr)}.stile .ph{aspect-ratio:4/3}}
 
 /* IQ */
 .iq .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 72px;align-items:center}
@@ -108,8 +203,6 @@ nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{di
 .soon{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border:1px solid #555;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
 .device{position:sticky;top:96px;background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 1px #2a2a2a,0 30px 80px rgba(255,255,255,.04)}
 .device .notch{width:110px;height:26px;border-radius:14px;background:#000;margin:0 auto 10px}
-#app-live{height:min(760px,78vh);border-radius:38px;overflow:hidden}
-#app-live a{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1a1a1a;color:#fff;font-size:16px}
 .apps .note{margin-top:14px;text-align:center}
 @media(max-width:900px){.apps .grid{grid-template-columns:minmax(0,1fr)}.device{position:static;max-width:420px;margin-inline:auto;width:100%}}
 @media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr)}}
@@ -198,14 +291,17 @@ footer .legal a{text-decoration:none}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
 section h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}}}
+
 </style>
 <style>
 /* app page */
 .hero2 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,400px);gap:48px 80px;align-items:center}
+.hero2 .grid>div:first-child{container-type:inline-size}
+.hero2 h1{font-size:clamp(34px,11.2cqw,76px)}
 .hero2 .lede{font-size:20px;margin:28px 0 32px;max-width:34em}
 .hero2 .acts{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
 .kicker{display:inline-block;font-family:var(--mono);font-size:12.5px;color:#000;background:#fff;padding:5px 9px;margin-bottom:22px}
-@media(max-width:900px){.hero2 .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px){.hero2 .grid{grid-template-columns:minmax(0,1fr)}}
 .device{background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 1px #2a2a2a}
 .device .notch{width:110px;height:26px;border-radius:14px;background:#000;margin:0 auto 10px}
 .screen{border-radius:38px;background:#0d0d0d;min-height:640px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.45}
@@ -230,10 +326,11 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 .feat li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .feat li b{font-weight:400;text-transform:uppercase;font-size:17px}
 .feat li span{color:var(--soft);font-size:15.5px}
-#app-live{height:min(760px,78vh);border-radius:38px;overflow:hidden}
-#app-live a{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1a1a1a;color:#fff;font-size:16px}
 .feat2 .device{position:sticky;top:96px}
 .hero2 .device{position:static}
+.iqm .grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px 80px;align-items:center}
+.iqm .device{position:static}
+@media(max-width:900px){.iqm .grid{grid-template-columns:minmax(0,1fr)}.iqm .grid>div:first-child{order:2}}
 @media(max-width:900px){.feat2 .grid{grid-template-columns:minmax(0,1fr)}.feat2 .device{position:static;max-width:420px;margin-inline:auto;width:100%}}
 @media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr)}}
 .comm .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
@@ -267,121 +364,169 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 .faq details[open] summary::after{content:"–"}
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{max-width:62ch}
+.club-intro{border-top:1px solid #1d1d1d}
+.club-intro .kicker{margin-bottom:22px}
+
+/* ---------- phone fixes ---------- */
+html{overflow-x:clip}
+@media(max-width:600px){
+ .u{display:inline-block;padding-block:12px;margin-block:-12px}
+ .stile .u{margin-block:0;padding-block:0 20px}
+ nav .logo{padding-block:14px}
+ footer li a{padding:11px 0}
+ footer .legal a{display:inline-block;padding:10px 0}
+}
+@media(max-width:600px){
+ .cards,.stiles,.trio{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .cards::-webkit-scrollbar,.stiles::-webkit-scrollbar,.trio::-webkit-scrollbar{display:none}
+ .cards>*,.stiles>*,.trio>*{scroll-snap-align:start}
+ .cards article{border:1px solid var(--line)}
+ .cards .ph{aspect-ratio:4/3}
+ .trio .ph{aspect-ratio:4/3}
+}
+@media(max-width:700px){.mk-stage::before{inset:4% 0}}
+@media(max-width:600px){
+ .vs table,.vs thead,.vs tbody{display:block}
+ .vs tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+ .vs th:first-child{display:none}
+ .vs th{padding:16px 0 14px;font-size:22px}
+ .vs td{padding:4px 0 14px;border-top:0}
+ .vs td:first-child{grid-column:1/-1;padding:14px 0 6px;border-top:1px solid var(--line);font-size:14px;letter-spacing:.02em}
+ .vs .cta td:first-child{display:none}
+ .vs .cta td{padding-top:20px;border-top:1px solid var(--line)}
+ .vs .cta .btn{width:100%;padding:12px 6px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="aq-today" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h8M18 9.5V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-train" viewBox="0 0 24 24"><path d="M7 7.5v9M17 7.5v9M4 10v4M20 10v4M7 12h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-progress" viewBox="0 0 24 24"><path d="M4 20h16M5 15.5l4-4 3 3 6.5-6.5M15 8h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-profile" viewBox="0 0 24 24"><path d="M8.5 8a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-calories" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.5 1.5-3.5 2.5-6 1 2 2 2.6 3 2.6 0-2.6-.8-4.6 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-protein" viewBox="0 0 24 24"><path d="M12 3.5c3.4 0 6.5 5.2 6.5 9.7a6.5 6.5 0 0 1-13 0c0-4.5 3.1-9.7 6.5-9.7zM10 14.5a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-carbs" viewBox="0 0 24 24"><path d="M12 21V9M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 13c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 9c-2 0-3-1.5-3-3.5 2 0 3 1.5 3 3.5zM12 9c2 0 3-1.5 3-3.5-2 0-3 1.5-3 3.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-fat" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-run" viewBox="0 0 24 24"><path d="M13.7 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M13 8l-1.5 6M13 8l3.5 3 2.5.5M13 8l-3.5 1.5L7 8.5M11.5 14l3.5 2.5.5 4.5M11.5 14l-2 3-3.5 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-streak" viewBox="0 0 24 24"><path d="M13 3L6 13.5h5L10 21l7-10.5h-5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-supplements" viewBox="0 0 24 24"><path d="M8 12V7a4 4 0 0 1 8 0v10a4 4 0 0 1-8 0zM8 12h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-more" viewBox="0 0 24 24"><path d="M5.5 12h0M12 12h0M18.5 12h0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-club" viewBox="0 0 24 24"><path d="M6 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3.5 19.5a5.5 5.5 0 0 1 11 0M14.0 9.5a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M15.5 14.6a4.5 4.5 0 0 1 5.5 4.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-evidence" viewBox="0 0 24 24"><path d="M5 17v-1.5M9.5 17v-4M14 17v-6.5M18.5 17V7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 2.2-1.2 4.2-2.7 5.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-lock" viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3M19 16v-3.5A1.5 1.5 0 0 0 17.5 11h-11A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21H15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-a" viewBox="0 0 24 24"><path d="M13.6 17.5H12A5.55 5.8 0 0 1 6.45 11.7A5.52 5.52 0 0 1 17.5 11.7V17.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="pn" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>
 
 <nav id="nav"><div class="wrap">
-<a class="logo" href="#top" aria-label="Athletiqa app home">Athleti<span class="q"></span><span class="end">a</span></a>
+<a class="logo" href="index.html" aria-label="Athletiqa home">Athleti<span class="q"></span><span class="end">a</span></a>
 <div class="links" id="links">
-<a href="#iq">IQ</a><a href="#features">Features</a><a href="#community">Community</a><a href="#club">Free vs Club</a><a href="#faq">FAQ</a>
+<a href="member-benefits.html">Membership</a><a href="app.html" aria-current="page">App</a><a href="#faq">FAQ</a><a class="m-apply" href="get-app.html">Get the free app</a>
 </div>
-<div class="cta"><a class="btn" href="#beta">Join the beta</a><a class="u" href="https://claude.ai/artifact/GhudBNwkSTwWBgQ8QzpD2b">The Club</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div>
+<div class="cta"><a class="btn" href="join.html">Apply to join</a><a class="u" href="get-app.html">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button></div>
 </div></nav>
-
 <main id="top">
 <section class="hero2"><div class="wrap grid">
 <div>
-<span class="kicker">Free app · beta</span>
-<h1>Ask anything.<br>See how strong<br>the evidence is.</h1>
-<p class="lede">Athletiqa is a free app for training, nutrition, recovery and longevity. Its coach, IQ, answers your questions and grades every answer, from scientific consensus down to anecdotal. No hype, no miracle protocols.</p>
-<div class="acts"><a class="btn" href="#beta">Join the beta</a><a class="u" href="#features">See what's in it</a></div>
+<span class="kicker">The free app · beta</span>
+<h1>Track it all.<br>Free for<br>everyone.</h1>
+<p class="lede">Food, workouts, runs, progress and supplements in one app, plus a community that shares the evidence. Club members also get IQ and the Club tab.</p>
+<div class="acts"><a class="btn" href="get-app.html">Get the free app</a><a class="u" href="member-benefits.html">Or see the club</a></div>
 </div>
 <div>
-<div class="device" role="img" aria-label="Preview of the IQ coach answering a creatine question with a Strong evidence grade"><div class="notch"></div>
-<div class="screen">
-<div class="bar"><span class="logo">Athleti<span class="q"></span><span class="end">a</span></span><span>IQ coach</span></div>
-<div class="bub">I'm 42. Is creatine worth taking?</div>
-<div class="ans">
-<span class="chip" id="chip"></span>
-<p>Yes, if you lift. Alongside resistance training, creatine adds strength and lean mass in older adults across many trials.</p>
-<div><small>WHAT TO DO</small><p>3–5 g a day, any time. No loading phase needed.</p></div>
-<div><small>CHECK FIRST</small><p>Talk to your doctor if you have kidney disease.</p></div>
+<div class="mk-stage">
+<div class="mk" role="img" aria-label="The Athletiqa app's members-only Club tab: a Saturday Long Run to reserve, Ask IQ with a Strong evidence grade, and this week's club events">
+<div class="mk-screen" aria-hidden="true">
+<div class="mk-island"></div>
+<div class="mk-status"><span>9:41</span><span class="ic">
+<svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+<svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.6l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM2.6 5.6l1.4 1.6a5.4 5.4 0 0 1 7 0l1.4-1.6a7.5 7.5 0 0 0-9.8 0zM0 2.7l1.4 1.6a9.4 9.4 0 0 1 12.2 0L15 2.7a11.5 11.5 0 0 0-15 0z" fill="currentColor"/></svg>
+<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.7" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="mk-top"><span><svg><use href="#aq-back"/></svg></span><span><svg><use href="#aq-more"/></svg></span></div>
+<div class="mk-hero"><img class="photo" src="photos/23-saturday-long-run.jpg" alt="">
+<div class="mk-title"><span class="mk-badge"><svg><use href="#aq-lock"/></svg>MEMBERS</span><strong>Saturday Long Run</strong><p>Easy pace along the lakeshore, then coffee</p><div class="mk-meta">Sat, Dec 19 · 7:00 AM <i>10 KM</i><i>ALL PACES</i></div></div>
 </div>
-<div class="bub">What about cold plunges after lifting?</div>
-<div class="ans"><span class="chip" id="chip2"></span><p>They ease soreness, but straight after lifting they may blunt muscle gains. Plunge on rest days, or wait a few hours.</p></div>
-<div class="input">Ask IQ anything…</div>
-</div></div>
-<p class="prev">Design preview. IQ is coming to the app; beta members try it first.</p>
+<div class="mk-body">
+<div class="mk-cta"><b></b>Reserve your spot</div>
+<div class="mk-iq"><span class="ic">IQ</span><div><b>Ask IQ</b><small>Is creatine worth taking after 40?</small><span class="mk-grade"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i>STRONG</span></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-h">This week at the club</div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-heart"/></svg></span><div><b>Sauna &amp; Cold Plunge</b><small>Sun, Dec 20 · Partner venue</small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><img src="img/exercises/squat.webp" alt=""><div><b>Strength Clinic</b><small>Tue, Dec 22 · <em>4 spots left</em></small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-evidence"/></svg></span><div><b>Lab Night: Sleep</b><small>Wed, Dec 23 · 7:00 PM</small></div><svg><use href="#aq-back"/></svg></div>
+</div>
+<div class="mk-dock">
+<div class="mk-tabs">
+<div><svg><use href="#aq-today"/></svg>Today</div>
+<div><svg><use href="#aq-train"/></svg>Train</div>
+<div class="on"><svg><use href="#aq-club"/></svg>Club</div>
+<div><svg><use href="#aq-profile"/></svg>Profile</div>
+</div>
+<div class="mk-plus"><svg><use href="#aq-add"/></svg></div>
+</div>
+<div class="mk-home"></div>
+</div>
+</div>
+</div>
+<p class="prev">Design preview of the Club tab, for members.</p>
 </div>
 </div></section>
 
-<section id="iq"><div class="wrap">
+<section class="ben" id="features"><div class="wrap">
 <div class="rule"></div>
-<h2>Every answer<br>is graded</h2>
-<p style="margin-top:24px;max-width:40em;font-size:19px">Most fitness advice never says how sure anyone is. IQ always does, so you can tell what's settled from what's still a guess.</p>
-<div class="scale" id="scale"></div>
-<p class="note" style="margin-top:16px">Example answers to show the grading. IQ's grades will be reviewed by qualified advisors before launch.</p>
-</div></section>
-
-<section class="feat2" id="features"><div class="wrap">
-<div class="rule"></div>
-<div class="grid">
-<div>
-<h2>Everything<br>you track,<br>in one place</h2>
-<p style="margin-top:24px;font-size:19px">Free, and live now in the beta. Try it on the right.</p>
-<ul class="feat">
-<li><b>Food log</b><span>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</span></li>
-<li><b>Workouts</b><span>Strength sessions with an illustrated library of 451 exercises, plus runs and other cardio.</span></li>
-<li><b>Progress</b><span>Weight against your goal, body composition scans and a streak for days logged.</span></li>
-<li><b>Supplements</b><span>Track what you take and when.</span></li>
-<li><b>Community</b><span>Channels for launch news, training, running and nutrition.</span></li>
-</ul>
+<div class="head">
+<h2>What's in<br>the app</h2>
+<div><p>Everything you do for your health, logged in seconds and kept in one place.</p></div>
 </div>
-<div>
-<div class="device"><div class="notch"></div>
-<div id="app-live" title="Athletiqa app"><a href="https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps">Open the Athletiqa app</a></div>
-</div>
-<p class="prev">The live app. View only here: open it to log your own data.</p>
-</div>
+<div class="cards">
+<article><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="A meal being photographed for the food log, top view" loading="lazy"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
+<article><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Lifting session, rack and bench" loading="lazy"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
+<article><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="A run along the lakeshore" loading="lazy"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
+<article><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Body composition scan" loading="lazy"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
+<article><figure class="ph photo"><img src="photos/08-supplements.jpg" alt="Supplements checklist on a phone" loading="lazy"></figure><h3>Supplements</h3><p>List what you take, then tick each one off as you go.</p></article>
+<article><figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members chatting after a session" loading="lazy"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
 </div>
 </div></section>
 
 <section class="comm" id="community"><div class="wrap">
 <div class="rule"></div>
 <div class="grid">
-<figure class="ph" data-s="guests" data-k="Image" data-n="Members talking after a Saturday run, coffee in hand"></figure>
+<figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members talking after a Saturday run, coffee in hand" loading="lazy"></figure>
 <div>
 <h2>Train with<br>people who<br>read the studies</h2>
 <p style="margin-top:24px;font-size:19px">The community is where launch news lands first, coaches answer questions, and people share what's working, with the evidence attached.</p>
 <div class="chans"><span># announcements</span><span># general</span><span># training</span><span># running</span><span># nutrition</span></div>
+<p style="margin:28px 0 0">Prefer to meet in person? Club members run, lift and recover together across Toronto. <a class="u" href="index.html">See the events</a></p>
 </div>
 </div>
 </div></section>
 
-<section id="club"><div class="wrap">
+<section id="compare"><div class="wrap">
 <div class="rule"></div>
 <h2>Free for everyone.<br>Better with the club.</h2>
 <p style="margin-top:24px;font-size:19px;max-width:40em">The app is yours to keep, free. When you want coaching, testing and a room full of people who train like you do, apply to the club.</p>
 <div class="vs scroll"><table>
 <thead><tr><th></th><th>The app<small>Free, for everyone</small></th><th>The Club<small>Private, by application, Toronto</small></th></tr></thead>
 <tbody id="vs"></tbody>
-<tbody><tr class="cta"><td></td><td><a class="btn" href="#beta">Join the beta</a></td><td><a class="btn" href="https://claude.ai/artifact/GhudBNwkSTwWBgQ8QzpD2b#apply">Apply to the club</a></td></tr></tbody>
+<tbody><tr class="cta"><td></td><td><a class="btn" href="get-app.html">Join the beta</a></td><td><a class="btn" href="join.html">Apply to the club</a></td></tr></tbody>
 </table></div>
 <p class="note" style="margin-top:16px">Draft comparison for review. Club benefits are not a live offer yet.</p>
-</div></section>
-
-<section class="beta" id="beta"><div class="wrap grid">
-<div><h2>Get in<br>early</h2></div>
-<div>
-<p style="font-size:19px">Beta members get the app first, then IQ as soon as it's ready. Coming to the App Store after the beta.</p>
-<form id="bform" novalidate>
-<div class="row2"><input id="bem" name="bem" type="email" placeholder="Email" autocomplete="email" required aria-label="Email"><button class="btn" type="submit">Join the beta</button></div>
-</form>
-<p class="small">Prototype: sign-ups aren't sent anywhere yet.</p>
-<div id="bdone" role="status"><b>You're on the list.</b> In the live site, beta invites would go to this address.</div>
-</div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
 <div class="rule"></div>
 <h2 style="margin-bottom:32px">Questions</h2>
-<details><summary>Is the app really free?</summary><p>Yes. The app and IQ are free for everyone. The club is a separate, paid membership that you apply to.</p></details>
+<details><summary>Is the app really free?</summary><p>Yes. The tracker and community are free for everyone. IQ, the evidence coach, comes with club membership, which you apply to.</p></details>
 <details><summary>Does IQ give medical advice?</summary><p>No. IQ explains what the research says and how strong it is. It doesn't diagnose or treat anything. When a question touches a health condition, it tells you to check with your doctor.</p></details>
 <details><summary>How does IQ decide a grade?</summary><p>By the kind and amount of evidence: agreement among major scientific bodies and meta-analyses at the top, then randomized trials, then smaller or early studies, then personal reports. Qualified advisors will review the grading before launch.</p></details>
+<details><summary>How do I join the club?</summary><p>Apply below. The membership team reviews every application, invites you to a short conversation and a guest night, and replies within two weeks.</p></details>
 <details><summary>Do I need to live in Toronto?</summary><p>Not for the app. The club and its events are in Toronto.</p></details>
 <details><summary>When is it on the App Store?</summary><p>After the beta. Join the beta to get it first.</p></details>
 </div></section>
@@ -390,8 +535,8 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <footer><div class="wrap">
 <div class="cols">
 <div class="tag">The home of<br>honest science.</div>
-<div><h4>App</h4><ul><li><a href="#iq">IQ coach</a></li><li><a href="#features">Features</a></li><li><a href="#community">Community</a></li><li><a href="#beta">Join the beta</a></li></ul></div>
-<div><h4>Club</h4><ul><li><a href="https://claude.ai/artifact/GhudBNwkSTwWBgQ8QzpD2b">Member benefits</a></li><li><a href="https://claude.ai/artifact/GhudBNwkSTwWBgQ8QzpD2b#experiences">Events</a></li><li><a href="https://claude.ai/artifact/GhudBNwkSTwWBgQ8QzpD2b#apply">Apply</a></li></ul></div>
+<div><h4>App</h4><ul><li><a href="#features">Free app</a></li><li><a href="#community">App community</a></li><li><a href="get-app.html">Join the beta</a></li></ul></div>
+<div><h4>Club</h4><ul><li><a href="member-benefits.html#benefits">Member benefits</a></li><li><a href="member-benefits.html#iq">IQ coach</a></li><li><a href="index.html">Events</a></li><li><a href="member-benefits.html#spaces">Spaces</a></li><li><a href="join.html">Apply to join</a></li></ul></div>
 <div><h4>Social</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">Strava</a></li><li><a href="#top">LinkedIn</a></li></ul></div>
 </div>
 <div class="legal"><a href="#top">Privacy policy</a><a href="#top">Health data policy</a><a href="#top">Terms and conditions</a><span style="margin-left:auto">Toronto, Canada</span></div>
@@ -499,22 +644,17 @@ document.querySelectorAll('.ph').forEach(el=>{
 
 const dots=n=>'<span class="dots">'+[1,2,3,4,5].map(i=>`<i${i<=n?' class="f"':''}></i>`).join('')+'</span>';
 const G=[['Consensus',5,'Major scientific bodies and meta-analyses agree.','Do adults need 7 or more hours of sleep?'],['Strong',4,'Many well-run trials in people point the same way.','How much protein do I need to build muscle?'],['Moderate',3,'Some good trials; results mixed or limited.','Do I have to train to failure to grow?'],['Preliminary',2,'Early signals: small studies, animal work.','Is zone 2 best for mitochondria?'],['Anecdotal',1,'People report it; nobody has tested it properly.','Do daily cold plunges extend lifespan?']];
-document.getElementById('scale').innerHTML=G.map(g=>`<div class="row"><b>${g[0]}${dots(g[1])}</b><span>${g[2]}</span><q>${g[3]}</q></div>`).join('');
-document.getElementById('chip').innerHTML=dots(4)+'Strong evidence';
-document.getElementById('chip2').innerHTML=dots(3)+'Moderate evidence';
-const V=[['IQ evidence coach','Free','With your test results in context'],['Food, workouts, progress','Free','Included'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply, then join']];
+const V=[['Tracker: food, workouts, runs, progress, supplements','Free','Included'],['IQ evidence coach','—','Members only, using your data'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply, then join']];
 document.getElementById('vs').innerHTML=V.map(r=>`<tr><td>${r[0]}</td><td${r[1]==='—'?' class="no"':''}>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const nav=document.getElementById('nav'),mb=document.getElementById('menu');
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.getElementById('links').addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
-const bf=document.getElementById('bform'),be=document.getElementById('bem');
-bf.addEventListener('submit',e=>{e.preventDefault();if(!be.checkValidity()){be.focus();be.style.borderColor='#b00020';return}be.style.borderColor='';document.getElementById('bdone').classList.add('on');bf.reset()});
+const setNav=o=>{nav.classList.toggle('open',o);document.documentElement.classList.toggle('nav-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
+matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
+
 }
-</script>
-<script type="module">
-const el=document.getElementById('app-live');
-try{const embed=await self.claude?.use?.('embed');await embed?.render?.(el,{server:'Artifacts',tool:'render_artifact',input:{slug:'https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps'},editable:false,theme:'dark'})}catch(e){}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

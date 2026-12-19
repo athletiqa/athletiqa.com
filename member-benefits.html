@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <title>Athletiqa member benefits</title>
-<meta name="claude:search" content="Member benefits page for Athletiqa, a private application-based wellness club in Toronto. Lists new member benefits, member experiences, a start-free-then-apply section with the Athletiqa app shown live in a phone frame, the IQ evidence coach, recovery, spaces and membership enhancements, and ends with an application form. Black luxury-gym website layout with big uppercase type and pencil-sketch placeholders where photos and video will go.">
+<meta name="claude:search" content="Member benefits page for Athletiqa, a private application-based members club in Toronto. Lists new member benefits, member experiences, a start-free-then-apply section with the Athletiqa app shown live in a phone frame, the IQ evidence coach, recovery, spaces and membership enhancements, and ends with an application form. Black luxury-gym website layout with big uppercase type and pencil-sketch placeholders where photos and video will go.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,12 +50,25 @@ nav .logo{font-size:15px}
 nav .links{display:flex;gap:4px 18px;flex:1}
 nav .links a{text-decoration:none;font-size:15.5px;padding:10px 0}
 nav .links a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .links a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 nav .cta{display:flex;align-items:center;gap:28px;margin-left:auto}
 nav .btn{min-height:48px;padding:12px 24px}
-#menu{display:none;background:none;border:1px solid #555;color:#fff;font:600 14px var(--sans);text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;cursor:pointer}
-@media(max-width:1020px){nav .links{display:none;position:absolute;top:72px;left:0;right:0;background:#000;flex-direction:column;padding:8px var(--pad) 24px;border-bottom:1px solid #1d1d1d}
-nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{display:block}nav .cta .u{display:none}}
-@media(max-width:520px){nav .btn{padding:10px 14px;font-size:13px}nav .wrap{gap:12px}nav .cta{gap:12px}}
+#menu{display:none;place-items:center;width:44px;height:44px;padding:0;margin-right:-10px;background:none;border:0;color:#fff;cursor:pointer}
+#menu .bars,#menu .bars::before,#menu .bars::after{display:block;width:22px;height:2px;background:currentColor;border-radius:1px;transition:transform .3s,background-color .2s}
+#menu .bars{position:relative}
+#menu .bars::before,#menu .bars::after{content:"";position:absolute;left:0}
+#menu .bars::before{top:-7px}#menu .bars::after{top:7px}
+nav.open #menu .bars{background-color:transparent}
+nav.open #menu .bars::before{transform:translateY(7px) rotate(45deg)}
+nav.open #menu .bars::after{transform:translateY(-7px) rotate(-45deg)}
+nav .links .m-apply{display:none}
+@media(max-width:1020px){nav .links .m-apply{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:56px;margin-top:auto;padding:14px 24px;border:1px solid #fff;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.05em}nav .links .m-apply:hover{background:#fff;color:#000;text-decoration:none}}
+@media(max-width:1020px){nav .links{display:none;position:fixed;inset:72px 0 0;z-index:40;background:#000;flex-direction:column;padding:16px var(--pad) calc(28px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #1d1d1d}
+nav.open .links{display:flex}nav .links a{font-size:30px;line-height:1.1;padding:16px 0;border-bottom:1px solid #1d1d1d}nav .links a:hover{text-decoration:none;color:var(--dim)}#menu{display:grid}nav .cta .u{display:none}}
+@media(max-width:520px){nav .btn{padding:10px 14px;font-size:13px;white-space:nowrap}nav .wrap{gap:12px}nav .cta{gap:10px}}
+@media(max-width:400px){nav .logo{font-size:13px;--ls:.24em}nav .btn{padding:10px 12px}#menu{margin-right:-6px}}
+
+html.nav-open{overflow:hidden}
 
 /* pencil placeholders */
 .ph{margin:0;position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;aspect-ratio:4/3}
@@ -276,6 +294,27 @@ footer .legal a{text-decoration:none}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
 section h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}}}
+
+
+/* ---------- phone fixes ---------- */
+html{overflow-x:clip}
+@media(max-width:600px){
+ .u{display:inline-block;padding-block:12px;margin-block:-12px}
+ nav .logo{padding-block:14px}
+ footer li a{padding:11px 0}
+ footer .legal a{display:inline-block;padding:10px 0}
+}
+@media(max-width:600px){
+ .cards,.stiles,.trio{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .cards::-webkit-scrollbar,.stiles::-webkit-scrollbar,.trio::-webkit-scrollbar{display:none}
+ .cards>*,.stiles>*,.trio>*{scroll-snap-align:start}
+ .cards article{border:1px solid var(--line)}
+ .cards .ph{aspect-ratio:4/3}
+ .trio .ph{aspect-ratio:4/3}
+}
+@media(max-width:700px){.mk-stage::before{inset:4% 0}}
+@media(max-width:520px){nav .btn{white-space:nowrap}}
+@media(max-width:420px){nav .logo{font-size:13px;--ls:.24em}nav .btn{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -284,11 +323,11 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 </defs></svg>
 
 <nav id="nav"><div class="wrap">
-<a class="logo" href="#top" aria-label="Athletiqa home">Athleti<span class="q"></span><span class="end">a</span></a>
+<a class="logo" href="index.html" aria-label="Athletiqa home">Athleti<span class="q"></span><span class="end">a</span></a>
 <div class="links" id="links">
-<a href="#benefits">The Club</a><a href="#experiences">Events</a><a href="#apps">Apps</a><a href="#iq">IQ Coach</a><a href="#recovery">Recovery</a><a href="#spaces">Spaces</a><a href="#enhance">Membership</a>
+<a href="member-benefits.html" aria-current="page">Membership</a><a href="app.html">App</a><a href="app.html#faq">FAQ</a><a class="m-apply" href="get-app.html">Get the free app</a>
 </div>
-<div class="cta"><a class="btn" href="#apply">Apply to join</a><a class="u" href="https://claude.ai/artifact/3ymT45KGfhY7cmUZeWQ2tN">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div>
+<div class="cta"><a class="btn" href="join.html">Apply to join</a><a class="u" href="get-app.html">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button></div>
 </div></nav>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -318,8 +357,8 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="top">
 <h1>Membership<br>Benefits</h1>
 <div>
-<p>Athletiqa is a private, application-based wellness club for Toronto professionals. A selective community, honest science on training, nutrition, recovery and longevity, and a coach that tells you how strong the evidence is.</p>
-<a class="btn" href="#apply">Apply now</a>
+<p>Athletiqa is a private, application-based members club for Toronto professionals. A selective community, honest science on training, nutrition, recovery and longevity, and a coach that tells you how strong the evidence is.</p>
+<a class="btn" href="join.html">Apply now</a>
 </div>
 </div>
 <figure class="ph wide photo"><img src="photos/01-strength-at-dawn.jpg" alt="Hero loop, 16:9: two members training at dawn, Toronto skyline through the windows" loading="lazy"></figure>
@@ -360,21 +399,13 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="grid">
 <div>
 <h2>Start free.<br>Then apply.</h2>
-<p class="lede">The way in is the free Athletiqa app. Track food, training and progress, ask IQ what the evidence says, and meet the community. When you want coaching, testing and events, apply to the club.</p>
+<p class="lede">The way in is the free Athletiqa app. Track food, training and progress, and meet the community. When you want coaching, testing, events and IQ, apply to the club.</p>
 <ol class="path">
-<li><span>01</span><b>Get the free app</b><em>Track, ask IQ, join the conversation.</em></li>
+<li><span>01</span><b>Get the free app</b><em>Track your training, join the conversation.</em></li>
 <li><span>02</span><b>Train with it</b><em>Build the habits the club is built around.</em></li>
 <li><span>03</span><b>Apply to the club</b><em>Coaching, testing days and member events.</em></li>
 </ol>
-<h3 class="inapp">In the free app</h3>
-<ul class="feat">
-<li><b>Food log</b><span>Snap a photo and get an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</span></li>
-<li><b>Workouts</b><span>Strength sessions with an illustrated library of 451 exercises, plus runs and other cardio.</span></li>
-<li><b>Progress</b><span>Weight against your goal, body composition scans and a streak for days logged.</span></li>
-<li><b>Supplements</b><span>Track what you take and when.</span></li>
-<li><b>Community</b><span>Channels for announcements, training, running and nutrition. Members also get coaches and members-only events.</span></li>
-</ul>
-<div class="stores"><a class="btn" href="https://claude.ai/artifact/3ymT45KGfhY7cmUZeWQ2tN">Get the free app</a><a class="u" href="#apply">Apply to the club</a></div>
+<div class="stores"><a class="btn" href="get-app.html">Get the free app</a><a class="u" href="app.html#features">See what's in the app</a></div>
 </div>
 <div>
 <div class="mk-stage">
@@ -411,7 +442,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 </div>
 </div>
 </div>
-<p class="note">Design preview of the Club tab, for members. <a class="u" href="https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps">Open the live app</a></p>
+<p class="note">Design preview of the Club tab, for members.</p>
 </div>
 </div>
 </div></section>
@@ -427,7 +458,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <h2>IQ, the<br>evidence<br>coach</h2>
 <p style="margin-top:28px">Ask anything about training, nutrition, recovery or longevity. Every answer says how strong the evidence is. The app is free for everyone; members get IQ with their own data.</p>
 <ul class="grades" id="grades"></ul>
-<a class="btn" href="#apply">Get the app</a>
+<a class="btn" href="join.html">Apply to join</a>
 </div>
 </div>
 </div></section>
@@ -459,44 +490,19 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <div class="bar"><h2>Membership<br>enhancements</h2><div class="ctl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
 <div class="track" id="track" tabindex="0" aria-label="Membership enhancements">
-<article class="slide"><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach and member, portrait" loading="lazy"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph photo"><img src="photos/19-body-scan.jpg" alt="Body composition scan" loading="lazy"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="High-protein plate, top view" loading="lazy"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Member on a treatment table" loading="lazy"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach and member, portrait" loading="lazy"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="join.html">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/19-body-scan.jpg" alt="Body composition scan" loading="lazy"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="join.html">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="High-protein plate, top view" loading="lazy"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="join.html">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Member on a treatment table" loading="lazy"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="join.html">Learn more</a></div></article>
 </div>
 </div></section>
 
-<div class="mq" id="mq"><button id="mqb" aria-label="Pause scrolling text">❚❚</button><div class="mt" aria-hidden="true"><span>Honest science. Selective company.</span><span>Honest science. Selective company.</span></div><p class="note" style="position:absolute;left:-9999px">Honest science. Selective company.</p></div>
-
-<section class="apply" id="apply">
-<div class="left">
-<figure class="ph photo"><img src="photos/21-skyline-night.jpg" alt="Toronto skyline at night from the lake, full-height" loading="lazy"></figure>
-<div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply now to be considered.</p></div></div>
-</div>
-<div class="right">
-<div class="tabs"><div><span>01</span>Apply</div><div><span>02</span>Conversation</div></div>
-<h3>Two steps, and you're considered.</h3>
-<form id="form" novalidate>
-<input id="fn" name="fn" placeholder="First name" autocomplete="given-name" required aria-label="First name">
-<input id="ln" name="ln" placeholder="Last name" autocomplete="family-name" required aria-label="Last name">
-<input id="em" name="em" class="full" type="email" placeholder="Email" autocomplete="email" required aria-label="Email">
-<input id="pc" name="pc" placeholder="Postal code" autocomplete="postal-code" aria-label="Postal code">
-<input id="job" name="job" placeholder="What you do" aria-label="What you do">
-<select id="tr" name="tr" class="full" aria-label="Where you train now"><option value="">Where do you train now?</option><option>A big-box gym</option><option>A boutique studio</option><option>At home or outdoors</option><option>I'm getting started</option></select>
-<textarea id="why" name="why" class="full" placeholder="What would you bring to the club?" aria-label="What would you bring to the club"></textarea>
-<p class="small full">By applying, you agree that the Athletiqa membership team may contact you about your application.</p>
-<button class="btn full" type="submit">Submit application</button>
-<p class="small full">Prototype: applications aren't sent anywhere yet.</p>
-</form>
-<div id="done" role="status"><b>Thanks.</b> In the live site this would go to the membership team, who reply within two weeks.</div>
-</div>
-</section>
 </main>
 
 <footer><div class="wrap">
 <div class="cols">
 <div class="tag">The home of<br>honest science.</div>
-<div><h4>Explore</h4><ul><li><a href="#benefits">The Club</a></li><li><a href="#enhance">Membership</a></li><li><a href="#experiences">Events</a></li><li><a href="https://claude.ai/artifact/3ymT45KGfhY7cmUZeWQ2tN">The free app</a></li><li><a href="#iq">IQ coach</a></li><li><a href="#recovery">Recovery</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="#benefits">The Club</a></li><li><a href="#enhance">Membership</a></li><li><a href="index.html">Events</a></li><li><a href="app.html">The free app</a></li><li><a href="#iq">IQ coach</a></li><li><a href="#recovery">Recovery</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="#top">FAQs</a></li><li><a href="#top">Contact us</a></li><li><a href="#top">Corporate membership</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Member policies</a></li></ul></div>
 <div><h4>Social</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">Strava</a></li><li><a href="#top">LinkedIn</a></li></ul></div>
 </div>
@@ -612,8 +618,11 @@ tag('g1',3);tag('g2',3);tag('g3',5);
 
 /* nav menu */
 const nav=document.getElementById('nav'),mb=document.getElementById('menu');
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.getElementById('links').addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const setNav=o=>{nav.classList.toggle('open',o);document.documentElement.classList.toggle('nav-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
+matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
 
 /* carousel */
 const tr=document.getElementById('track'),step=d=>{const s=tr.querySelector('.slide');tr.scrollBy({left:d*(s.offsetWidth+28),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
@@ -621,17 +630,7 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
-/* marquee pause */
-const mq=document.getElementById('mq'),mqb=document.getElementById('mqb');
-mqb.addEventListener('click',()=>{const p=mq.classList.toggle('paused');mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Play scrolling text':'Pause scrolling text')});
 
-/* form */
-const form=document.getElementById('form'),done=document.getElementById('done');
-form.addEventListener('submit',e=>{e.preventDefault();
- const bad=[...form.querySelectorAll('[required]')].find(i=>!i.checkValidity());
- if(bad){bad.focus();bad.style.borderColor='#b00020';return}
- form.querySelectorAll('input').forEach(i=>i.style.borderColor='');
- done.classList.add('on');form.reset()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
