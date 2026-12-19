@@ -39,8 +39,8 @@ section{padding-block:clamp(56px,8vw,112px)}
 
 /* logo: same structure as the brand mark, set as a wide-tracked uppercase wordmark */
 .logo{--ls:.34em;display:inline-flex;align-items:center;white-space:nowrap;text-transform:uppercase;font-weight:600;letter-spacing:var(--ls);text-decoration:none;line-height:1}
-.logo .q{display:inline-block;position:relative;width:.84em;height:.84em;border:.12em solid currentColor;border-radius:50%;margin-right:var(--ls)}
-.logo .q::after{content:"";position:absolute;width:.46em;height:.12em;background:currentColor;right:-.3em;bottom:-.05em;transform:rotate(45deg);border-radius:.06em}
+.logo .q{display:inline-block;position:relative;width:.69em;height:.745em;border:.132em solid currentColor;border-radius:50%;vertical-align:-.01em;margin-right:calc(var(--ls) + .07em)}
+.logo .q::after{content:"";position:absolute;width:.32em;height:.132em;left:.308em;top:.442em;background:currentColor;border-radius:.066em;transform:rotate(45deg)}
 .logo .end{letter-spacing:0}
 
 /* nav */
@@ -396,6 +396,11 @@ html{overflow-x:clip}
  .vs .cta td{padding-top:20px;border-top:1px solid var(--line)}
  .vs .cta .btn{width:100%;padding:12px 6px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
 }
+
+/* ---------- SVG wordmark (brand/logo) ---------- */
+.logo .wm{display:block;height:0.801em;width:auto;overflow:visible;flex:none}
+.logo .wm[role=img]{height:0.801em}
+.giant .wm{height:0.79em;margin-inline:auto}
 </style>
 </head>
 <body>
@@ -426,7 +431,7 @@ html{overflow-x:clip}
 </defs></svg>
 
 <nav id="nav"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Athletiqa home">Athleti<span class="q"></span><span class="end">a</span></a>
+<a class="logo" href="index.html" aria-label="Athletiqa home"><svg class="wm" style="aspect-ratio:16726/1640" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 16726 1640"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1921.3 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3891.6 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(6034.0 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(7812.3 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(9675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(11645.9 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(12828.2 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M14082.3 437.4 L14649.6 -130.0 L14267.8 -130.0 L13700.4 437.4 Z"/><path transform="translate(15343.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></a>
 <div class="links" id="links">
 <a href="member-benefits.html">Membership</a><a href="app.html" aria-current="page">App</a><a href="#faq">FAQ</a><a class="m-apply" href="get-app.html">Get the free app</a>
 </div>
@@ -486,19 +491,19 @@ html{overflow-x:clip}
 <div><p>Everything you do for your health, logged in seconds and kept in one place.</p></div>
 </div>
 <div class="cards">
-<article><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="A meal being photographed for the food log, top view" loading="lazy"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
-<article><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Lifting session, rack and bench" loading="lazy"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
-<article><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="A run along the lakeshore" loading="lazy"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
-<article><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Body composition scan" loading="lazy"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
+<article><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="A member photographing her lunch to log it" loading="lazy"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
+<article><figure class="ph photo"><img src="photos/30-set-logged.jpg" alt="A member logging a set between sets" loading="lazy"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
+<article><figure class="ph photo"><img src="photos/31-rowing.jpg" alt="A member rowing at dawn" loading="lazy"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
+<article><figure class="ph photo"><img src="photos/36-adding-weight.jpg" alt="A member adding a heavier plate to her barbell" loading="lazy"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
 <article><figure class="ph photo"><img src="photos/08-supplements.jpg" alt="Supplements checklist on a phone" loading="lazy"></figure><h3>Supplements</h3><p>List what you take, then tick each one off as you go.</p></article>
-<article><figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members chatting after a session" loading="lazy"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
+<article><figure class="ph photo"><img src="photos/33-cafe-compare.jpg" alt="Members comparing workouts over coffee" loading="lazy"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
 </div>
 </div></section>
 
 <section class="comm" id="community"><div class="wrap">
 <div class="rule"></div>
 <div class="grid">
-<figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members talking after a Saturday run, coffee in hand" loading="lazy"></figure>
+<figure class="ph photo"><img src="photos/35-waterfront-talk.jpg" alt="Members talking on the waterfront steps after a morning run" loading="lazy"></figure>
 <div>
 <h2>Train with<br>people who<br>read the studies</h2>
 <p style="margin-top:24px;font-size:19px">The community is where launch news lands first, coaches answer questions, and people share what's working, with the evidence attached.</p>
@@ -537,11 +542,11 @@ html{overflow-x:clip}
 <div class="tag">The home of<br>honest science.</div>
 <div><h4>App</h4><ul><li><a href="#features">Free app</a></li><li><a href="#community">App community</a></li><li><a href="get-app.html">Join the beta</a></li></ul></div>
 <div><h4>Club</h4><ul><li><a href="member-benefits.html#benefits">Member benefits</a></li><li><a href="member-benefits.html#iq">IQ coach</a></li><li><a href="index.html">Events</a></li><li><a href="member-benefits.html#spaces">Spaces</a></li><li><a href="join.html">Apply to join</a></li></ul></div>
-<div><h4>Social</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">Strava</a></li><li><a href="#top">LinkedIn</a></li></ul></div>
+<div><h4>Social</h4><ul><li><a href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
 <div class="legal"><a href="#top">Privacy policy</a><a href="#top">Health data policy</a><a href="#top">Terms and conditions</a><span style="margin-left:auto">Toronto, Canada</span></div>
 </div>
-<span class="logo giant" aria-hidden="true">Athleti<span class="q"></span><span class="end">a</span></span>
+<span class="logo giant" aria-hidden="true"><svg class="wm" style="aspect-ratio:13975/1617" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 0 13975 1617"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M247 0H8L544 1490H804L1339 0H1101L679 1219H667ZM287 583H1060V395H287Z"/><path transform="translate(1558.1 0)" d="M46 1297V1490H1200V1297H736V0H512V1297Z"/><path transform="translate(3193.2 0)" d="M120 0V1490H345V842H1087V1490H1312V0H1087V649H345V0Z"/><path transform="translate(5014.4 0)" d="M120 0V1490H345V193H1020V0Z"/><path transform="translate(6472.5 0)" d="M120 0V1490H1055V1297H345V848H1005V656H345V193H1062V0Z"/><path transform="translate(8009.6 0)" d="M46 1297V1490H1200V1297H736V0H512V1297Z"/><path transform="translate(9644.7 0)" d="M345 1490V0H120V1490Z"/><path transform="translate(10498.8 0)" d="M744 -20Q552 -20 400.0 72.0Q248 164 160.0 335.5Q72 507 72 744Q72 983 160.0 1154.5Q248 1326 400.0 1418.0Q552 1510 744 1510Q938 1510 1089.0 1418.0Q1240 1326 1327.5 1154.5Q1415 983 1415 744Q1415 506 1327.5 335.0Q1240 164 1089.0 72.0Q938 -20 744 -20ZM744 185Q873 185 974.0 249.0Q1075 313 1133.5 438.0Q1192 563 1192 744Q1192 926 1133.5 1051.5Q1075 1177 974.0 1241.0Q873 1305 744 1305Q616 1305 514.5 1241.0Q413 1177 354.0 1051.5Q295 926 295 744Q295 563 354.0 438.0Q413 313 514.5 249.0Q616 185 744 185Z"/><path d="M11693.1 453.3 L12253.9 -107.5 L11935.7 -107.5 L11374.9 453.3 Z"/><path transform="translate(12644.0 0)" d="M247 0H8L544 1490H804L1339 0H1101L679 1219H667ZM287 583H1060V395H287Z"/></g></svg></span>
 </footer>
 
 <script>
