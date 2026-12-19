@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athletiqa landing page</title>
+<meta name="claude:search" content="Landing page for Athletiqa: first the free tracker app for food, workouts, runs, progress and supplements, shown as a static phone mockup, plus a community chat; then the private Toronto wellness club, whose members get IQ, an evidence coach that grades how strong the science is, along with events, recovery, spaces and an application form. Black luxury-gym website style with big uppercase type and pencil-sketch placeholders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#c9c9c9;--dim:#8d8d8d;--line:#2e2e2e;--paper:#e3e0da;--lead:#2a2927;
+--sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--pad:max(16px,7.5vw)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;text-transform:uppercase;margin:0;letter-spacing:-.02em;line-height:.92}
+h1{font-size:clamp(44px,6.3vw,76px)}
+h2{font-size:clamp(38px,5.6vw,66px)}
+h3{font-size:19px;letter-spacing:0;line-height:1.15}
+p{margin:0 0 1em;color:var(--soft)}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{width:min(1240px,100% - 2*var(--pad));margin-inline:auto}
+section{padding-block:clamp(56px,8vw,112px)}
+.rule{width:160px;height:1px;background:#3a3a3a;margin-bottom:clamp(40px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;background:#fff;color:#000;text-decoration:none;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.05em;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{background:#d8d8d8}
+.u{text-transform:uppercase;font-weight:600;font-size:14px;letter-spacing:.05em;text-underline-offset:6px;text-decoration-thickness:1px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--dim)}
+.note{font-size:14px;color:var(--dim)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* logo: same structure as the brand mark, set as a wide-tracked uppercase wordmark */
+.logo{--ls:.34em;display:inline-flex;align-items:center;white-space:nowrap;text-transform:uppercase;font-weight:600;letter-spacing:var(--ls);text-decoration:none;line-height:1}
+.logo .q{display:inline-block;position:relative;width:.84em;height:.84em;border:.12em solid currentColor;border-radius:50%;margin-right:var(--ls)}
+.logo .q::after{content:"";position:absolute;width:.46em;height:.12em;background:currentColor;right:-.3em;bottom:-.05em;transform:rotate(45deg);border-radius:.06em}
+.logo .end{letter-spacing:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#000;border-bottom:1px solid #1d1d1d}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+nav .logo{font-size:15px}
+nav .links{display:flex;gap:4px 18px;flex:1}
+nav .links a{text-decoration:none;font-size:15.5px;padding:10px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .cta{display:flex;align-items:center;gap:28px;margin-left:auto}
+nav .btn{min-height:48px;padding:12px 24px}
+#menu{display:none;place-items:center;width:44px;height:44px;padding:0;margin-right:-10px;background:none;border:0;color:#fff;cursor:pointer}
+#menu .bars,#menu .bars::before,#menu .bars::after{display:block;width:22px;height:2px;background:currentColor;border-radius:1px;transition:transform .3s,background-color .2s}
+#menu .bars{position:relative}
+#menu .bars::before,#menu .bars::after{content:"";position:absolute;left:0}
+#menu .bars::before{top:-7px}#menu .bars::after{top:7px}
+nav.open #menu .bars{background-color:transparent}
+nav.open #menu .bars::before{transform:translateY(7px) rotate(45deg)}
+nav.open #menu .bars::after{transform:translateY(-7px) rotate(-45deg)}
+nav .links .m-apply{display:none}
+@media(max-width:1020px){nav .links .m-apply{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:56px;margin-top:auto;padding:14px 24px;border:1px solid #fff;text-transform:uppercase;font-weight:600;font-size:15px;letter-spacing:.05em}nav .links .m-apply:hover{background:#fff;color:#000;text-decoration:none}}
+@media(max-width:1020px){nav .links{display:none;position:fixed;inset:72px 0 0;z-index:40;background:#000;flex-direction:column;padding:16px var(--pad) calc(28px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #1d1d1d}
+nav.open .links{display:flex}nav .links a{font-size:30px;line-height:1.1;padding:16px 0;border-bottom:1px solid #1d1d1d}nav .links a:hover{text-decoration:none;color:var(--dim)}#menu{display:grid}nav .cta .u{display:none}}
+@media(max-width:520px){nav .btn{padding:10px 14px;font-size:13px;white-space:nowrap}nav .wrap{gap:12px}nav .cta{gap:10px}}
+@media(max-width:400px){nav .logo{font-size:13px;--ls:.24em}nav .btn{padding:10px 12px}#menu{margin-right:-6px}}
+
+html.nav-open{overflow:hidden}
+/* ---------- static app mockup (hero) ---------- */
+.mk-stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.mk-stage::before{content:"";position:absolute;inset:4% -12%;background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 70%);filter:blur(10px);pointer-events:none}
+.mk{position:relative;width:min(100%,340px,calc((100svh - 210px) * .464));aspect-ratio:9/19.4;padding:13px;border-radius:60px;container-type:inline-size;
+ background:linear-gradient(135deg,#f7f7f9 0%,#c4c6cb 16%,#eef0f2 34%,#a7a9ae 58%,#e9eaec 80%,#b5b7bc 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(0,0,0,.22),0 50px 110px -30px rgba(0,0,0,.95)}
+.mk::before,.mk::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#9c9ea3,#e4e5e8)}
+.mk::before{left:-3px;top:19%;height:7%;box-shadow:0 12cqw 0 #c3c5c9,0 25cqw 0 #c3c5c9}
+.mk::after{right:-3px;top:28%;height:13%;background:linear-gradient(270deg,#9c9ea3,#e4e5e8)}
+.mk-screen{position:relative;height:100%;border-radius:47px;overflow:hidden;background:#000;color:#fff;box-shadow:0 0 0 5px #000;font-size:3.95cqw;line-height:1.25;letter-spacing:-.01em;font-family:var(--sans)}
+.mk-screen svg{display:block}
+.mk-island{position:absolute;top:.75em;left:50%;transform:translateX(-50%);width:7.2em;height:2.05em;border-radius:1.2em;background:#000;z-index:4}
+.mk-status{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:3.5em;padding:.25em 2em 0 2.3em;font-weight:600;color:#0b0b0c}
+.mk-status .ic{display:flex;gap:.35em;align-items:center}
+.mk-hero{position:relative;height:49%;background:radial-gradient(90% 70% at 50% 38%,#fbfaf8,#e7e5e1 70%,#d9d6d1);overflow:hidden}
+.mk-hero img{position:absolute;left:50%;top:9%;width:112%;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply}
+.mk-hero img.photo{inset:0;width:100%;height:100%;transform:none;mix-blend-mode:normal;object-fit:cover;object-position:50% 38%}
+.mk-hero::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 64%,#000 90%)}
+.mk-row img{filter:brightness(.94)}
+.mk-top{position:absolute;top:3.6em;left:1em;right:1em;z-index:3;display:flex;gap:.55em}
+.mk-top span{width:2.55em;height:2.55em;border-radius:50%;display:grid;place-items:center;background:rgba(18,18,20,.5);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff}
+.mk-top span:first-child{margin-right:auto}
+.mk-top svg{width:1.3em;height:1.3em}
+.mk-title{position:absolute;left:1.2em;right:1.2em;bottom:.7em;z-index:2}
+.mk-title strong{display:block;font-size:1.85em;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.mk-title p{margin:.35em 0 .45em;color:#e6e6ea;font-size:.98em}
+.mk-meta{display:flex;align-items:center;gap:.4em;font-size:.72em;color:#c7c7cc;font-weight:500}
+.mk-meta i{font-style:normal;border:1px solid rgba(255,255,255,.45);border-radius:.3em;padding:0 .35em;font-size:.86em;line-height:1.45;letter-spacing:.02em}
+.mk-body{position:relative;margin-top:-1px;background:#000;padding:.5em 1.2em 0}
+.mk-cta{display:flex;align-items:center;justify-content:center;gap:.5em;height:3.1em;border-radius:2em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#ff7a3d;font-weight:600;font-size:1em}
+.mk-cta b{width:1.35em;height:1.35em;border-radius:50%;background:#ff7a3d;display:grid;place-items:center}
+.mk-cta b::before{content:"";border-left:.42em solid #000;border-top:.27em solid transparent;border-bottom:.27em solid transparent;margin-left:.1em}
+.mk-desc{position:relative;margin:.85em 0 1em;font-size:.8em;line-height:1.4;color:#98989f;max-height:2.8em;overflow:hidden}
+.mk-desc em{position:absolute;right:0;bottom:0;font-style:normal;font-weight:700;color:#fff;padding-left:2.5em;background:linear-gradient(90deg,transparent,#000 2em)}
+.mk-h{font-size:1.15em;font-weight:600;letter-spacing:-.02em;margin-bottom:.6em}
+.mk-row{display:flex;align-items:center;gap:.8em;margin-bottom:.6em}
+.mk-row img{flex:none;width:6.4em;height:4.3em;object-fit:cover;object-position:50% 40%;border-radius:.7em;background:#fff}
+.mk-row div{flex:1;min-width:0}
+.mk-row b{display:block;font-weight:600;font-size:.9em}
+.mk-row small{display:block;color:#98989f;font-size:.74em;margin-top:.15em}
+.mk-row svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-dock{position:absolute;left:.9em;right:.9em;bottom:1.5em;z-index:3;display:flex;gap:.5em}
+.mk-tabs,.mk-plus{background:rgba(44,44,48,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 30px -8px rgba(0,0,0,.7)}
+.mk-tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);padding:.3em;border-radius:2.2em;height:3.9em}
+.mk-tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;border-radius:1.9em;font-size:.6em;font-weight:600;color:#e5e5ea}
+.mk-tabs div svg{width:2.25em;height:2.25em}
+.mk-tabs .on{background:rgba(255,255,255,.1);color:#ff7a3d}
+.mk-plus{flex:none;width:3.9em;height:3.9em;border-radius:50%;display:grid;place-items:center;color:#fff}
+.mk-plus svg{width:1.5em;height:1.5em}
+.mk-home{position:absolute;bottom:.5em;left:50%;transform:translateX(-50%);width:9.2em;height:.3em;border-radius:1em;background:#fff;z-index:3}
+.mk-badge{display:inline-flex;align-items:center;gap:.35em;margin-bottom:.5em;font-size:.66em;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.35em .7em .35em .5em;border-radius:2em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mk-badge svg{width:1.25em;height:1.25em}
+.mk-iq{display:flex;align-items:center;gap:.75em;margin:.75em 0 1em;padding:.75em .8em;border-radius:1.1em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-iq .ic{flex:none;width:2.6em;height:2.6em;border-radius:.75em;display:grid;place-items:center;font-weight:700;font-size:.9em;background:linear-gradient(145deg,#2c2c30,#0c0c0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mk-iq div{flex:1;min-width:0}
+.mk-iq b{display:block;font-weight:600;font-size:.86em}
+.mk-iq small{display:block;color:#98989f;font-size:.74em;margin-top:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-grade{display:inline-flex;align-items:center;gap:.3em;margin-top:.35em;font-size:.62em;font-weight:700;letter-spacing:.1em;color:#ff7a3d}
+.mk-grade i{width:.55em;height:.55em;border-radius:50%;border:1px solid #ff7a3d}
+.mk-grade i.f{background:#ff7a3d}
+.mk-iq>svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-tile{flex:none;width:6.4em;height:4.3em;border-radius:.7em;display:grid;place-items:center;background:linear-gradient(145deg,#2a2a2e,#111113);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#ff7a3d}
+.mk-tile svg{width:1.7em!important;height:1.7em!important;transform:none!important;color:#ff7a3d!important}
+.mk-row small em{font-style:normal;color:#ff7a3d}
+.hero2 .prev{margin-top:18px}
+@media(max-width:1080px){.mk{width:min(100%,340px)}}
+/* pencil placeholders */
+.ph{margin:0;position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;aspect-ratio:4/3}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph path{vector-effect:non-scaling-stroke}
+.ph figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;line-height:1.3;color:var(--lead);background:rgba(227,224,218,.88);padding:4px 7px;border:1px solid rgba(42,41,39,.35);max-width:calc(100% - 20px)}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,88px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:start;margin-bottom:clamp(40px,6vw,72px)}
+.hero .top p{font-size:19px}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.ph.wide{aspect-ratio:16/7.5}
+@media(max-width:600px){.ph.wide{aspect-ratio:4/3}}
+
+/* benefits */
+.ben .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:40px}
+@media(max-width:760px){.ben .head{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.cards article{border-left:1px solid var(--line);padding-bottom:4px}
+.cards article:nth-child(3n){border-right:1px solid var(--line)}
+.cards .ph{aspect-ratio:3/2}
+.cards h3{padding:18px 16px 6px}
+.cards p{padding:0 16px;font-size:15.5px;margin-bottom:22px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article:nth-child(3n){border-right:0}.cards article:nth-child(2n){border-right:1px solid var(--line)}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.cards article{border-right:1px solid var(--line)}}
+
+/* experiences */
+.exp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;align-items:end;margin-bottom:40px}
+.exp .grid p{font-size:19px}
+.exp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.stiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stile{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);transition:border-color .3s}
+.stile:hover{border-color:#8d8d8d}
+.stile .ph{aspect-ratio:4/5}
+.stile h3{padding:20px 18px 8px;font-size:26px}
+.stile p{padding:0 18px;font-size:15.5px;margin:0 0 16px;flex:1}
+.stile .u{padding:0 18px 20px;text-decoration:underline}
+.stile:hover .u{text-decoration-thickness:2px}
+.exp .also{margin-top:28px}
+@media(max-width:760px){.exp .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.stiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stiles{grid-template-columns:minmax(0,1fr)}.stile .ph{aspect-ratio:4/3}}
+
+/* IQ */
+.iq .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.iq .pics{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:end}
+.iq .pics .ph:first-child{aspect-ratio:3/4}
+.iq .pics .ph:last-child{aspect-ratio:3/4;margin-bottom:-12%}
+.grades{list-style:none;margin:24px 0 32px;padding:0;border-top:1px solid var(--line)}
+.grades li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.dots{display:inline-flex;gap:5px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid #fff;display:block}
+.dots i.f{background:#fff}
+@media(max-width:860px){.iq .grid{grid-template-columns:minmax(0,1fr)}.iq .pics .ph:last-child{margin-bottom:0}}
+
+/* apps */
+.apps .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px 80px;align-items:start}
+.apps .lede{font-size:19px;margin:28px 0 32px}
+.feat{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}
+.feat li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feat b{font-weight:400;text-transform:uppercase;font-size:17px;letter-spacing:-.01em}
+.feat span{color:var(--soft);font-size:15.5px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soon{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border:1px solid #555;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.device{position:sticky;top:96px;background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 1px #2a2a2a,0 30px 80px rgba(255,255,255,.04)}
+.device .notch{width:110px;height:26px;border-radius:14px;background:#000;margin:0 auto 10px}
+.apps .note{margin-top:14px;text-align:center}
+@media(max-width:900px){.apps .grid{grid-template-columns:minmax(0,1fr)}.device{position:static;max-width:420px;margin-inline:auto;width:100%}}
+@media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr)}}
+
+/* recovery */
+.rec .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
+.rec h2{margin-bottom:48px}
+.ritual{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.ritual .ph{aspect-ratio:1}
+.ritual h3{margin-bottom:8px}
+.ritual p{font-size:15.5px;margin:0 0 8px}
+.ritual .g{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink)}
+.rec .big{aspect-ratio:1}
+@media(max-width:860px){.rec .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* spaces */
+.spaces h2{margin-bottom:40px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trio .ph{aspect-ratio:3/4;margin-bottom:20px}
+.trio h3{margin-bottom:10px}
+.trio p{font-size:15.5px}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}.trio .ph{aspect-ratio:4/3}}
+
+/* enhancements carousel */
+.enh .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.ctl{display:flex;gap:10px}
+.ctl button{width:48px;height:48px;border:1px solid #555;background:none;color:#fff;font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:#fff}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(640px,86%);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.slide .ph{aspect-ratio:3/4}
+.slide div{display:flex;flex-direction:column;padding-top:4px}
+.slide p{font-size:15.5px;margin-top:auto}
+.slide h3{margin-bottom:16px}
+@media(max-width:560px){.slide{grid-template-columns:minmax(0,1fr)}.slide .ph{aspect-ratio:4/3}.slide p{margin-top:12px}}
+
+/* marquee */
+.mq{position:relative;overflow:hidden;padding-block:clamp(36px,5vw,72px)}
+.mt{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mt span{font-size:clamp(84px,13vw,190px);text-transform:uppercase;font-weight:300;letter-spacing:-.03em;line-height:1;white-space:nowrap;padding-right:.5em}
+.mq.paused .mt{animation-play-state:paused}
+#mqb{position:absolute;right:var(--pad);top:8px;width:44px;height:44px;background:none;border:0;color:#fff;cursor:pointer;font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none}#mqb{display:none}html{scroll-behavior:auto}}
+
+/* apply */
+.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.apply .left{position:relative;min-height:620px}
+.apply .left .ph{position:absolute;inset:0;aspect-ratio:auto}
+.apply .left .ov{position:absolute;left:clamp(20px,3vw,40px);right:20px;bottom:clamp(40px,8vw,120px);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.apply .left .ov .shade{background:rgba(0,0,0,.72);padding:22px 24px;display:inline-block;max-width:100%}
+.apply .left .ov p{color:#eee;margin:10px 0 0;font-size:19px}
+.apply .right{background:#fff;color:#000;padding:0 clamp(20px,5vw,64px) 48px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd;margin:0 calc(-1*clamp(20px,5vw,64px)) 40px;padding:0 clamp(20px,5vw,64px)}
+.tabs div{padding:24px 0 18px}
+.tabs div+div{border-left:1px solid #ddd;padding-left:16px;color:#999}
+.tabs span{display:block;font-family:var(--mono);font-size:11px;color:#777}
+.right h3{text-transform:none;font-size:26px;font-weight:500;letter-spacing:-.01em;margin-bottom:24px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:16px var(--sans);color:#000;background:#fff;border:1px solid #9a9a9a;border-radius:0;padding:16px 14px;min-height:56px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #000;outline-offset:-1px}
+form .small{font-size:13.5px;color:#666;margin:4px 0 0}
+form .btn{background:#000;color:#fff;width:100%}
+form .btn:hover{background:#333}
+#done{display:none;border:1px solid #000;padding:18px;margin-top:20px}
+#done.on{display:block}
+@media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr)}.apply .left{min-height:480px}}
+@media(max-width:440px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{padding-top:64px;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;padding-bottom:56px}
+footer .tag{font-size:22px;text-transform:uppercase;line-height:1.1}
+footer h4{margin:0 0 12px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:block;text-decoration:none;text-transform:uppercase;font-size:14px;color:var(--soft);padding:5px 0}
+footer li a:hover{color:#fff}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--line);padding-top:24px;font-size:13.5px;color:var(--dim)}
+footer .legal a{text-decoration:none}
+.giant{display:block;--ls:.19em;font-size:10.2vw;font-weight:500;margin:36px 0 -2.2vw;text-align:center;justify-content:center;width:100%}
+@media(max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .tag{grid-column:1/-1}}
+
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+section h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}}}
+</style>
+<style>
+/* app page */
+.hero2 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,400px);gap:48px 80px;align-items:center}
+.hero2 .grid>div:first-child{container-type:inline-size}
+.hero2 h1{font-size:clamp(34px,11.2cqw,76px)}
+.hero2 .lede{font-size:20px;margin:28px 0 32px;max-width:34em}
+.hero2 .acts{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.kicker{display:inline-block;font-family:var(--mono);font-size:12.5px;color:#000;background:#fff;padding:5px 9px;margin-bottom:22px}
+@media(max-width:1080px){.hero2 .grid{grid-template-columns:minmax(0,1fr)}}
+.device{background:#111;border-radius:52px;padding:14px;box-shadow:0 0 0 1px #2a2a2a}
+.device .notch{width:110px;height:26px;border-radius:14px;background:#000;margin:0 auto 10px}
+.screen{border-radius:38px;background:#0d0d0d;min-height:640px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.45}
+.screen .bar{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:13px}
+.screen .bar .logo{font-size:12px;color:#fff}
+.bub{align-self:flex-end;background:#fff;color:#000;padding:10px 14px;max-width:85%;font-weight:500}
+.ans{border:1px solid #2e2e2e;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ans small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:2px}
+.ans p{margin:0;color:#eee}
+.input{margin-top:auto;border:1px solid #333;padding:12px 14px;color:var(--dim);font-size:14px}
+.prev{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:center;margin-top:12px}
+.scale{border-top:1px solid var(--line);margin-top:40px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,1.1fr);gap:10px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;display:flex;flex-direction:column;gap:10px}
+.row span{color:var(--soft);font-size:16px}
+.row q{font-size:17px;color:#fff;quotes:"“" "”"}
+.row q::after{content:"”"}.row q::before{content:"“"}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+.feat2 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px 80px;align-items:start}
+.feat{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.feat li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.feat li b{font-weight:400;text-transform:uppercase;font-size:17px}
+.feat li span{color:var(--soft);font-size:15.5px}
+.feat2 .device{position:sticky;top:96px}
+.hero2 .device{position:static}
+.iqm .grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px 80px;align-items:center}
+.iqm .device{position:static}
+@media(max-width:900px){.iqm .grid{grid-template-columns:minmax(0,1fr)}.iqm .grid>div:first-child{order:2}}
+@media(max-width:900px){.feat2 .grid{grid-template-columns:minmax(0,1fr)}.feat2 .device{position:static;max-width:420px;margin-inline:auto;width:100%}}
+@media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr)}}
+.comm .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.comm .ph{aspect-ratio:4/3}
+.chans{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.chans span{border:1px solid #444;padding:8px 14px;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.comm .grid{grid-template-columns:minmax(0,1fr)}}
+.vs{border-top:2px solid #fff;margin-top:40px}
+.vs table{width:100%;border-collapse:collapse}
+.vs th{text-align:left;font-weight:400;text-transform:uppercase;font-size:clamp(20px,2.4vw,30px);padding:20px 16px 20px 0;letter-spacing:-.02em;vertical-align:bottom}
+.vs th small{display:block;font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:none;letter-spacing:0;margin-top:6px}
+.vs td{padding:16px 16px 16px 0;border-top:1px solid var(--line);vertical-align:top;font-size:16px;color:var(--soft)}
+.vs td:first-child{color:#fff;text-transform:uppercase;font-size:15px}
+.vs td.no{color:#555}
+.vs .cta td{border-top:1px solid var(--line);padding-top:24px}
+.beta{background:#fff;color:#000}
+.beta .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;align-items:end}
+.beta p{color:#333}
+.beta .row2{display:flex;gap:10px;flex-wrap:wrap}
+.beta input{flex:1 1 240px;width:auto}
+.beta .btn{background:#000;color:#fff}
+.beta .btn:hover{background:#333}
+.beta .small{font-size:13.5px;color:#666;margin:12px 0 0}
+#bdone{display:none;margin-top:14px;border:1px solid #000;padding:14px}
+#bdone.on{display:block}
+@media(max-width:760px){.beta .grid{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:19px;text-transform:uppercase}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{max-width:62ch}
+.club-intro{border-top:1px solid #1d1d1d}
+.club-intro .kicker{margin-bottom:22px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="aq-today" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h8M18 9.5V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-train" viewBox="0 0 24 24"><path d="M7 7.5v9M17 7.5v9M4 10v4M20 10v4M7 12h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-progress" viewBox="0 0 24 24"><path d="M4 20h16M5 15.5l4-4 3 3 6.5-6.5M15 8h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-profile" viewBox="0 0 24 24"><path d="M8.5 8a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-calories" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.5 1.5-3.5 2.5-6 1 2 2 2.6 3 2.6 0-2.6-.8-4.6 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-protein" viewBox="0 0 24 24"><path d="M12 3.5c3.4 0 6.5 5.2 6.5 9.7a6.5 6.5 0 0 1-13 0c0-4.5 3.1-9.7 6.5-9.7zM10 14.5a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-carbs" viewBox="0 0 24 24"><path d="M12 21V9M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 13c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 9c-2 0-3-1.5-3-3.5 2 0 3 1.5 3 3.5zM12 9c2 0 3-1.5 3-3.5-2 0-3 1.5-3 3.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-fat" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-run" viewBox="0 0 24 24"><path d="M13.7 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M13 8l-1.5 6M13 8l3.5 3 2.5.5M13 8l-3.5 1.5L7 8.5M11.5 14l3.5 2.5.5 4.5M11.5 14l-2 3-3.5 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-streak" viewBox="0 0 24 24"><path d="M13 3L6 13.5h5L10 21l7-10.5h-5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-supplements" viewBox="0 0 24 24"><path d="M8 12V7a4 4 0 0 1 8 0v10a4 4 0 0 1-8 0zM8 12h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-more" viewBox="0 0 24 24"><path d="M5.5 12h0M12 12h0M18.5 12h0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-club" viewBox="0 0 24 24"><path d="M6 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3.5 19.5a5.5 5.5 0 0 1 11 0M14.0 9.5a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M15.5 14.6a4.5 4.5 0 0 1 5.5 4.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-evidence" viewBox="0 0 24 24"><path d="M5 17v-1.5M9.5 17v-4M14 17v-6.5M18.5 17V7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 2.2-1.2 4.2-2.7 5.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-lock" viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3M19 16v-3.5A1.5 1.5 0 0 0 17.5 11h-11A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21H15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-a" viewBox="0 0 24 24"><path d="M13.6 17.5H12A5.55 5.8 0 0 1 6.45 11.7A5.52 5.52 0 0 1 17.5 11.7V17.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pn" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top" aria-label="Athletiqa home">Athleti<span class="q"></span><span class="end">a</span></a>
+<div class="links" id="links">
+<a href="#features">Free app</a><a href="#club">The club</a><a href="#iq">IQ coach</a><a href="events.html">Events</a><a href="#faq">FAQ</a><a class="m-apply" href="#beta">Get the free app</a>
+</div>
+<div class="cta"><a class="btn" href="#apply">Apply to join</a><a class="u" href="#beta">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button></div>
+</div></nav>
+<main id="top">
+<section class="hero2"><div class="wrap grid">
+<div>
+<span class="kicker">The Club · Toronto · by application</span>
+<h1>Private club.<br>Honest science.<br>Good company.</h1>
+<p class="lede">A private wellness club for Toronto professionals. Coached runs and strength sessions, recovery, lab nights, and IQ, the coach that tells you how strong the evidence is behind every answer.</p>
+<div class="acts"><a class="btn" href="#apply">Apply to join</a><a class="u" href="#features">Or start with the free app</a></div>
+</div>
+<div>
+<div class="mk-stage">
+<div class="mk" role="img" aria-label="The Athletiqa app's members-only Club tab: a Saturday Long Run to reserve, Ask IQ with a Strong evidence grade, and this week's club events">
+<div class="mk-screen" aria-hidden="true">
+<div class="mk-island"></div>
+<div class="mk-status"><span>9:41</span><span class="ic">
+<svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+<svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.6l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM2.6 5.6l1.4 1.6a5.4 5.4 0 0 1 7 0l1.4-1.6a7.5 7.5 0 0 0-9.8 0zM0 2.7l1.4 1.6a9.4 9.4 0 0 1 12.2 0L15 2.7a11.5 11.5 0 0 0-15 0z" fill="currentColor"/></svg>
+<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.7" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="mk-top"><span><svg><use href="#aq-back"/></svg></span><span><svg><use href="#aq-more"/></svg></span></div>
+<div class="mk-hero"><img class="photo" src="img/events/saturday-long-run.jpg" alt="">
+<div class="mk-title"><span class="mk-badge"><svg><use href="#aq-lock"/></svg>MEMBERS</span><strong>Saturday Long Run</strong><p>Easy pace along the lakeshore, then coffee</p><div class="mk-meta">Sat, Dec 19 · 7:00 AM <i>10 KM</i><i>ALL PACES</i></div></div>
+</div>
+<div class="mk-body">
+<div class="mk-cta"><b></b>Reserve your spot</div>
+<div class="mk-iq"><span class="ic">IQ</span><div><b>Ask IQ</b><small>Is creatine worth taking after 40?</small><span class="mk-grade"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i>STRONG</span></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-h">This week at the club</div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-heart"/></svg></span><div><b>Sauna &amp; Cold Plunge</b><small>Sun, Dec 20 · Partner venue</small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><img src="img/exercises/squat.webp" alt=""><div><b>Strength Clinic</b><small>Tue, Dec 22 · <em>4 spots left</em></small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-evidence"/></svg></span><div><b>Lab Night: Sleep</b><small>Wed, Dec 23 · 7:00 PM</small></div><svg><use href="#aq-back"/></svg></div>
+</div>
+<div class="mk-dock">
+<div class="mk-tabs">
+<div><svg><use href="#aq-today"/></svg>Today</div>
+<div><svg><use href="#aq-train"/></svg>Train</div>
+<div class="on"><svg><use href="#aq-club"/></svg>Club</div>
+<div><svg><use href="#aq-profile"/></svg>Profile</div>
+</div>
+<div class="mk-plus"><svg><use href="#aq-add"/></svg></div>
+</div>
+<div class="mk-home"></div>
+</div>
+</div>
+</div>
+<p class="prev">Design preview of the Club tab, for members.</p>
+</div>
+</div></section>
+
+<section class="ben" id="features"><div class="wrap">
+<div class="rule"></div>
+<div class="head">
+<h2>What's in<br>the app</h2>
+<div><p>Everything you do for your health, logged in seconds and kept in one place.</p></div>
+</div>
+<div class="cards">
+<article><figure class="ph" data-s="food" data-k="Image" data-n="A meal being photographed for the food log, top view"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
+<article><figure class="ph" data-s="floor" data-k="Image" data-n="Lifting session, rack and bench"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
+<article><figure class="ph" data-s="water" data-k="Image" data-n="A run along the lakeshore"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
+<article><figure class="ph" data-s="dexa" data-k="Image" data-n="Body composition scan"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
+<article><figure class="ph" data-s="phone" data-k="Image" data-n="Supplements checklist on a phone"></figure><h3>Supplements</h3><p>List what you take, then tick each one off as you go.</p></article>
+<article><figure class="ph" data-s="guests" data-k="Image" data-n="Members chatting after a session"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
+</div>
+</div></section>
+
+<section class="comm" id="community"><div class="wrap">
+<div class="rule"></div>
+<div class="grid">
+<figure class="ph" data-s="guests" data-k="Image" data-n="Members talking after a Saturday run, coffee in hand"></figure>
+<div>
+<h2>Train with<br>people who<br>read the studies</h2>
+<p style="margin-top:24px;font-size:19px">The community is where launch news lands first, coaches answer questions, and people share what's working, with the evidence attached.</p>
+<div class="chans"><span># announcements</span><span># general</span><span># training</span><span># running</span><span># nutrition</span></div>
+<p style="margin:28px 0 0">Prefer to meet in person? Club members run, lift and recover together across Toronto. <a class="u" href="events.html">See the events</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="beta" id="beta"><div class="wrap grid">
+<div><h2>Get in<br>early</h2></div>
+<div>
+<p style="font-size:19px">Beta members get the app first. Coming to the App Store after the beta.</p>
+<form id="bform" novalidate>
+<div class="row2"><input id="bem" name="bem" type="email" placeholder="Email" autocomplete="email" required aria-label="Email"><button class="btn" type="submit">Join the beta</button></div>
+</form>
+<p class="small">Prototype: sign-ups aren't sent anywhere yet.</p>
+<div id="bdone" role="status"><b>You're on the list.</b> In the live site, beta invites would go to this address.</div>
+</div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<div class="rule"></div>
+<h2>Free for everyone.<br>Better with the club.</h2>
+<p style="margin-top:24px;font-size:19px;max-width:40em">The app is yours to keep, free. When you want coaching, testing and a room full of people who train like you do, apply to the club.</p>
+<div class="vs scroll"><table>
+<thead><tr><th></th><th>The app<small>Free, for everyone</small></th><th>The Club<small>Private, by application, Toronto</small></th></tr></thead>
+<tbody id="vs"></tbody>
+<tbody><tr class="cta"><td></td><td><a class="btn" href="#beta">Join the beta</a></td><td><a class="btn" href="#apply">Apply to the club</a></td></tr></tbody>
+</table></div>
+<p class="note" style="margin-top:16px">Draft comparison for review. Club benefits are not a live offer yet.</p>
+</div></section>
+
+<section class="hero club-intro" id="club"><div class="wrap">
+<span class="kicker">The Club · private, by application</span>
+<div class="top">
+<h2>The Club</h2>
+<div>
+<p>A private, application-based wellness club for Toronto professionals. A selective community, coaching and testing built on honest science, and events with people who train like you do.</p>
+<div class="acts" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px"><a class="btn" href="#apply">Apply now</a><a class="u" href="events.html">See the events</a></div>
+</div>
+</div>
+<figure class="ph wide" data-s="hero" data-k="Video" data-n="Club film, 16:9: members training at dawn, Toronto skyline through the windows"></figure>
+</div></section>
+
+<section class="ben" id="benefits"><div class="wrap">
+<div class="rule"></div>
+<div class="head">
+<h2>Member<br>benefits</h2>
+<div><p>When your application is accepted, you start with a full picture of where you are, a coach to plan from it, and a seat at every member event.</p><p class="note" style="margin:0">Draft benefits for review. Nothing here is a live offer yet.</p></div>
+</div>
+<div class="cards">
+<article><figure class="ph" data-s="test" data-k="Image" data-n="Member on a bike with VO2 mask, coach watching a screen"></figure><h3>Baseline testing day</h3><p>Body composition, VO2 max and bloodwork, so every recommendation starts from your numbers.</p></article>
+<article><figure class="ph" data-s="coach" data-k="Image" data-n="Coach with clipboard beside a member mid-squat"></figure><h3>One-to-one plan session</h3><p>Sit down with an Athletiqa coach to turn your results into a training and recovery plan.</p></article>
+<article><figure class="ph" data-s="card" data-k="Image" data-n="The oxblood metal members' card on a dark table"></figure><h3>Member card and number</h3><p>A numbered card that gets you into every member event and partner venue.</p></article>
+<article><figure class="ph" data-s="phone" data-k="Image" data-n="IQ on a phone, a graded answer on screen"></figure><h3>IQ evidence coach</h3><p>Ask anything and get an answer graded by the strength of the evidence, using your tracker and test results. Members only.</p></article>
+<article><figure class="ph" data-s="guests" data-k="Image" data-n="Members and guests talking at an evening event"></figure><h3>Two guest nights</h3><p>Bring two people a year to a member event. Referrals that join earn you both rewards.</p></article>
+<article><figure class="ph" data-s="lab" data-k="Image" data-n="A researcher presenting a study at Lab Night"></figure><h3>Priority at Lab Nights</h3><p>First access to seats when a researcher walks members through a study.</p></article>
+</div>
+</div></section>
+
+<section class="iqm" id="iq"><div class="wrap">
+<div class="rule"></div>
+<div class="grid">
+<div><div class="device" role="img" aria-label="Preview of the IQ coach answering a creatine question with a Strong evidence grade"><div class="notch"></div>
+<div class="screen">
+<div class="bar"><span class="logo">Athleti<span class="q"></span><span class="end">a</span></span><span>IQ coach</span></div>
+<div class="bub">I'm 42. Is creatine worth taking?</div>
+<div class="ans">
+<span class="chip" id="chip"></span>
+<p>Yes, if you lift. Alongside resistance training, creatine adds strength and lean mass in older adults across many trials.</p>
+<div><small>WHAT TO DO</small><p>3–5 g a day, any time. No loading phase needed.</p></div>
+<div><small>CHECK FIRST</small><p>Talk to your doctor if you have kidney disease.</p></div>
+</div>
+<div class="bub">What about cold plunges after lifting?</div>
+<div class="ans"><span class="chip" id="chip2"></span><p>They ease soreness, but straight after lifting they may blunt muscle gains. Plunge on rest days, or wait a few hours.</p></div>
+<div class="input">Ask IQ anything…</div>
+</div></div>
+<p class="prev">Design preview of IQ.</p>
+</div>
+<div>
+<span class="kicker">Members only</span>
+<h2>IQ, the<br>evidence<br>coach</h2>
+<p style="margin-top:24px;font-size:19px">Ask anything about training, nutrition, recovery or longevity. IQ answers from the research, grades every answer from scientific consensus down to anecdotal, and uses your tracker and test results to make it about you. It comes with club membership.</p>
+<a class="btn" href="#apply" style="margin-top:12px">Apply to the club</a>
+</div>
+</div>
+<div class="scale" id="scale"></div>
+<p class="note" style="margin-top:16px">Example questions to show the grading. IQ's grades will be reviewed by qualified advisors before launch.</p>
+</div></section>
+
+<section class="exp" id="experiences"><div class="wrap">
+<div class="rule"></div>
+<div class="grid">
+<div><h2>Member<br>experiences</h2></div>
+<div>
+<p>Long runs, strength clinics, heat and cold, lab nights and dinners across Toronto, all built on the same evidence IQ uses.</p>
+<div class="acts"><a class="btn" href="events.html">See all events</a><a class="u" href="#apply">Apply to join</a></div>
+</div>
+</div>
+<div class="stiles">
+<a class="stile" href="events.html#run"><figure class="ph" data-s="water" data-k="Image" data-n="Saturday long run along the lakeshore"></figure><h3>Run</h3><p>Saturday Long Run, Run Club and Training Groups.</p><span class="u">See runs</span></a>
+<a class="stile" href="events.html#strength"><figure class="ph" data-s="floor" data-k="Image" data-n="Strength clinic, coach cueing a lift"></figure><h3>Strength</h3><p>Strength Clinics, Mobility Sessions and Testing Days*.</p><span class="u">See strength</span></a>
+<a class="stile" href="events.html#recover"><figure class="ph" data-s="sauna" data-k="Image" data-n="Sauna social at a partner venue"></figure><h3>Recover</h3><p>Sauna and Cold Plunge Socials*, Recovery Partners* and a Seasonal Retreat*.</p><span class="u">See recovery</span></a>
+<a class="stile" href="events.html#learn"><figure class="ph" data-s="lab" data-k="Image" data-n="Lab night, a speaker walking through a study"></figure><h3>Learn &amp; eat</h3><p>Lab Nights, Guest Speakers, Nutrition Q&amp;A and Supper Club.</p><span class="u">See talks and dinners</span></a>
+</div>
+<p class="note also">Also included: Member Directory, Member Lounge*, IQ Evidence Notes. *At partner venues across Toronto.</p>
+</div></section>
+
+<section class="rec" id="recovery"><div class="wrap">
+<div class="rule"></div>
+<div class="grid">
+<div>
+<h2>Recovery,<br>graded</h2>
+<div class="ritual"><figure class="ph" data-s="sauna" data-k="Image" data-n="Barrel sauna"></figure><div><h3>Sauna</h3><p>Regular sauna use is linked to better heart health in long-term studies, though not yet proven by trials.</p><span class="g" id="g1"></span></div></div>
+<div class="ritual"><figure class="ph" data-s="plunge" data-k="Image" data-n="Cold plunge tub with steam"></figure><div><h3>Cold plunge</h3><p>Helps soreness feel better. Straight after lifting, it may blunt muscle gains, so we time it.</p><span class="g" id="g2"></span></div></div>
+<div class="ritual"><figure class="ph" data-s="sleep" data-k="Image" data-n="Bed, window, moon"></figure><div><h3>Sleep</h3><p>Seven or more hours a night. The recovery tool with the strongest evidence, and it's free.</p><span class="g" id="g3"></span></div></div>
+</div>
+<figure class="ph big" data-s="plunge2" data-k="Image" data-n="Member in a cold plunge, steam rising, towel on the rail"></figure>
+</div>
+</div></section>
+
+<section class="spaces" id="spaces"><div class="wrap">
+<div class="rule"></div>
+<h2>Toronto spaces</h2>
+<div class="trio">
+<div><figure class="ph" data-s="lounge" data-k="Image" data-n="Member lounge in the evening"></figure><h3>Member lounge</h3><p>A quiet room to work, recover and meet the people you train with.</p></div>
+<div><figure class="ph" data-s="floor" data-k="Image" data-n="Training floor with rack and bench"></figure><h3>Training floor</h3><p>Racks, free weights and conditioning kit at our home club and partner gyms.</p></div>
+<div><figure class="ph" data-s="water" data-k="Image" data-n="Lakeshore at dawn, skyline behind the trail"></figure><h3>The waterfront</h3><p>Saturday long runs on the Martin Goodman Trail, coffee after.</p></div>
+</div>
+</div></section>
+
+<section class="enh" id="enhance"><div class="wrap">
+<div class="rule"></div>
+<div class="bar"><h2>Membership<br>enhancements</h2><div class="ctl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+<div class="track" id="track" tabindex="0" aria-label="Membership enhancements">
+<article class="slide"><figure class="ph" data-s="coach" data-k="Image" data-n="Coach and member, portrait"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph" data-s="dexa" data-k="Image" data-n="Body composition scan"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph" data-s="food" data-k="Image" data-n="High-protein plate, top view"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph" data-s="massage" data-k="Image" data-n="Member on a treatment table"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
+</div>
+</div></section>
+
+<div class="mq" id="mq"><button id="mqb" aria-label="Pause scrolling text">❚❚</button><div class="mt" aria-hidden="true"><span>Honest science. Selective company.</span><span>Honest science. Selective company.</span></div><p class="note" style="position:absolute;left:-9999px">Honest science. Selective company.</p></div>
+
+<section class="apply" id="apply">
+<div class="left">
+<figure class="ph" data-s="skyline" data-k="Image" data-n="Toronto skyline at night from the lake, full-height"></figure>
+<div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply now to be considered.</p></div></div>
+</div>
+<div class="right">
+<div class="tabs"><div><span>01</span>Apply</div><div><span>02</span>Conversation</div></div>
+<h3>Two steps, and you're considered.</h3>
+<form id="form" novalidate>
+<input id="fn" name="fn" placeholder="First name" autocomplete="given-name" required aria-label="First name">
+<input id="ln" name="ln" placeholder="Last name" autocomplete="family-name" required aria-label="Last name">
+<input id="em" name="em" class="full" type="email" placeholder="Email" autocomplete="email" required aria-label="Email">
+<input id="pc" name="pc" placeholder="Postal code" autocomplete="postal-code" aria-label="Postal code">
+<input id="job" name="job" placeholder="What you do" aria-label="What you do">
+<select id="tr" name="tr" class="full" aria-label="Where you train now"><option value="">Where do you train now?</option><option>A big-box gym</option><option>A boutique studio</option><option>At home or outdoors</option><option>I'm getting started</option></select>
+<textarea id="why" name="why" class="full" placeholder="What would you bring to the club?" aria-label="What would you bring to the club"></textarea>
+<p class="small full">By applying, you agree that the Athletiqa membership team may contact you about your application.</p>
+<button class="btn full" type="submit">Submit application</button>
+<p class="small full">Prototype: applications aren't sent anywhere yet.</p>
+</form>
+<div id="done" role="status"><b>Thanks.</b> In the live site this would go to the membership team, who reply within two weeks.</div>
+</div>
+</section>
+
+<section class="faq" id="faq"><div class="wrap">
+<div class="rule"></div>
+<h2 style="margin-bottom:32px">Questions</h2>
+<details><summary>Is the app really free?</summary><p>Yes. The tracker and community are free for everyone. IQ, the evidence coach, comes with club membership, which you apply to.</p></details>
+<details><summary>Does IQ give medical advice?</summary><p>No. IQ explains what the research says and how strong it is. It doesn't diagnose or treat anything. When a question touches a health condition, it tells you to check with your doctor.</p></details>
+<details><summary>How does IQ decide a grade?</summary><p>By the kind and amount of evidence: agreement among major scientific bodies and meta-analyses at the top, then randomized trials, then smaller or early studies, then personal reports. Qualified advisors will review the grading before launch.</p></details>
+<details><summary>How do I join the club?</summary><p>Apply below. The membership team reviews every application, invites you to a short conversation and a guest night, and replies within two weeks.</p></details>
+<details><summary>Do I need to live in Toronto?</summary><p>Not for the app. The club and its events are in Toronto.</p></details>
+<details><summary>When is it on the App Store?</summary><p>After the beta. Join the beta to get it first.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div class="tag">The home of<br>honest science.</div>
+<div><h4>App</h4><ul><li><a href="#features">Free app</a></li><li><a href="#community">App community</a></li><li><a href="#beta">Join the beta</a></li></ul></div>
+<div><h4>Club</h4><ul><li><a href="#benefits">Member benefits</a></li><li><a href="#iq">IQ coach</a></li><li><a href="events.html">Events</a></li><li><a href="#spaces">Spaces</a></li><li><a href="#apply">Apply to join</a></li></ul></div>
+<div><h4>Social</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">Strava</a></li><li><a href="#top">LinkedIn</a></li></ul></div>
+</div>
+<div class="legal"><a href="#top">Privacy policy</a><a href="#top">Health data policy</a><a href="#top">Terms and conditions</a><span style="margin-left:auto">Toronto, Canada</span></div>
+</div>
+<span class="logo giant" aria-hidden="true">Athleti<span class="q"></span><span class="end">a</span></span>
+</footer>
+
+<script>
+{
+/* ---------- pencil sketch engine ---------- */
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f=n=>Math.round(n*10)/10, J=(r,a)=>(r()-.5)*2*a;
+let hid=0;
+const line=(r,x1,y1,x2,y2,a=1)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ox=dx/l,oy=dy/l,o1=r()*3,o2=r()*3;
+ const ax=x1-ox*o1+J(r,a),ay=y1-oy*o1+J(r,a),bx=x2+ox*o2+J(r,a),by=y2+oy*o2+J(r,a),b=J(r,l*.012+.6);
+ return `M${f(ax)} ${f(ay)}Q${f((ax+bx)/2-oy*b)} ${f((ay+by)/2+ox*b)} ${f(bx)} ${f(by)}`};
+const poly=(r,pts,a=1)=>'M'+pts.map(p=>f(p[0]+J(r,a))+' '+f(p[1]+J(r,a))).join('L');
+const ell=(r,cx,cy,rx,ry)=>{const n=30,st=r()*6.283,tu=1.05+r()*.1;let d='';for(let i=0;i<=n;i++){const t=st+i/n*tu*6.283,w=1+J(r,.035);d+=(i?'L':'M')+f(cx+Math.cos(t)*rx*w)+' '+f(cy+Math.sin(t)*ry*w)}return d};
+const shape=(r,T,a)=>{
+ if(T==='L')return line(r,...a);
+ if(T==='P')return poly(r,a[0]);
+ if(T==='C')return ell(r,a[0],a[1],a[2],a[2]);
+ if(T==='E')return ell(r,a[0],a[1],a[2],a[3]);
+ if(T==='R'){const[x,y,w,h]=a;return line(r,x,y,x+w,y)+line(r,x+w,y,x+w,y+h)+line(r,x+w,y+h,x,y+h)+line(r,x,y+h,x,y)}
+ if(T==='D')return a[0].replace(/-?\d+(\.\d+)?/g,n=>f(+n+J(r,.7)));
+ return ''};
+function render(prims,seed){
+ const r=rng(seed);let out='',defs='';
+ for(const p of prims){
+  const t=p[0],T=t.toUpperCase(),lite=t!==T,a=p.slice(1);
+  if(T==='H'||T==='HE'){
+   const id='hc'+(++hid),g=a[4]||5;
+   defs+=`<clipPath id="${id}">${T==='H'?`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}"/>`:`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}"/>`}</clipPath>`;
+   const[bx,by,bw,bh]=T==='H'?a.slice(0,4):[a[0]-a[2],a[1]-a[3],a[2]*2,a[3]*2];let d='';
+   for(let k=-bh;k<bw;k+=g)d+=line(r,bx+k,by+bh,bx+k+bh,by,.5);
+   out+=`<path d="${d}" clip-path="url(#${id})" opacity="${lite?.28:.5}"/>`;continue}
+  let d='';for(let i=0;i<(lite?1:2);i++)d+=shape(r,T,a);
+  out+=`<path d="${d}"${lite?' opacity=".4"':''}/>`}
+ return{defs,out}}
+
+/* figures: joint positions for a ~100-unit tall body, feet at 0 */
+const POSE={
+ stand:{h:[0,-92],n:[0,-82],sL:[-11,-80],sR:[11,-80],eL:[-14,-62],eR:[14,-62],wL:[-13,-45],wR:[13,-45],hp:[0,-50],kL:[-6,-25],kR:[6,-25],fL:[-7,0],fR:[7,0]},
+ hold:{h:[0,-92],n:[0,-82],sL:[-11,-80],sR:[11,-80],eL:[-14,-62],eR:[16,-64],wL:[-13,-45],wR:[10,-56],hp:[0,-50],kL:[-6,-25],kR:[6,-25],fL:[-7,0],fR:[7,0]},
+ run:{h:[7,-91],n:[4,-82],sL:[-5,-80],sR:[12,-79],eL:[-11,-65],eR:[18,-69],wL:[-17,-56],wR:[24,-79],hp:[-1,-51],kL:[-9,-27],kR:[15,-35],fL:[-22,-6],fR:[9,-14]},
+ lunge:{h:[3,-80],n:[1,-70],sL:[-9,-68],sR:[11,-68],eL:[-28,-70],eR:[30,-71],wL:[-44,-72],wR:[46,-74],hp:[-2,-40],kL:[-16,-12],kR:[20,-24],fL:[-34,0],fR:[22,0]},
+ squat:{h:[2,-73],n:[0,-64],sL:[-12,-62],sR:[12,-62],eL:[-20,-52],eR:[20,-52],wL:[-17,-62],wR:[17,-62],hp:[-14,-34],kL:[8,-27],kR:[14,-25],fL:[-3,0],fR:[3,0]},
+ sit:{h:[0,-74],n:[0,-64],sL:[-8,-62],sR:[8,-62],eL:[-4,-46],eR:[10,-47],wL:[8,-50],wR:[14,-52],hp:[-4,-36],kL:[18,-37],kR:[20,-35],fL:[18,-2],fR:[22,0]},
+ bike:{h:[20,-84],n:[12,-76],sL:[8,-74],sR:[13,-74],eL:[24,-64],eR:[27,-63],wL:[34,-60],wR:[36,-59],hp:[-10,-58],kL:[8,-46],kR:[2,-40],fL:[2,-22],fR:[-6,-20]}};
+function F(x,y,s,pose,flip){
+ const P=POSE[pose],m=flip?-1:1,j=k=>[x+P[k][0]*s*m,y+P[k][1]*s];
+ const h=j('h'),n=j('n'),hp=j('hp'),hL=[hp[0]-5*s*m,hp[1]],hR=[hp[0]+5*s*m,hp[1]];
+ const rc=[n[0]*.6+hp[0]*.4,n[1]+(hp[1]-n[1])*.33],fw=6*s*m;
+ return[['C',h[0],h[1],7*s],['D',`M${n[0]} ${n[1]}Q${(n[0]+hp[0])/2+2*s*m} ${(n[1]+hp[1])/2} ${hp[0]} ${hp[1]}`],['e',rc[0],rc[1],9*s,14*s],['e',hp[0],hp[1],8*s,5*s],
+ ['L',...j('sL'),...j('sR')],['P',[j('sL'),j('eL'),j('wL')]],['P',[j('sR'),j('eR'),j('wR')]],
+ ['P',[hL,j('kL'),j('fL')]],['P',[hR,j('kR'),j('fR')]],['L',...j('fL'),j('fL')[0]+fw,j('fL')[1]],['L',...j('fR'),j('fR')[0]+fw,j('fR')[1]]]}
+const lr=rng(11);
+function sky(x0,base,w,tower,lite){const o=[],R=lite?'r':'R',L=lite?'l':'L',E=lite?'e':'E';let x=x0;
+ while(x<x0+w-8){const bw=10+lr()*20,bh=14+lr()*62;o.push([R,x,base-bh,bw,bh]);if(lr()<.4)o.push(['H',x,base-bh,bw,bh,4]);x+=bw+2}
+ if(tower!=null){const c=tower;o.push([L,c-5,base,c-1.6,base-150],[L,c+5,base,c+1.6,base-150],[E,c,base-112,10,6],[E,c,base-146,4,3],[L,c,base-150,c,base-190])}
+ o.push([L,x0-10,base,x0+w+10,base]);return o}
+const rot=(cx,cy,w,h,deg)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2],[-w/2,-h/2]].map(([x,y])=>[cx+x*c-y*s,cy+x*s+y*c])};
+const phone=(x,y,w,h)=>[['R',x,y,w,h],['r',x+6,y+12,w-12,h-24],['L',x+w*.35,y+6,x+w*.65,y+6],['R',x+w*.45,y+30,w*.42,16],['R',x+12,y+56,w*.62,40],['H',x+12,y+56,w*.62,40,6],
+ ...[0,1,2,3,4].map(i=>['C',x+18+i*11,y+110,3.5]),['R',x+12,y+124,w*.55,22],['l',x+14,y+h-36,x+w-14,y+h-36]];
+const plant=(x,y)=>[['R',x-14,y-28,28,28],['D',`M${x} ${y-28}Q${x-24} ${y-60} ${x-30} ${y-86}Q${x-8} ${y-66} ${x} ${y-28}`],['D',`M${x} ${y-28}Q${x+20} ${y-64} ${x+26} ${y-92}Q${x+4} ${y-70} ${x} ${y-28}`],['D',`M${x} ${y-28}Q${x-4} ${y-70} ${x+2} ${y-110}Q${x+10} ${y-70} ${x} ${y-28}`]];
+const tub=(cx,cy,w)=>[['E',cx,cy,w,w*.25],['L',cx-w,cy,cx-w+5,cy+80],['L',cx+w,cy,cx+w-5,cy+80],['D',`M${cx-w+5} ${cy+80}Q${cx} ${cy+106} ${cx+w-5} ${cy+80}`],['HE',cx,cy+4,w-8,w*.2,4],
+ ...[-40,0,40].map(o=>['d',`M${cx+o} ${cy-24}Q${cx+o-12} ${cy-44} ${cx+o} ${cy-64}Q${cx+o+12} ${cy-84} ${cx+o} ${cy-104}`])];
+
+const SC={
+ hero:{vb:'0 0 800 380',p:()=>[['r',50,30,700,230],['l',225,30,225,260],['l',400,30,400,260],['l',575,30,575,260],...sky(60,258,680,470,true),['L',0,330,800,330],['l',60,260,0,330],['l',740,260,800,330],
+  ['L',640,110,640,330],['L',730,110,730,330],['L',630,110,740,110],['L',600,190,770,190],['E',604,190,6,24],['E',766,190,6,24],['H',634,110,12,220,4],
+  ...F(290,330,2.3,'lunge'),...F(470,330,2.3,'run'),['HE',290,334,70,6,3],['HE',466,334,44,5,3]]},
+ test:{p:()=>[['L',40,262,380,262],['L',150,262,195,182],['L',195,182,262,190],['L',262,190,280,262],['L',182,176,214,176],['L',258,262,262,150],['L',248,148,284,146],['C',262,226,30],['c',262,226,22],['H',232,196,60,60,5],
+  ...F(212,250,1.3,'bike'),['R',306,96,66,44],['P',[[312,130],[324,120],[334,124],[346,108],[358,114],[366,104]]],['L',339,140,339,262],['HE',230,266,110,6,3]]},
+ coach:{p:()=>[['L',30,262,370,262],...F(140,262,1.7,'hold'),['R',152,150,20,28],['H',152,150,20,28,5],...F(262,262,1.7,'squat'),['L',212,157,312,157],['E',210,157,4,18],['E',314,157,4,18],['HE',140,266,30,5,3],['HE',258,266,44,5,3]]},
+ card:{p:()=>[['L',10,250,390,250],['P',rot(206,158,236,149,-9).map(([x,y])=>[x+8,y+10])],['H',90,90,240,150,6],['P',rot(200,150,236,149,-9)],
+  ['C',268,108,13],['L',276,117,288,128],['l',110,170,190,157],['l',112,186,160,178],['l',230,192,290,182],['l',232,205,272,198],['d','M98 120Q140 100 170 108']]},
+ phone:{p:()=>[...phone(150,34,104,210),['D','M118 300Q126 238 150 214M254 160Q280 170 272 204Q264 226 254 236M254 196Q276 204 266 226'],['d','M150 230Q134 240 128 262']]},
+ guests:{p:()=>[['L',20,262,380,262],['L',200,0,200,40],['D','M178 58L222 58L214 40L186 40Z'],['l',150,0,150,26],['D','M134 40L166 40L160 26L140 26Z'],
+  ...F(120,262,1.6,'hold'),['R',132,160,7,14],...F(205,262,1.65,'stand',true),...F(285,262,1.55,'hold',true),['R',264,162,7,14],['HE',200,266,140,6,3]]},
+ lab:{p:()=>[['R',80,36,220,124],['l',80,160,300,160],...[22,40,58,74,34].map((h,i)=>['R',104+i*36,150-h*1.2,20,h*1.2]),...[0,1,2].map(i=>['H',104+i*36,150-[22,40,58][i]*1.2,20,[22,40,58][i]*1.2,4]),
+  ...F(338,240,1.45,'hold',true),...[60,118,176,234,292].map(x=>['C',x,252,13]),...[60,118,176,234,292].map(x=>['D',`M${x-28} 300Q${x} 262 ${x+28} 300`])]},
+ reader:{p:()=>[['L',40,262,360,262],...F(186,262,1.9,'sit'),['L',150,196,150,262],['L',150,196,206,196],['L',206,196,206,262],['L',140,130,150,196],['R',196,148,12,20],['HE',190,266,60,5,3],...plant(300,262)]},
+ sauna:{p:()=>[['C',200,150,100],['c',200,150,86],['H',100,50,200,200,9],['R',168,86,64,130],['r',184,104,32,28],['L',96,250,304,250],['l',100,262,300,262]]},
+ plunge:{p:()=>[...tub(200,170,110),['C',200,152,13],['D','M168 178Q200 158 232 178']]},
+ plunge2:{p:()=>[...[0,1,2,3,4,5].map(i=>['l',0,40+i*40,400,40+i*40]),...[0,1,2,3,4,5,6,7].map(i=>['l',i*50,0,i*50,200]),...tub(200,190,120),['C',196,168,14],['D','M162 196Q196 172 232 196'],
+  ['L',320,60,390,60],['D','M336 60Q330 110 340 150L364 150Q372 110 366 60'],['H',336,60,30,90,6]]},
+ sleep:{p:()=>[['R',60,180,280,48],['R',60,120,16,108],['E',112,172,30,10],['D','M140 176Q220 160 330 182'],['H',140,176,190,50,7],['r',236,24,110,92],['l',291,24,291,116],['D','M300 50Q280 70 296 92Q312 104 326 92Q304 86 300 50']]},
+ lounge:{p:()=>[['L',60,262,340,262],['R',110,188,180,44],['R',112,148,176,42],['R',96,172,20,62],['R',284,172,20,62],['l',170,188,170,232],['l',230,188,230,232],['L',200,0,200,64],['D','M176 82L224 82L214 62L186 62Z'],['HE',200,262,120,10,4],...plant(318,262),['H',112,148,176,42,8]]},
+ floor:{p:()=>[['r',80,20,240,140],['l',160,20,160,160],['l',240,20,240,160],['L',40,262,360,262],['L',130,60,130,262],['L',270,60,270,262],['L',124,60,276,60],['L',104,150,296,150],['E',110,150,6,26],['E',290,150,6,26],
+  ['R',150,216,100,14],['L',160,230,160,262],['L',240,230,240,262],['L',96,256,124,256],['C',96,256,6],['C',124,256,6],['HE',200,264,110,5,3]]},
+ water:{p:()=>[...sky(40,180,320,232),...[0,1,2,3,4].map(i=>['l',30+i*10,198+i*12,370-i*12,198+i*12]),['D','M0 290Q200 262 400 280'],...F(170,282,.95,'run')]},
+ dexa:{p:()=>[['L',40,262,360,262],['R',80,190,240,16],['L',96,206,96,262],['L',304,206,304,262],['L',104,110,104,190],['L',98,110,300,110],['R',268,100,36,24],['H',268,100,36,24,5],
+  ['C',112,180,9],['D','M122 182L300 184M124 190L300 190'],['l',200,124,200,176],['l',230,124,230,176],['HE',200,266,120,5,3]]},
+ food:{p:()=>[['C',200,150,84],['c',200,150,64],['E',182,136,30,18],['H',152,118,60,36,4],...[[220,170],[236,150],[214,186],[244,172],[200,176]].map(([x,y])=>['C',x,y,7]),['L',92,70,92,230],['l',86,70,86,110],['l',98,70,98,110],['L',308,70,308,230],['D','M308 70Q322 100 308 140']]},
+ massage:{p:()=>[['L',30,262,370,262],['R',70,190,220,14],['L',86,204,86,262],['L',274,204,274,262],['C',90,180,9],['D','M100 182Q180 172 286 184M102 190L286 190'],...F(320,262,1.6,'hold',true),['HE',180,266,130,5,3]]},
+ skyline:{p:()=>[...sky(0,210,400,200),['D','M320 46Q300 66 316 88Q332 100 346 88Q324 82 320 46'],...[0,1,2,3,4,5,6].map(i=>['l',i*8,224+i*12,400-i*8,224+i*12]),['H',0,214,400,86,7]]}};
+
+let seed=3;
+document.querySelectorAll('.ph').forEach(el=>{
+ const sc=SC[el.dataset.s];if(!sc)return;
+ const{defs,out}=render(sc.p(),seed+=7);
+ el.insertAdjacentHTML('afterbegin',`<svg viewBox="${sc.vb||'0 0 400 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs><g fill="none" stroke="#2b2a28" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85" filter="url(#pn)">${out}</g></svg>`);
+ const cap=document.createElement('figcaption');cap.textContent=el.dataset.k.toUpperCase()+' · '+el.dataset.n;el.appendChild(cap)});
+
+const dots=n=>'<span class="dots">'+[1,2,3,4,5].map(i=>`<i${i<=n?' class="f"':''}></i>`).join('')+'</span>';
+const G=[['Consensus',5,'Major scientific bodies and meta-analyses agree.','Do adults need 7 or more hours of sleep?'],['Strong',4,'Many well-run trials in people point the same way.','How much protein do I need to build muscle?'],['Moderate',3,'Some good trials; results mixed or limited.','Do I have to train to failure to grow?'],['Preliminary',2,'Early signals: small studies, animal work.','Is zone 2 best for mitochondria?'],['Anecdotal',1,'People report it; nobody has tested it properly.','Do daily cold plunges extend lifespan?']];
+document.getElementById('scale').innerHTML=G.map(g=>`<div class="row"><b>${g[0]}${dots(g[1])}</b><span>${g[2]}</span><q>${g[3]}</q></div>`).join('');
+document.getElementById('chip').innerHTML=dots(4)+'Strong evidence';
+document.getElementById('chip2').innerHTML=dots(3)+'Moderate evidence';
+const V=[['Tracker: food, workouts, runs, progress, supplements','Free','Included'],['IQ evidence coach','—','Members only, using your data'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply, then join']];
+document.getElementById('vs').innerHTML=V.map(r=>`<tr><td>${r[0]}</td><td${r[1]==='—'?' class="no"':''}>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const tag=(id,n)=>{document.getElementById(id).innerHTML=dots(n)+G.find(g=>g[1]===n)[0]+' evidence'};
+tag('g1',3);tag('g2',3);tag('g3',5);
+/* carousel */
+const tr=document.getElementById('track'),step=d=>{const s=tr.querySelector('.slide');tr.scrollBy({left:d*(s.offsetWidth+28),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* marquee pause */
+const mq=document.getElementById('mq'),mqb=document.getElementById('mqb');
+mqb.addEventListener('click',()=>{const p=mq.classList.toggle('paused');mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Play scrolling text':'Pause scrolling text')});
+
+/* form */
+const form=document.getElementById('form'),done=document.getElementById('done');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const bad=[...form.querySelectorAll('[required]')].find(i=>!i.checkValidity());
+ if(bad){bad.focus();bad.style.borderColor='#b00020';return}
+ form.querySelectorAll('input').forEach(i=>i.style.borderColor='');
+ done.classList.add('on');form.reset()});
+const nav=document.getElementById('nav'),mb=document.getElementById('menu');
+const setNav=o=>{nav.classList.toggle('open',o);document.documentElement.classList.toggle('nav-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
+matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
+const bf=document.getElementById('bform'),be=document.getElementById('bem');
+bf.addEventListener('submit',e=>{e.preventDefault();if(!be.checkValidity()){be.focus();be.style.borderColor='#b00020';return}be.style.borderColor='';document.getElementById('bdone').classList.add('on');bf.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
