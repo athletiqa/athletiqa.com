@@ -45,6 +45,7 @@ section{padding-block:clamp(64px,9vw,128px)}
  radial-gradient(120% 90% at var(--x,30%) var(--y,20%),rgba(255,255,255,.13),transparent 60%),
  linear-gradient(160deg,#1b1b1b,#0a0a0a)}
 .ph::before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption,.cap{position:absolute;left:12px;bottom:12px;z-index:2;font-family:var(--mono);font-size:11px;line-height:1.35;color:#9a9a9a;background:rgba(0,0,0,.6);padding:4px 8px;border:1px solid #333;max-width:calc(100% - 24px)}
 
 /* ---------- header: same as the homepage ---------- */
@@ -234,20 +235,20 @@ footer .soc svg{width:17px;height:17px}
 <!-- HERO: three rotating slides -->
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Athletiqa highlights">
  <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 3">
-  <figure class="ph" style="--x:70%;--y:30%"><figcaption class="cap">Photo: members at the end of a Saturday long run, waterfront at dawn</figcaption></figure>
+  <figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members with coffee after a Saturday long run on the waterfront"></figure>
   <span class="label">Private wellness club · Toronto</span>
   <h1 class="logo" aria-label="Athletiqa">Athleti<span class="q"></span><span class="end">a</span></h1>
   <a class="ob" href="index.html#apply">Apply to join</a>
  </div>
  <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-  <figure class="ph" style="--x:25%;--y:65%"><figcaption class="cap">Photo: strength clinic, coach cueing a squat</figcaption></figure>
+  <figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="A coach cueing a member's squat at a strength clinic" loading="lazy"></figure>
   <span class="label">What we stand for</span>
   <h1>Honest science. Good company.</h1>
   <p class="sub">Gyms sell access. Wellness brands sell hype. We bring the evidence and the people.</p>
   <a class="ob" href="#about">About the club</a>
  </div>
  <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-  <figure class="ph" style="--x:55%;--y:15%"><figcaption class="cap">Photo: lab night, a speaker in front of a chart</figcaption></figure>
+  <figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="A researcher walking members through a study at Lab Night" loading="lazy"></figure>
   <h1>Your best training partner has read the research.</h1>
   <a class="ob" href="#events">Find an event</a>
  </div>
@@ -266,7 +267,7 @@ footer .soc svg{width:17px;height:17px}
   <p>Athletiqa is a private, application-based club for Toronto professionals. We run, lift, recover and eat together, and we check what we do against the research. Members get IQ, a coach that answers from the science and tells you how strong the evidence is.</p>
   <a class="ob" href="#events">See the events</a>
  </div>
- <figure class="ph rv" style="--x:60%;--y:40%"><div class="loop" aria-hidden="true"><span></span></div><figcaption>Video: 15-second muted loop of a session, from warm-up to the coffee after</figcaption></figure>
+ <figure class="ph rv photo"><img src="photos/01-strength-at-dawn.jpg" alt="A member front squatting at dawn, the Toronto skyline behind" loading="lazy"></figure>
 </div></section>
 
 <!-- STATS -->
@@ -289,36 +290,36 @@ footer .soc svg{width:17px;height:17px}
  <div class="group rv" id="run">
   <h3>Run<small>Easy pace, long routes, a coffee after</small></h3>
   <div class="tiles">
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:20%;--y:20%"></figure><span class="name">Saturday Long Run</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:80%;--y:70%"></figure><span class="name">Run Club</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:40%;--y:80%"></figure><span class="name">Training Groups</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/23-saturday-long-run.jpg" alt="Saturday Long Run" loading="lazy"></figure><span class="name">Saturday Long Run</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Run Club" loading="lazy"></figure><span class="name">Run Club</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/24-training-groups.jpg" alt="Training Groups" loading="lazy"></figure><span class="name">Training Groups</span></a>
   </div>
  </div>
 
  <div class="group rv" id="strength">
   <h3>Strength<small>Technique first, then load</small></h3>
   <div class="tiles">
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:70%;--y:20%"></figure><span class="name">Strength Clinics</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:30%;--y:50%"></figure><span class="name">Mobility Sessions</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:60%;--y:90%"></figure><span class="tag">Partner venue</span><span class="name">Testing Days</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Strength Clinics" loading="lazy"></figure><span class="name">Strength Clinics</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/06-members-lounge.jpg" alt="Mobility Sessions" loading="lazy"></figure><span class="name">Mobility Sessions</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Testing Days" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Testing Days</span></a>
   </div>
  </div>
 
  <div class="group rv" id="recover">
   <h3>Recover<small>Heat, cold and rest, done properly</small></h3>
   <div class="tiles">
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:50%;--y:30%"></figure><span class="tag">Partner venue</span><span class="name">Sauna &amp; Cold Plunge Socials</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:15%;--y:75%"></figure><span class="tag">Partner venue</span><span class="name">Recovery Partners</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:85%;--y:35%"></figure><span class="tag">Partner venue</span><span class="name">Seasonal Retreat</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Sauna and Cold Plunge Socials" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Sauna &amp; Cold Plunge Socials</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Recovery Partners" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Recovery Partners</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/25-seasonal-retreat.jpg" alt="Seasonal Retreat" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Seasonal Retreat</span></a>
   </div>
  </div>
 
  <div class="group rv" id="learn">
   <h3>Learn &amp; eat<small>The science, then dinner</small></h3>
   <div class="tiles">
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:35%;--y:25%"></figure><span class="name">Lab Nights</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:75%;--y:60%"></figure><span class="name">Guest Speakers</span></a>
-   <a class="tile" href="index.html#experiences"><figure class="ph" style="--x:50%;--y:85%"></figure><span class="name">Supper Club</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="Lab Nights" loading="lazy"></figure><span class="name">Lab Nights</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/26-guest-speaker.jpg" alt="Guest Speakers" loading="lazy"></figure><span class="name">Guest Speakers</span></a>
+   <a class="tile" href="index.html#experiences"><figure class="ph photo"><img src="photos/27-supper-club.jpg" alt="Supper Club" loading="lazy"></figure><span class="name">Supper Club</span></a>
   </div>
  </div>
 
@@ -349,12 +350,12 @@ footer .soc svg{width:17px;height:17px}
    <svg aria-hidden="true"><use href="#i-ig"/></svg>
    <div><span class="label dim">Follow along</span><h3>@athletiqa</h3></div>
   </a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:30%;--y:30%"><figcaption>Long run, waterfront</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:70%;--y:60%"><figcaption>Sauna social</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:50%;--y:20%"><figcaption>Lab night slide</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:20%;--y:80%"><figcaption>Strength clinic</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:80%;--y:25%"><figcaption>Supper club table</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph" style="--x:45%;--y:70%"><figcaption>App screen, run logged</figcaption></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Long run, waterfront" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Sauna social" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/26-guest-speaker.jpg" alt="A guest speaker at an evening talk" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Strength clinic" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/27-supper-club.jpg" alt="Supper club table" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="#follow" aria-label="Instagram post"><figure class="ph photo"><img src="photos/28-run-logged.jpg" alt="A runner logging her run on the lakeshore" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
  </div>
 </div></section>
 

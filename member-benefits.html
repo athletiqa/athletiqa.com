@@ -56,6 +56,8 @@ nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{di
 .ph{margin:0;position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;aspect-ratio:4/3}
 .ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph path{vector-effect:non-scaling-stroke}
+.ph.photo{background:#1a1a1a}
+.ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;line-height:1.3;color:var(--lead);background:rgba(227,224,218,.88);padding:4px 7px;border:1px solid rgba(42,41,39,.35);max-width:calc(100% - 20px)}
 
 /* hero */
@@ -119,6 +121,74 @@ nav.open .links{display:flex}nav .links a{font-size:20px;padding:12px 0}#menu{di
 #app-live{height:min(760px,78vh);border-radius:38px;overflow:hidden}
 #app-live a{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1a1a1a;color:#fff;font-size:16px}
 .apps .note{margin-top:14px;text-align:center}
+/* ---------- static app mockup (Club tab) ---------- */
+.mk-stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.mk-stage::before{content:"";position:absolute;inset:4% -12%;background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 70%);filter:blur(10px);pointer-events:none}
+.mk{position:relative;width:min(100%,340px,calc((100svh - 210px) * .464));aspect-ratio:9/19.4;padding:13px;border-radius:60px;container-type:inline-size;
+ background:linear-gradient(135deg,#f7f7f9 0%,#c4c6cb 16%,#eef0f2 34%,#a7a9ae 58%,#e9eaec 80%,#b5b7bc 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 2.5px rgba(0,0,0,.22),0 50px 110px -30px rgba(0,0,0,.95)}
+.mk::before,.mk::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#9c9ea3,#e4e5e8)}
+.mk::before{left:-3px;top:19%;height:7%;box-shadow:0 12cqw 0 #c3c5c9,0 25cqw 0 #c3c5c9}
+.mk::after{right:-3px;top:28%;height:13%;background:linear-gradient(270deg,#9c9ea3,#e4e5e8)}
+.mk-screen{position:relative;height:100%;border-radius:47px;overflow:hidden;background:#000;color:#fff;box-shadow:0 0 0 5px #000;font-size:3.95cqw;line-height:1.25;letter-spacing:-.01em;font-family:var(--sans)}
+.mk-screen svg{display:block}
+.mk-island{position:absolute;top:.75em;left:50%;transform:translateX(-50%);width:7.2em;height:2.05em;border-radius:1.2em;background:#000;z-index:4}
+.mk-status{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:3.5em;padding:.25em 2em 0 2.3em;font-weight:600;color:#0b0b0c}
+.mk-status .ic{display:flex;gap:.35em;align-items:center}
+.mk-hero{position:relative;height:49%;background:radial-gradient(90% 70% at 50% 38%,#fbfaf8,#e7e5e1 70%,#d9d6d1);overflow:hidden}
+.mk-hero img{position:absolute;left:50%;top:9%;width:112%;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply}
+.mk-hero img.photo{inset:0;width:100%;height:100%;transform:none;mix-blend-mode:normal;object-fit:cover;object-position:50% 38%}
+.mk-hero::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 64%,#000 90%)}
+.mk-row img{filter:brightness(.94)}
+.mk-top{position:absolute;top:3.6em;left:1em;right:1em;z-index:3;display:flex;gap:.55em}
+.mk-top span{width:2.55em;height:2.55em;border-radius:50%;display:grid;place-items:center;background:rgba(18,18,20,.5);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff}
+.mk-top span:first-child{margin-right:auto}
+.mk-top svg{width:1.3em;height:1.3em}
+.mk-title{position:absolute;left:1.2em;right:1.2em;bottom:.7em;z-index:2}
+.mk-title strong{display:block;font-size:1.85em;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.mk-title p{margin:.35em 0 .45em;color:#e6e6ea;font-size:.98em}
+.mk-meta{display:flex;align-items:center;gap:.4em;font-size:.72em;color:#c7c7cc;font-weight:500}
+.mk-meta i{font-style:normal;border:1px solid rgba(255,255,255,.45);border-radius:.3em;padding:0 .35em;font-size:.86em;line-height:1.45;letter-spacing:.02em}
+.mk-body{position:relative;margin-top:-1px;background:#000;padding:.5em 1.2em 0}
+.mk-cta{display:flex;align-items:center;justify-content:center;gap:.5em;height:3.1em;border-radius:2em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#ff7a3d;font-weight:600;font-size:1em}
+.mk-cta b{width:1.35em;height:1.35em;border-radius:50%;background:#ff7a3d;display:grid;place-items:center}
+.mk-cta b::before{content:"";border-left:.42em solid #000;border-top:.27em solid transparent;border-bottom:.27em solid transparent;margin-left:.1em}
+.mk-desc{position:relative;margin:.85em 0 1em;font-size:.8em;line-height:1.4;color:#98989f;max-height:2.8em;overflow:hidden}
+.mk-desc em{position:absolute;right:0;bottom:0;font-style:normal;font-weight:700;color:#fff;padding-left:2.5em;background:linear-gradient(90deg,transparent,#000 2em)}
+.mk-h{font-size:1.15em;font-weight:600;letter-spacing:-.02em;margin-bottom:.6em}
+.mk-row{display:flex;align-items:center;gap:.8em;margin-bottom:.6em}
+.mk-row img{flex:none;width:6.4em;height:4.3em;object-fit:cover;object-position:50% 40%;border-radius:.7em;background:#fff}
+.mk-row div{flex:1;min-width:0}
+.mk-row b{display:block;font-weight:600;font-size:.9em}
+.mk-row small{display:block;color:#98989f;font-size:.74em;margin-top:.15em}
+.mk-row svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-dock{position:absolute;left:.9em;right:.9em;bottom:1.5em;z-index:3;display:flex;gap:.5em}
+.mk-tabs,.mk-plus{background:rgba(44,44,48,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 10px 30px -8px rgba(0,0,0,.7)}
+.mk-tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);padding:.3em;border-radius:2.2em;height:3.9em}
+.mk-tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;border-radius:1.9em;font-size:.6em;font-weight:600;color:#e5e5ea}
+.mk-tabs div svg{width:2.25em;height:2.25em}
+.mk-tabs .on{background:rgba(255,255,255,.1);color:#ff7a3d}
+.mk-plus{flex:none;width:3.9em;height:3.9em;border-radius:50%;display:grid;place-items:center;color:#fff}
+.mk-plus svg{width:1.5em;height:1.5em}
+.mk-home{position:absolute;bottom:.5em;left:50%;transform:translateX(-50%);width:9.2em;height:.3em;border-radius:1em;background:#fff;z-index:3}
+.mk-badge{display:inline-flex;align-items:center;gap:.35em;margin-bottom:.5em;font-size:.66em;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.35em .7em .35em .5em;border-radius:2em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mk-badge svg{width:1.25em;height:1.25em}
+.mk-iq{display:flex;align-items:center;gap:.75em;margin:.75em 0 1em;padding:.75em .8em;border-radius:1.1em;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-iq .ic{flex:none;width:2.6em;height:2.6em;border-radius:.75em;display:grid;place-items:center;font-weight:700;font-size:.9em;background:linear-gradient(145deg,#2c2c30,#0c0c0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mk-iq div{flex:1;min-width:0}
+.mk-iq b{display:block;font-weight:600;font-size:.86em}
+.mk-iq small{display:block;color:#98989f;font-size:.74em;margin-top:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-grade{display:inline-flex;align-items:center;gap:.3em;margin-top:.35em;font-size:.62em;font-weight:700;letter-spacing:.1em;color:#ff7a3d}
+.mk-grade i{width:.55em;height:.55em;border-radius:50%;border:1px solid #ff7a3d}
+.mk-grade i.f{background:#ff7a3d}
+.mk-iq>svg{width:1em;height:1em;color:#5a5a60;transform:scaleX(-1)}
+.mk-tile{flex:none;width:6.4em;height:4.3em;border-radius:.7em;display:grid;place-items:center;background:linear-gradient(145deg,#2a2a2e,#111113);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#ff7a3d}
+.mk-tile svg{width:1.7em!important;height:1.7em!important;transform:none!important;color:#ff7a3d!important}
+.mk-row small em{font-style:normal;color:#ff7a3d}
+@media(max-width:1080px){.mk{width:min(100%,340px)}}
+.apps .mk-stage{position:sticky;top:96px}
+@media(max-width:900px){.apps .mk-stage{position:static}}
+.apps .note a{margin-left:6px}
 @media(max-width:900px){.apps .grid{grid-template-columns:minmax(0,1fr)}.device{position:static;max-width:420px;margin-inline:auto;width:100%}}
 @media(max-width:520px){.feat li{grid-template-columns:minmax(0,1fr)}}
 
@@ -221,6 +291,28 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="cta"><a class="btn" href="#apply">Apply to join</a><a class="u" href="https://claude.ai/artifact/3ymT45KGfhY7cmUZeWQ2tN">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div>
 </div></nav>
 
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="aq-today" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h8M18 9.5V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-train" viewBox="0 0 24 24"><path d="M7 7.5v9M17 7.5v9M4 10v4M20 10v4M7 12h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-progress" viewBox="0 0 24 24"><path d="M4 20h16M5 15.5l4-4 3 3 6.5-6.5M15 8h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-profile" viewBox="0 0 24 24"><path d="M8.5 8a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-calories" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.5 1.5-3.5 2.5-6 1 2 2 2.6 3 2.6 0-2.6-.8-4.6 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-protein" viewBox="0 0 24 24"><path d="M12 3.5c3.4 0 6.5 5.2 6.5 9.7a6.5 6.5 0 0 1-13 0c0-4.5 3.1-9.7 6.5-9.7zM10 14.5a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-carbs" viewBox="0 0 24 24"><path d="M12 21V9M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 13c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 9c-2 0-3-1.5-3-3.5 2 0 3 1.5 3 3.5zM12 9c2 0 3-1.5 3-3.5-2 0-3 1.5-3 3.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-fat" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-run" viewBox="0 0 24 24"><path d="M13.7 4.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M13 8l-1.5 6M13 8l3.5 3 2.5.5M13 8l-3.5 1.5L7 8.5M11.5 14l3.5 2.5.5 4.5M11.5 14l-2 3-3.5 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-streak" viewBox="0 0 24 24"><path d="M13 3L6 13.5h5L10 21l7-10.5h-5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-supplements" viewBox="0 0 24 24"><path d="M8 12V7a4 4 0 0 1 8 0v10a4 4 0 0 1-8 0zM8 12h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-more" viewBox="0 0 24 24"><path d="M5.5 12h0M12 12h0M18.5 12h0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-club" viewBox="0 0 24 24"><path d="M6 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3.5 19.5a5.5 5.5 0 0 1 11 0M14.0 9.5a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M15.5 14.6a4.5 4.5 0 0 1 5.5 4.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-evidence" viewBox="0 0 24 24"><path d="M5 17v-1.5M9.5 17v-4M14 17v-6.5M18.5 17V7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 2.2-1.2 4.2-2.7 5.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-lock" viewBox="0 0 24 24"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3M19 16v-3.5A1.5 1.5 0 0 0 17.5 11h-11A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21H15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="aq-a" viewBox="0 0 24 24"><path d="M13.6 17.5H12A5.55 5.8 0 0 1 6.45 11.7A5.52 5.52 0 0 1 17.5 11.7V17.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <main id="top">
 <section class="hero"><div class="wrap">
 <div class="top">
@@ -230,7 +322,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <a class="btn" href="#apply">Apply now</a>
 </div>
 </div>
-<figure class="ph wide" data-s="hero" data-k="Video" data-n="Hero loop, 16:9: two members training at dawn, Toronto skyline through the windows"></figure>
+<figure class="ph wide photo"><img src="photos/01-strength-at-dawn.jpg" alt="Hero loop, 16:9: two members training at dawn, Toronto skyline through the windows" loading="lazy"></figure>
 </div></section>
 
 <section class="ben" id="benefits"><div class="wrap">
@@ -240,12 +332,12 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div><p>When your application is accepted, you start with a full picture of where you are, a coach to plan from it, and a seat at every member event.</p><p class="note" style="margin:0">Draft benefits for review. Nothing here is a live offer yet.</p></div>
 </div>
 <div class="cards">
-<article><figure class="ph" data-s="test" data-k="Image" data-n="Member on a bike with VO2 mask, coach watching a screen"></figure><h3>Baseline testing day</h3><p>Body composition, VO2 max and bloodwork, so every recommendation starts from your numbers.</p></article>
-<article><figure class="ph" data-s="coach" data-k="Image" data-n="Coach with clipboard beside a member mid-squat"></figure><h3>One-to-one plan session</h3><p>Sit down with an Athletiqa coach to turn your results into a training and recovery plan.</p></article>
-<article><figure class="ph" data-s="card" data-k="Image" data-n="The oxblood metal members' card on a dark table"></figure><h3>Member card and number</h3><p>A numbered card that gets you into every member event and partner venue.</p></article>
-<article><figure class="ph" data-s="phone" data-k="Image" data-n="IQ app on a phone, a graded answer on screen"></figure><h3>IQ with your data</h3><p>The coach reads your test results and tracker, so its graded answers are about you.</p></article>
-<article><figure class="ph" data-s="guests" data-k="Image" data-n="Members and guests talking at an evening event"></figure><h3>Two guest nights</h3><p>Bring two people a year to a member event. Referrals that join earn you both rewards.</p></article>
-<article><figure class="ph" data-s="lab" data-k="Image" data-n="A researcher presenting a study at Lab Night"></figure><h3>Priority at Lab Nights</h3><p>First access to seats when a researcher walks members through a study.</p></article>
+<article><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Member on a bike with VO2 mask, coach watching a screen" loading="lazy"></figure><h3>Baseline testing day</h3><p>Body composition, VO2 max and bloodwork, so every recommendation starts from your numbers.</p></article>
+<article><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach with clipboard beside a member mid-squat" loading="lazy"></figure><h3>One-to-one plan session</h3><p>Sit down with an Athletiqa coach to turn your results into a training and recovery plan.</p></article>
+<article><figure class="ph photo"><img src="photos/12-members-card.jpg" alt="The oxblood metal members' card on a dark table" loading="lazy"></figure><h3>Member card and number</h3><p>A numbered card that gets you into every member event and partner venue.</p></article>
+<article><figure class="ph photo"><img src="photos/13-iq-on-phone.jpg" alt="IQ app on a phone, a graded answer on screen" loading="lazy"></figure><h3>IQ with your data</h3><p>The coach reads your test results and tracker, so its graded answers are about you.</p></article>
+<article><figure class="ph photo"><img src="photos/10-evening-social.jpg" alt="Members and guests talking at an evening event" loading="lazy"></figure><h3>Two guest nights</h3><p>Bring two people a year to a member event. Referrals that join earn you both rewards.</p></article>
+<article><figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="A researcher presenting a study at Lab Night" loading="lazy"></figure><h3>Priority at Lab Nights</h3><p>First access to seats when a researcher walks members through a study.</p></article>
 </div>
 </div></section>
 
@@ -285,10 +377,41 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="stores"><a class="btn" href="https://claude.ai/artifact/3ymT45KGfhY7cmUZeWQ2tN">Get the free app</a><a class="u" href="#apply">Apply to the club</a></div>
 </div>
 <div>
-<div class="device"><div class="notch"></div>
-<div id="app-live" title="Athletiqa app"><a href="https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps">Open the Athletiqa app</a></div>
+<div class="mk-stage">
+<div class="mk" role="img" aria-label="The Athletiqa app's members-only Club tab: a Saturday Long Run to reserve, Ask IQ with a Strong evidence grade, and this week's club events">
+<div class="mk-screen" aria-hidden="true">
+<div class="mk-island"></div>
+<div class="mk-status"><span>9:41</span><span class="ic">
+<svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+<svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.6l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM2.6 5.6l1.4 1.6a5.4 5.4 0 0 1 7 0l1.4-1.6a7.5 7.5 0 0 0-9.8 0zM0 2.7l1.4 1.6a9.4 9.4 0 0 1 12.2 0L15 2.7a11.5 11.5 0 0 0-15 0z" fill="currentColor"/></svg>
+<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.7" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="mk-top"><span><svg><use href="#aq-back"/></svg></span><span><svg><use href="#aq-more"/></svg></span></div>
+<div class="mk-hero"><img class="photo" src="photos/23-saturday-long-run.jpg" alt="">
+<div class="mk-title"><span class="mk-badge"><svg><use href="#aq-lock"/></svg>MEMBERS</span><strong>Saturday Long Run</strong><p>Easy pace along the lakeshore, then coffee</p><div class="mk-meta">Sat, Dec 19 · 7:00 AM <i>10 KM</i><i>ALL PACES</i></div></div>
 </div>
-<p class="note">The live app, running in the page. View only here: open it to log your own data.</p>
+<div class="mk-body">
+<div class="mk-cta"><b></b>Reserve your spot</div>
+<div class="mk-iq"><span class="ic">IQ</span><div><b>Ask IQ</b><small>Is creatine worth taking after 40?</small><span class="mk-grade"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i>STRONG</span></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-h">This week at the club</div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-heart"/></svg></span><div><b>Sauna &amp; Cold Plunge</b><small>Sun, Dec 20 · Partner venue</small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><img src="img/exercises/squat.webp" alt=""><div><b>Strength Clinic</b><small>Tue, Dec 22 · <em>4 spots left</em></small></div><svg><use href="#aq-back"/></svg></div>
+<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-evidence"/></svg></span><div><b>Lab Night: Sleep</b><small>Wed, Dec 23 · 7:00 PM</small></div><svg><use href="#aq-back"/></svg></div>
+</div>
+<div class="mk-dock">
+<div class="mk-tabs">
+<div><svg><use href="#aq-today"/></svg>Today</div>
+<div><svg><use href="#aq-train"/></svg>Train</div>
+<div class="on"><svg><use href="#aq-club"/></svg>Club</div>
+<div><svg><use href="#aq-profile"/></svg>Profile</div>
+</div>
+<div class="mk-plus"><svg><use href="#aq-add"/></svg></div>
+</div>
+<div class="mk-home"></div>
+</div>
+</div>
+</div>
+<p class="note">Design preview of the Club tab, for members. <a class="u" href="https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps">Open the live app</a></p>
 </div>
 </div>
 </div></section>
@@ -297,8 +420,8 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <div class="grid">
 <div class="pics">
-<figure class="ph" data-s="phone" data-k="Image" data-n="Hand holding phone, IQ chat open"></figure>
-<figure class="ph" data-s="reader" data-k="Video" data-n="Member reading IQ after a session, 4:5 loop"></figure>
+<figure class="ph photo"><img src="photos/22-reading-iq.jpg" alt="Hand holding phone, IQ chat open" loading="lazy"></figure>
+<figure class="ph photo"><img src="photos/13-iq-on-phone.jpg" alt="Member reading IQ after a session, 4:5 loop" loading="lazy"></figure>
 </div>
 <div>
 <h2>IQ, the<br>evidence<br>coach</h2>
@@ -314,11 +437,11 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="grid">
 <div>
 <h2>Recovery,<br>graded</h2>
-<div class="ritual"><figure class="ph" data-s="sauna" data-k="Image" data-n="Barrel sauna"></figure><div><h3>Sauna</h3><p>Regular sauna use is linked to better heart health in long-term studies, though not yet proven by trials.</p><span class="g" id="g1"></span></div></div>
-<div class="ritual"><figure class="ph" data-s="plunge" data-k="Image" data-n="Cold plunge tub with steam"></figure><div><h3>Cold plunge</h3><p>Helps soreness feel better. Straight after lifting, it may blunt muscle gains, so we time it.</p><span class="g" id="g2"></span></div></div>
-<div class="ritual"><figure class="ph" data-s="sleep" data-k="Image" data-n="Bed, window, moon"></figure><div><h3>Sleep</h3><p>Seven or more hours a night. The recovery tool with the strongest evidence, and it's free.</p><span class="g" id="g3"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Barrel sauna" loading="lazy"></figure><div><h3>Sauna</h3><p>Regular sauna use is linked to better heart health in long-term studies, though not yet proven by trials.</p><span class="g" id="g1"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/16-cold-plunge-tub.jpg" alt="Cold plunge tub with steam" loading="lazy"></figure><div><h3>Cold plunge</h3><p>Helps soreness feel better. Straight after lifting, it may blunt muscle gains, so we time it.</p><span class="g" id="g2"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/17-sleep.jpg" alt="Bed, window, moon" loading="lazy"></figure><div><h3>Sleep</h3><p>Seven or more hours a night. The recovery tool with the strongest evidence, and it's free.</p><span class="g" id="g3"></span></div></div>
 </div>
-<figure class="ph big" data-s="plunge2" data-k="Image" data-n="Member in a cold plunge, steam rising, towel on the rail"></figure>
+<figure class="ph big photo"><img src="photos/03-cold-plunge.jpg" alt="Member in a cold plunge, steam rising, towel on the rail" loading="lazy"></figure>
 </div>
 </div></section>
 
@@ -326,9 +449,9 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <h2>Toronto spaces</h2>
 <div class="trio">
-<div><figure class="ph" data-s="lounge" data-k="Image" data-n="Member lounge in the evening"></figure><h3>Member lounge</h3><p>A quiet room to work, recover and meet the people you train with.</p></div>
-<div><figure class="ph" data-s="floor" data-k="Image" data-n="Training floor with rack and bench"></figure><h3>Training floor</h3><p>Racks, free weights and conditioning kit at our home club and partner gyms.</p></div>
-<div><figure class="ph" data-s="water" data-k="Image" data-n="Lakeshore at dawn, skyline behind the trail"></figure><h3>The waterfront</h3><p>Saturday long runs on the Martin Goodman Trail, coffee after.</p></div>
+<div><figure class="ph photo"><img src="photos/06-members-lounge.jpg" alt="Member lounge in the evening" loading="lazy"></figure><h3>Member lounge</h3><p>A quiet room to work, recover and meet the people you train with.</p></div>
+<div><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Training floor with rack and bench" loading="lazy"></figure><h3>Training floor</h3><p>Racks, free weights and conditioning kit at our home club and partner gyms.</p></div>
+<div><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Lakeshore at dawn, skyline behind the trail" loading="lazy"></figure><h3>The waterfront</h3><p>Saturday long runs on the Martin Goodman Trail, coffee after.</p></div>
 </div>
 </div></section>
 
@@ -336,10 +459,10 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <div class="bar"><h2>Membership<br>enhancements</h2><div class="ctl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
 <div class="track" id="track" tabindex="0" aria-label="Membership enhancements">
-<article class="slide"><figure class="ph" data-s="coach" data-k="Image" data-n="Coach and member, portrait"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="dexa" data-k="Image" data-n="Body composition scan"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="food" data-k="Image" data-n="High-protein plate, top view"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="massage" data-k="Image" data-n="Member on a treatment table"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach and member, portrait" loading="lazy"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/19-body-scan.jpg" alt="Body composition scan" loading="lazy"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="High-protein plate, top view" loading="lazy"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Member on a treatment table" loading="lazy"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
 </div>
 </div></section>
 
@@ -347,7 +470,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 
 <section class="apply" id="apply">
 <div class="left">
-<figure class="ph" data-s="skyline" data-k="Image" data-n="Toronto skyline at night from the lake, full-height"></figure>
+<figure class="ph photo"><img src="photos/21-skyline-night.jpg" alt="Toronto skyline at night from the lake, full-height" loading="lazy"></figure>
 <div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply now to be considered.</p></div></div>
 </div>
 <div class="right">
@@ -510,10 +633,6 @@ form.addEventListener('submit',e=>{e.preventDefault();
  form.querySelectorAll('input').forEach(i=>i.style.borderColor='');
  done.classList.add('on');form.reset()});
 }
-</script>
-<script type="module">
-const el=document.getElementById('app-live');
-try{const embed=await self.claude?.use?.('embed');await embed?.render?.(el,{server:'Artifacts',tool:'render_artifact',input:{slug:'https://claude.ai/artifact/BirEKThfdc72rWtLZAYyps'},editable:false,theme:'dark'})}catch(e){}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

@@ -133,6 +133,8 @@ html.nav-open{overflow:hidden}
 .ph{margin:0;position:relative;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;aspect-ratio:4/3}
 .ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph path{vector-effect:non-scaling-stroke}
+.ph.photo{background:#1a1a1a}
+.ph.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11.5px;line-height:1.3;color:var(--lead);background:rgba(227,224,218,.88);padding:4px 7px;border:1px solid rgba(42,41,39,.35);max-width:calc(100% - 20px)}
 
 /* hero */
@@ -412,7 +414,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.7" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
 </span></div>
 <div class="mk-top"><span><svg><use href="#aq-back"/></svg></span><span><svg><use href="#aq-more"/></svg></span></div>
-<div class="mk-hero"><img class="photo" src="img/events/saturday-long-run.jpg" alt="">
+<div class="mk-hero"><img class="photo" src="photos/23-saturday-long-run.jpg" alt="">
 <div class="mk-title"><span class="mk-badge"><svg><use href="#aq-lock"/></svg>MEMBERS</span><strong>Saturday Long Run</strong><p>Easy pace along the lakeshore, then coffee</p><div class="mk-meta">Sat, Dec 19 · 7:00 AM <i>10 KM</i><i>ALL PACES</i></div></div>
 </div>
 <div class="mk-body">
@@ -447,19 +449,19 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div><p>Everything you do for your health, logged in seconds and kept in one place.</p></div>
 </div>
 <div class="cards">
-<article><figure class="ph" data-s="food" data-k="Image" data-n="A meal being photographed for the food log, top view"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
-<article><figure class="ph" data-s="floor" data-k="Image" data-n="Lifting session, rack and bench"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
-<article><figure class="ph" data-s="water" data-k="Image" data-n="A run along the lakeshore"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
-<article><figure class="ph" data-s="dexa" data-k="Image" data-n="Body composition scan"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
-<article><figure class="ph" data-s="phone" data-k="Image" data-n="Supplements checklist on a phone"></figure><h3>Supplements</h3><p>List what you take, then tick each one off as you go.</p></article>
-<article><figure class="ph" data-s="guests" data-k="Image" data-n="Members chatting after a session"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
+<article><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="A meal being photographed for the food log, top view" loading="lazy"></figure><h3>Food log</h3><p>Snap a photo for an estimate of the dish, portion, calories and macros, or scan a barcode. Rings show calories left and protein, carbs and fat.</p></article>
+<article><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Lifting session, rack and bench" loading="lazy"></figure><h3>Workouts</h3><p>Log strength sessions set by set from an illustrated library of 451 exercises.</p></article>
+<article><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="A run along the lakeshore" loading="lazy"></figure><h3>Runs and cardio</h3><p>Record runs and other cardio alongside your lifting, so all your training sits together.</p></article>
+<article><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Body composition scan" loading="lazy"></figure><h3>Progress</h3><p>Weight against your goal, body composition scans and a streak for days logged.</p></article>
+<article><figure class="ph photo"><img src="photos/08-supplements.jpg" alt="Supplements checklist on a phone" loading="lazy"></figure><h3>Supplements</h3><p>List what you take, then tick each one off as you go.</p></article>
+<article><figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members chatting after a session" loading="lazy"></figure><h3>Community</h3><p>Channels for launch news, training, running and nutrition.</p></article>
 </div>
 </div></section>
 
 <section class="comm" id="community"><div class="wrap">
 <div class="rule"></div>
 <div class="grid">
-<figure class="ph" data-s="guests" data-k="Image" data-n="Members talking after a Saturday run, coffee in hand"></figure>
+<figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members talking after a Saturday run, coffee in hand" loading="lazy"></figure>
 <div>
 <h2>Train with<br>people who<br>read the studies</h2>
 <p style="margin-top:24px;font-size:19px">The community is where launch news lands first, coaches answer questions, and people share what's working, with the evidence attached.</p>
@@ -502,7 +504,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="acts" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px"><a class="btn" href="#apply">Apply now</a><a class="u" href="events.html">See the events</a></div>
 </div>
 </div>
-<figure class="ph wide" data-s="hero" data-k="Video" data-n="Club film, 16:9: members training at dawn, Toronto skyline through the windows"></figure>
+<figure class="ph wide photo"><img src="photos/01-strength-at-dawn.jpg" alt="Club film, 16:9: members training at dawn, Toronto skyline through the windows" loading="lazy"></figure>
 </div></section>
 
 <section class="ben" id="benefits"><div class="wrap">
@@ -512,43 +514,30 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div><p>When your application is accepted, you start with a full picture of where you are, a coach to plan from it, and a seat at every member event.</p><p class="note" style="margin:0">Draft benefits for review. Nothing here is a live offer yet.</p></div>
 </div>
 <div class="cards">
-<article><figure class="ph" data-s="test" data-k="Image" data-n="Member on a bike with VO2 mask, coach watching a screen"></figure><h3>Baseline testing day</h3><p>Body composition, VO2 max and bloodwork, so every recommendation starts from your numbers.</p></article>
-<article><figure class="ph" data-s="coach" data-k="Image" data-n="Coach with clipboard beside a member mid-squat"></figure><h3>One-to-one plan session</h3><p>Sit down with an Athletiqa coach to turn your results into a training and recovery plan.</p></article>
-<article><figure class="ph" data-s="card" data-k="Image" data-n="The oxblood metal members' card on a dark table"></figure><h3>Member card and number</h3><p>A numbered card that gets you into every member event and partner venue.</p></article>
-<article><figure class="ph" data-s="phone" data-k="Image" data-n="IQ on a phone, a graded answer on screen"></figure><h3>IQ evidence coach</h3><p>Ask anything and get an answer graded by the strength of the evidence, using your tracker and test results. Members only.</p></article>
-<article><figure class="ph" data-s="guests" data-k="Image" data-n="Members and guests talking at an evening event"></figure><h3>Two guest nights</h3><p>Bring two people a year to a member event. Referrals that join earn you both rewards.</p></article>
-<article><figure class="ph" data-s="lab" data-k="Image" data-n="A researcher presenting a study at Lab Night"></figure><h3>Priority at Lab Nights</h3><p>First access to seats when a researcher walks members through a study.</p></article>
+<article><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Member on a bike with VO2 mask, coach watching a screen" loading="lazy"></figure><h3>Baseline testing day</h3><p>Body composition, VO2 max and bloodwork, so every recommendation starts from your numbers.</p></article>
+<article><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach with clipboard beside a member mid-squat" loading="lazy"></figure><h3>One-to-one plan session</h3><p>Sit down with an Athletiqa coach to turn your results into a training and recovery plan.</p></article>
+<article><figure class="ph photo"><img src="photos/12-members-card.jpg" alt="The oxblood metal members' card on a dark table" loading="lazy"></figure><h3>Member card and number</h3><p>A numbered card that gets you into every member event and partner venue.</p></article>
+<article><figure class="ph photo"><img src="photos/13-iq-on-phone.jpg" alt="IQ on a phone, a graded answer on screen" loading="lazy"></figure><h3>IQ evidence coach</h3><p>Ask anything and get an answer graded by the strength of the evidence, using your tracker and test results. Members only.</p></article>
+<article><figure class="ph photo"><img src="photos/10-evening-social.jpg" alt="Members and guests talking at an evening event" loading="lazy"></figure><h3>Two guest nights</h3><p>Bring two people a year to a member event. Referrals that join earn you both rewards.</p></article>
+<article><figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="A researcher presenting a study at Lab Night" loading="lazy"></figure><h3>Priority at Lab Nights</h3><p>First access to seats when a researcher walks members through a study.</p></article>
 </div>
 </div></section>
 
-<section class="iqm" id="iq"><div class="wrap">
+<section class="iq" id="iq"><div class="wrap">
 <div class="rule"></div>
 <div class="grid">
-<div><div class="device" role="img" aria-label="Preview of the IQ coach answering a creatine question with a Strong evidence grade"><div class="notch"></div>
-<div class="screen">
-<div class="bar"><span class="logo">Athleti<span class="q"></span><span class="end">a</span></span><span>IQ coach</span></div>
-<div class="bub">I'm 42. Is creatine worth taking?</div>
-<div class="ans">
-<span class="chip" id="chip"></span>
-<p>Yes, if you lift. Alongside resistance training, creatine adds strength and lean mass in older adults across many trials.</p>
-<div><small>WHAT TO DO</small><p>3–5 g a day, any time. No loading phase needed.</p></div>
-<div><small>CHECK FIRST</small><p>Talk to your doctor if you have kidney disease.</p></div>
-</div>
-<div class="bub">What about cold plunges after lifting?</div>
-<div class="ans"><span class="chip" id="chip2"></span><p>They ease soreness, but straight after lifting they may blunt muscle gains. Plunge on rest days, or wait a few hours.</p></div>
-<div class="input">Ask IQ anything…</div>
-</div></div>
-<p class="prev">Design preview of IQ.</p>
+<div class="pics">
+<figure class="ph photo"><img src="photos/22-reading-iq.jpg" alt="A member reading an IQ answer on her phone in the lounge" loading="lazy"></figure>
+<figure class="ph photo"><img src="photos/13-iq-on-phone.jpg" alt="A member reading IQ on her phone after a session" loading="lazy"></figure>
 </div>
 <div>
 <span class="kicker">Members only</span>
 <h2>IQ, the<br>evidence<br>coach</h2>
-<p style="margin-top:24px;font-size:19px">Ask anything about training, nutrition, recovery or longevity. IQ answers from the research, grades every answer from scientific consensus down to anecdotal, and uses your tracker and test results to make it about you. It comes with club membership.</p>
-<a class="btn" href="#apply" style="margin-top:12px">Apply to the club</a>
+<p style="margin-top:28px">Ask anything about training, nutrition, recovery or longevity. IQ answers from the research, grades every answer from scientific consensus down to anecdotal, and uses your tracker and test results to make it about you.</p>
+<ul class="grades" id="grades"></ul>
+<a class="btn" href="#apply">Apply to the club</a>
 </div>
 </div>
-<div class="scale" id="scale"></div>
-<p class="note" style="margin-top:16px">Example questions to show the grading. IQ's grades will be reviewed by qualified advisors before launch.</p>
 </div></section>
 
 <section class="exp" id="experiences"><div class="wrap">
@@ -561,10 +550,10 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 </div>
 </div>
 <div class="stiles">
-<a class="stile" href="events.html#run"><figure class="ph" data-s="water" data-k="Image" data-n="Saturday long run along the lakeshore"></figure><h3>Run</h3><p>Saturday Long Run, Run Club and Training Groups.</p><span class="u">See runs</span></a>
-<a class="stile" href="events.html#strength"><figure class="ph" data-s="floor" data-k="Image" data-n="Strength clinic, coach cueing a lift"></figure><h3>Strength</h3><p>Strength Clinics, Mobility Sessions and Testing Days*.</p><span class="u">See strength</span></a>
-<a class="stile" href="events.html#recover"><figure class="ph" data-s="sauna" data-k="Image" data-n="Sauna social at a partner venue"></figure><h3>Recover</h3><p>Sauna and Cold Plunge Socials*, Recovery Partners* and a Seasonal Retreat*.</p><span class="u">See recovery</span></a>
-<a class="stile" href="events.html#learn"><figure class="ph" data-s="lab" data-k="Image" data-n="Lab night, a speaker walking through a study"></figure><h3>Learn &amp; eat</h3><p>Lab Nights, Guest Speakers, Nutrition Q&amp;A and Supper Club.</p><span class="u">See talks and dinners</span></a>
+<a class="stile" href="events.html#run"><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Saturday long run along the lakeshore" loading="lazy"></figure><h3>Run</h3><p>Saturday Long Run, Run Club and Training Groups.</p><span class="u">See runs</span></a>
+<a class="stile" href="events.html#strength"><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Strength clinic, coach cueing a lift" loading="lazy"></figure><h3>Strength</h3><p>Strength Clinics, Mobility Sessions and Testing Days*.</p><span class="u">See strength</span></a>
+<a class="stile" href="events.html#recover"><figure class="ph photo"><img src="photos/03-cold-plunge.jpg" alt="Sauna social at a partner venue" loading="lazy"></figure><h3>Recover</h3><p>Sauna and Cold Plunge Socials*, Recovery Partners* and a Seasonal Retreat*.</p><span class="u">See recovery</span></a>
+<a class="stile" href="events.html#learn"><figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="Lab night, a speaker walking through a study" loading="lazy"></figure><h3>Learn &amp; eat</h3><p>Lab Nights, Guest Speakers, Nutrition Q&amp;A and Supper Club.</p><span class="u">See talks and dinners</span></a>
 </div>
 <p class="note also">Also included: Member Directory, Member Lounge*, IQ Evidence Notes. *At partner venues across Toronto.</p>
 </div></section>
@@ -574,11 +563,11 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="grid">
 <div>
 <h2>Recovery,<br>graded</h2>
-<div class="ritual"><figure class="ph" data-s="sauna" data-k="Image" data-n="Barrel sauna"></figure><div><h3>Sauna</h3><p>Regular sauna use is linked to better heart health in long-term studies, though not yet proven by trials.</p><span class="g" id="g1"></span></div></div>
-<div class="ritual"><figure class="ph" data-s="plunge" data-k="Image" data-n="Cold plunge tub with steam"></figure><div><h3>Cold plunge</h3><p>Helps soreness feel better. Straight after lifting, it may blunt muscle gains, so we time it.</p><span class="g" id="g2"></span></div></div>
-<div class="ritual"><figure class="ph" data-s="sleep" data-k="Image" data-n="Bed, window, moon"></figure><div><h3>Sleep</h3><p>Seven or more hours a night. The recovery tool with the strongest evidence, and it's free.</p><span class="g" id="g3"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Barrel sauna" loading="lazy"></figure><div><h3>Sauna</h3><p>Regular sauna use is linked to better heart health in long-term studies, though not yet proven by trials.</p><span class="g" id="g1"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/16-cold-plunge-tub.jpg" alt="Cold plunge tub with steam" loading="lazy"></figure><div><h3>Cold plunge</h3><p>Helps soreness feel better. Straight after lifting, it may blunt muscle gains, so we time it.</p><span class="g" id="g2"></span></div></div>
+<div class="ritual"><figure class="ph photo"><img src="photos/17-sleep.jpg" alt="Bed, window, moon" loading="lazy"></figure><div><h3>Sleep</h3><p>Seven or more hours a night. The recovery tool with the strongest evidence, and it's free.</p><span class="g" id="g3"></span></div></div>
 </div>
-<figure class="ph big" data-s="plunge2" data-k="Image" data-n="Member in a cold plunge, steam rising, towel on the rail"></figure>
+<figure class="ph big photo"><img src="photos/03-cold-plunge.jpg" alt="Member in a cold plunge, steam rising, towel on the rail" loading="lazy"></figure>
 </div>
 </div></section>
 
@@ -586,9 +575,9 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <h2>Toronto spaces</h2>
 <div class="trio">
-<div><figure class="ph" data-s="lounge" data-k="Image" data-n="Member lounge in the evening"></figure><h3>Member lounge</h3><p>A quiet room to work, recover and meet the people you train with.</p></div>
-<div><figure class="ph" data-s="floor" data-k="Image" data-n="Training floor with rack and bench"></figure><h3>Training floor</h3><p>Racks, free weights and conditioning kit at our home club and partner gyms.</p></div>
-<div><figure class="ph" data-s="water" data-k="Image" data-n="Lakeshore at dawn, skyline behind the trail"></figure><h3>The waterfront</h3><p>Saturday long runs on the Martin Goodman Trail, coffee after.</p></div>
+<div><figure class="ph photo"><img src="photos/06-members-lounge.jpg" alt="Member lounge in the evening" loading="lazy"></figure><h3>Member lounge</h3><p>A quiet room to work, recover and meet the people you train with.</p></div>
+<div><figure class="ph photo"><img src="photos/01-strength-at-dawn.jpg" alt="Training floor with rack and bench" loading="lazy"></figure><h3>Training floor</h3><p>Racks, free weights and conditioning kit at our home club and partner gyms.</p></div>
+<div><figure class="ph photo"><img src="photos/18-waterfront-dawn.jpg" alt="Lakeshore at dawn, skyline behind the trail" loading="lazy"></figure><h3>The waterfront</h3><p>Saturday long runs on the Martin Goodman Trail, coffee after.</p></div>
 </div>
 </div></section>
 
@@ -596,10 +585,10 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 <div class="rule"></div>
 <div class="bar"><h2>Membership<br>enhancements</h2><div class="ctl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
 <div class="track" id="track" tabindex="0" aria-label="Membership enhancements">
-<article class="slide"><figure class="ph" data-s="coach" data-k="Image" data-n="Coach and member, portrait"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="dexa" data-k="Image" data-n="Body composition scan"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="food" data-k="Image" data-n="High-protein plate, top view"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
-<article class="slide"><figure class="ph" data-s="massage" data-k="Image" data-n="Member on a treatment table"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="Coach and member, portrait" loading="lazy"></figure><div><h3>Personal coaching</h3><p>Work one-to-one with a coach who builds your plan from your test results and reviews it as the evidence changes.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/19-body-scan.jpg" alt="Body composition scan" loading="lazy"></figure><div><h3>Testing days</h3><p>Repeat body composition, VO2 max and bloodwork through the year, and see the change in your tracker.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/07-food-log.jpg" alt="High-protein plate, top view" loading="lazy"></figure><div><h3>Nutrition consults</h3><p>Sessions with a registered dietitian. Practical, graded advice, no fad diets.</p><a class="u" href="#apply">Learn more</a></div></article>
+<article class="slide"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Member on a treatment table" loading="lazy"></figure><div><h3>Recovery partners</h3><p>Member rates at physiotherapy, massage and sauna partners we've vetted.</p><a class="u" href="#apply">Learn more</a></div></article>
 </div>
 </div></section>
 
@@ -607,7 +596,7 @@ section h2{animation:rise linear both;animation-timeline:view();animation-range:
 
 <section class="apply" id="apply">
 <div class="left">
-<figure class="ph" data-s="skyline" data-k="Image" data-n="Toronto skyline at night from the lake, full-height"></figure>
+<figure class="ph photo"><img src="photos/21-skyline-night.jpg" alt="Toronto skyline at night from the lake, full-height" loading="lazy"></figure>
 <div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply now to be considered.</p></div></div>
 </div>
 <div class="right">
@@ -753,9 +742,7 @@ document.querySelectorAll('.ph').forEach(el=>{
 
 const dots=n=>'<span class="dots">'+[1,2,3,4,5].map(i=>`<i${i<=n?' class="f"':''}></i>`).join('')+'</span>';
 const G=[['Consensus',5,'Major scientific bodies and meta-analyses agree.','Do adults need 7 or more hours of sleep?'],['Strong',4,'Many well-run trials in people point the same way.','How much protein do I need to build muscle?'],['Moderate',3,'Some good trials; results mixed or limited.','Do I have to train to failure to grow?'],['Preliminary',2,'Early signals: small studies, animal work.','Is zone 2 best for mitochondria?'],['Anecdotal',1,'People report it; nobody has tested it properly.','Do daily cold plunges extend lifespan?']];
-document.getElementById('scale').innerHTML=G.map(g=>`<div class="row"><b>${g[0]}${dots(g[1])}</b><span>${g[2]}</span><q>${g[3]}</q></div>`).join('');
-document.getElementById('chip').innerHTML=dots(4)+'Strong evidence';
-document.getElementById('chip2').innerHTML=dots(3)+'Moderate evidence';
+document.getElementById('grades').innerHTML=G.map(g=>`<li><span>${g[0]}</span>${dots(g[1])}</li>`).join('');
 const V=[['Tracker: food, workouts, runs, progress, supplements','Free','Included'],['IQ evidence coach','—','Members only, using your data'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply, then join']];
 document.getElementById('vs').innerHTML=V.map(r=>`<tr><td>${r[0]}</td><td${r[1]==='—'?' class="no"':''}>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
