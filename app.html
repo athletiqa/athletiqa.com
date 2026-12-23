@@ -80,6 +80,9 @@ html.nav-open{overflow:hidden}
 .mk::after{right:-3px;top:28%;height:13%;background:linear-gradient(270deg,#9c9ea3,#e4e5e8)}
 .mk-screen{position:relative;height:100%;border-radius:47px;overflow:hidden;background:#000;color:#fff;box-shadow:0 0 0 5px #000;font-size:3.95cqw;line-height:1.25;letter-spacing:-.01em;font-family:var(--sans)}
 .mk-screen svg{display:block}
+.mk-screen.real{background:#f2f2f4}
+.mk-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.mk-screen.real .mk-home{background:#0b0b0c}
 .mk-island{position:absolute;top:.75em;left:50%;transform:translateX(-50%);width:7.2em;height:2.05em;border-radius:1.2em;background:#000;z-index:4}
 .mk-status{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:3.5em;padding:.25em 2em 0 2.3em;font-weight:600;color:#0b0b0c}
 .mk-status .ic{display:flex;gap:.35em;align-items:center}
@@ -447,40 +450,20 @@ html{overflow-x:clip}
 </div>
 <div>
 <div class="mk-stage">
-<div class="mk" role="img" aria-label="The Athletiqa app's members-only Club tab: a Saturday Long Run to reserve, Ask IQ with a Strong evidence grade, and this week's club events">
-<div class="mk-screen" aria-hidden="true">
+<div class="mk" role="img" aria-label="The Athletiqa app's Home screen: calories left, protein, carbs and fat, today's meal plan and water">
+<div class="mk-screen real" aria-hidden="true">
+<img class="mk-shot" src="img/app/home.webp" alt="" width="720" height="1565" loading="eager">
 <div class="mk-island"></div>
 <div class="mk-status"><span>9:41</span><span class="ic">
 <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
 <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 10.6l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM2.6 5.6l1.4 1.6a5.4 5.4 0 0 1 7 0l1.4-1.6a7.5 7.5 0 0 0-9.8 0zM0 2.7l1.4 1.6a9.4 9.4 0 0 1 12.2 0L15 2.7a11.5 11.5 0 0 0-15 0z" fill="currentColor"/></svg>
 <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.8" y="4" width="1.7" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
 </span></div>
-<div class="mk-top"><span><svg><use href="#aq-back"/></svg></span><span><svg><use href="#aq-more"/></svg></span></div>
-<div class="mk-hero"><img class="photo" src="photos/23-saturday-long-run.jpg" alt="">
-<div class="mk-title"><span class="mk-badge"><svg><use href="#aq-lock"/></svg>MEMBERS</span><strong>Saturday Long Run</strong><p>Easy pace along the lakeshore, then coffee</p><div class="mk-meta">Sat, Dec 19 · 7:00 AM <i>10 KM</i><i>ALL PACES</i></div></div>
-</div>
-<div class="mk-body">
-<div class="mk-cta"><b></b>Reserve your spot</div>
-<div class="mk-iq"><span class="ic">IQ</span><div><b>Ask IQ</b><small>Is creatine worth taking after 40?</small><span class="mk-grade"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i>STRONG</span></div><svg><use href="#aq-back"/></svg></div>
-<div class="mk-h">This week at the club</div>
-<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-heart"/></svg></span><div><b>Sauna &amp; Cold Plunge</b><small>Sun, Dec 20 · Partner venue</small></div><svg><use href="#aq-back"/></svg></div>
-<div class="mk-row"><img src="img/exercises/squat.webp" alt=""><div><b>Strength Clinic</b><small>Tue, Dec 22 · <em>4 spots left</em></small></div><svg><use href="#aq-back"/></svg></div>
-<div class="mk-row"><span class="mk-tile"><svg><use href="#aq-evidence"/></svg></span><div><b>Lab Night: Sleep</b><small>Wed, Dec 23 · 7:00 PM</small></div><svg><use href="#aq-back"/></svg></div>
-</div>
-<div class="mk-dock">
-<div class="mk-tabs">
-<div><svg><use href="#aq-today"/></svg>Today</div>
-<div><svg><use href="#aq-train"/></svg>Train</div>
-<div class="on"><svg><use href="#aq-club"/></svg>Club</div>
-<div><svg><use href="#aq-profile"/></svg>Profile</div>
-</div>
-<div class="mk-plus"><svg><use href="#aq-add"/></svg></div>
-</div>
 <div class="mk-home"></div>
 </div>
 </div>
 </div>
-<p class="prev">Design preview of the Club tab, for members.</p>
+<p class="prev">The free app's Home screen.</p>
 </div>
 </div></section>
 
