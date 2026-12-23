@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <title>Apply to join · Athletiqa</title>
-<meta name="claude:search" content="Athletiqa join page: the application form for the private members club in Toronto. Two steps: apply, then a conversation with the membership team.">
+<meta name="claude:search" content="Athletiqa join page: how to apply to the private members club in Toronto. Applications are only taken in the free Athletiqa app: download it, submit the application form there, then a conversation with the membership team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -260,23 +260,22 @@ html.nav-open{overflow:hidden}
 .apply .left .ov .shade{background:rgba(0,0,0,.72);padding:22px 24px;display:inline-block;max-width:100%}
 .apply .left .ov p{color:#eee;margin:10px 0 0;font-size:19px}
 .apply .right{background:#fff;color:#000;padding:0 clamp(20px,5vw,64px) 48px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd;margin:0 calc(-1*clamp(20px,5vw,64px)) 40px;padding:0 clamp(20px,5vw,64px)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #ddd;margin:0 calc(-1*clamp(20px,5vw,64px)) 40px;padding:0 clamp(20px,5vw,64px)}
 .tabs div{padding:24px 0 18px}
 .tabs div+div{border-left:1px solid #ddd;padding-left:16px;color:#999}
 .tabs span{display:block;font-family:var(--mono);font-size:11px;color:#777}
-.right h3{text-transform:none;font-size:26px;font-weight:500;letter-spacing:-.01em;margin-bottom:24px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .full{grid-column:1/-1}
-input,select,textarea{width:100%;font:16px var(--sans);color:#000;background:#fff;border:1px solid #9a9a9a;border-radius:0;padding:16px 14px;min-height:56px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid #000;outline-offset:-1px}
-form .small{font-size:13.5px;color:#666;margin:4px 0 0}
-form .btn{background:#000;color:#fff;width:100%}
-form .btn:hover{background:#333}
-#done{display:none;border:1px solid #000;padding:18px;margin-top:20px}
-#done.on{display:block}
+.right h3{text-transform:none;font-size:26px;font-weight:500;letter-spacing:-.01em;margin-bottom:16px}
+.right .lead{font-size:18px;color:#333;margin:0 0 28px;max-width:34em}
+.steps{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid #ddd}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:18px 0;border-bottom:1px solid #ddd}
+.steps li span{font-family:var(--mono);font-size:12px;color:#777;padding-top:4px}
+.steps li b{font-weight:500;font-size:18px}
+.steps li em{grid-column:2;font-style:normal;color:#555;font-size:15.5px}
+.right .btn{background:#000;color:#fff;width:100%;justify-content:center}
+.right .btn:hover{background:#333}
+.right .small{font-size:13.5px;color:#666;margin:14px 0 0}
 @media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr)}.apply .left{min-height:480px}}
-@media(max-width:440px){form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.tabs{font-size:14px}.tabs div+div{padding-left:10px}}
 
 /* footer */
 footer{padding-top:64px;overflow:hidden}
@@ -363,25 +362,19 @@ html{overflow-x:clip}
 <section class="apply" id="apply">
 <div class="left">
 <figure class="ph photo"><img src="photos/21-skyline-night.jpg" alt="Toronto skyline at night from the lake, full-height" loading="lazy"></figure>
-<div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply now to be considered.</p></div></div>
+<div class="ov"><div class="shade"><h2>Applications<br>open</h2><p>Founding membership is capped. Apply in the free app to be considered.</p></div></div>
 </div>
 <div class="right">
-<div class="tabs"><div><span>01</span>Apply</div><div><span>02</span>Conversation</div></div>
-<h3>Two steps, and you're considered.</h3>
-<form id="form" novalidate>
-<input id="fn" name="fn" placeholder="First name" autocomplete="given-name" required aria-label="First name">
-<input id="ln" name="ln" placeholder="Last name" autocomplete="family-name" required aria-label="Last name">
-<input id="em" name="em" class="full" type="email" placeholder="Email" autocomplete="email" required aria-label="Email">
-<input id="pc" name="pc" placeholder="Postal code" autocomplete="postal-code" aria-label="Postal code">
-<input id="job" name="job" placeholder="What you do" aria-label="What you do">
-<select id="tr" name="tr" class="full" aria-label="Where you train now"><option value="">Where do you train now?</option><option>A big-box gym</option><option>A boutique studio</option><option>At home or outdoors</option><option>I'm getting started</option></select>
-<textarea id="why" name="why" class="full" placeholder="What would you bring to the club?" aria-label="What would you bring to the club"></textarea>
-<p class="small full">By applying, you agree that the Athletiqa membership team may contact you about your application.</p>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<button class="btn full" type="submit">Submit application</button>
-<p class="small full" id="ferr" role="alert" hidden>Your application didn't send. Please try again, or email <a href="mailto:athletiqa@gmail.com">athletiqa@gmail.com</a>.</p>
-</form>
-<div id="done" role="status"><b>Thanks.</b> Your application is with the membership team, who reply within two weeks.</div>
+<div class="tabs"><div><span>01</span>Download</div><div><span>02</span>Apply</div><div><span>03</span>Conversation</div></div>
+<h3>Applications are in the app.</h3>
+<p class="lead">You apply to the club through the free Athletiqa app, and only there. There's no form on this website.</p>
+<ol class="steps">
+<li><span>01</span><b>Download the free app</b><em>Athletiqa for iPhone, on the App Store.</em></li>
+<li><span>02</span><b>Submit the application form</b><em>Open the app and send your application. It takes a few minutes.</em></li>
+<li><span>03</span><b>A conversation</b><em>The membership team reviews every application and replies within two weeks.</em></li>
+</ol>
+<a class="btn" href="https://apps.apple.com/app/id6849442093">Download on the App Store</a>
+<p class="small">On a computer? Search for Athletiqa in the App Store on your iPhone.</p>
 </div>
 </section>
 
@@ -413,24 +406,6 @@ matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setN
 const mq=document.getElementById('mq'),mqb=document.getElementById('mqb');
 mqb.addEventListener('click',()=>{const p=mq.classList.toggle('paused');mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Play scrolling text':'Pause scrolling text')});
 
-/* send form submissions to athletiqa@gmail.com via FormSubmit (static site, no server) */
-const SEND_TO='https://formsubmit.co/ajax/athletiqa@gmail.com';
-const send=async data=>{const r=await fetch(SEND_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status)};
-/* form */
-const form=document.getElementById('form'),done=document.getElementById('done'),ferr=document.getElementById('ferr');
-form.addEventListener('submit',async e=>{e.preventDefault();
- const bad=[...form.querySelectorAll('[required]')].find(i=>!i.checkValidity());
- if(bad){bad.focus();bad.style.borderColor='#b00020';return}
- form.querySelectorAll('input').forEach(i=>i.style.borderColor='');
- if(form.elements._honey.value)return;
- const v=id=>document.getElementById(id).value.trim(), btn=form.querySelector('button[type=submit]');
- btn.disabled=true;btn.textContent='Sending…';ferr.hidden=true;
- try{
-  await send({_subject:'New membership application: '+v('fn')+' '+v('ln'),_template:'table',_replyto:v('em'),
-   'First name':v('fn'),'Last name':v('ln'),'Email':v('em'),'Postal code':v('pc'),'What they do':v('job'),'Where they train now':v('tr'),'What they would bring':v('why')});
-  done.classList.add('on');form.reset();
- }catch(x){ferr.hidden=false}
- finally{btn.disabled=false;btn.textContent='Submit application'}});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

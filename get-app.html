@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* App Store switch: when the app is live, paste its App Store link between the quotes.
-   This page will then send every visitor straight to the App Store. */
-const APP_STORE_URL='';
+/* App Store switch: this page sends every visitor straight to the App Store link below.
+   Empty the quotes to show the page instead. */
+const APP_STORE_URL='https://apps.apple.com/app/id6849442093';
 if(APP_STORE_URL)location.replace(APP_STORE_URL);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@ if(APP_STORE_URL)location.replace(APP_STORE_URL);
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <title>Get the app · Athletiqa</title>
-<meta name="claude:search" content="Athletiqa get-the-app page: join the beta for the free tracker app. Once the app is on the App Store this page redirects there.">
+<meta name="claude:search" content="Athletiqa get-the-app page: redirects to the free Athletiqa app on the App Store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -453,13 +453,8 @@ html{overflow-x:clip}
 <section class="beta getapp" id="beta"><div class="wrap grid">
 <div><h1>Get the<br>app</h1></div>
 <div>
-<p style="font-size:19px">Beta members get the app first. Coming to the App Store after the beta.</p>
-<form id="bform" novalidate>
-<div class="row2"><input id="bem" name="bem" type="email" placeholder="Email" autocomplete="email" required aria-label="Email"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<button class="btn" type="submit">Join the beta</button></div>
-</form>
-<p class="small" id="berr" role="alert" hidden>That didn't go through. Please try again, or email <a href="mailto:athletiqa@gmail.com">athletiqa@gmail.com</a>.</p>
-<div id="bdone" role="status"><b>You're on the list.</b> We'll send your beta invite to this address.</div>
+<p style="font-size:19px">Athletiqa is on the App Store. Free, for iPhone.</p>
+<a class="btn" href="https://apps.apple.com/app/id6849442093">Open the App Store</a>
 </div>
 </div></section>
 </main>
@@ -467,7 +462,7 @@ html{overflow-x:clip}
 <footer><div class="wrap">
 <div class="cols">
 <div class="tag">The home of<br>honest science.</div>
-<div><h4>App</h4><ul><li><a href="app.html#features">Free app</a></li><li><a href="app.html#community">App community</a></li><li><a href="get-app.html">Join the beta</a></li></ul></div>
+<div><h4>App</h4><ul><li><a href="app.html#features">Free app</a></li><li><a href="app.html#community">App community</a></li><li><a href="get-app.html">Get the app</a></li></ul></div>
 <div><h4>Club</h4><ul><li><a href="member-benefits.html#benefits">Member benefits</a></li><li><a href="member-benefits.html#iq">IQ coach</a></li><li><a href="index.html">Events</a></li><li><a href="member-benefits.html#spaces">Spaces</a></li><li><a href="join.html">Apply to join</a></li></ul></div>
 <div><h4>Social</h4><ul><li><a href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -484,18 +479,7 @@ mb.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
 document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
 matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
-const bf=document.getElementById('bform'),be=document.getElementById('bem');
-/* send form submissions to athletiqa@gmail.com via FormSubmit (static site, no server) */
-const SEND_TO='https://formsubmit.co/ajax/athletiqa@gmail.com';
-const send=async data=>{const r=await fetch(SEND_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status)};
-bf.addEventListener('submit',async e=>{e.preventDefault();
- if(!be.checkValidity()){be.focus();be.style.borderColor='#b00020';return}be.style.borderColor='';
- if(bf.elements._honey.value)return;
- const btn=bf.querySelector('button[type=submit]'),berr=document.getElementById('berr');
- btn.disabled=true;btn.textContent='Sending…';berr.hidden=true;
- try{await send({_subject:'New beta sign-up: '+be.value.trim(),_template:'table',_replyto:be.value.trim(),'Email':be.value.trim(),'Signed up for':'Athletiqa app beta'});document.getElementById('bdone').classList.add('on');bf.reset()}
- catch(x){berr.hidden=false}
- finally{btn.disabled=false;btn.textContent='Join the beta'}});
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
