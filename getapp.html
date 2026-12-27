@@ -15,7 +15,20 @@ if(APP_STORE_URL)location.replace(APP_STORE_URL);
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <title>Get the app · Athletiqa</title>
-<meta name="claude:search" content="Athletiqa get-the-app page: redirects to the free Athletiqa app on the App Store.">
+<meta name="description" content="Get the free Athletiqa app for iPhone on the App Store. Track food, workouts, runs and progress, and apply to the Toronto members club in the app.">
+<link rel="canonical" href="https://athletiqa.com/getapp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athletiqa">
+<meta property="og:title" content="Get the app · Athletiqa">
+<meta property="og:description" content="Get the free Athletiqa app for iPhone on the App Store. Track food, workouts, runs and progress, and apply to the Toronto members club in the app.">
+<meta property="og:url" content="https://athletiqa.com/getapp">
+<meta property="og:image" content="https://athletiqa.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Athletiqa members with coffee after a Saturday long run on the Toronto waterfront">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6849442093">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -304,6 +317,9 @@ section.getapp form{display:block;max-width:440px}
 section.getapp .row2{flex-wrap:wrap}
 section.getapp .row2 input,section.getapp .row2 .btn{flex:1 1 100%}
 .getapp h1{font-size:clamp(48px,7vw,96px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:#000;padding:12px 18px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+#content:focus,main:focus{outline:none}
 </style>
 <style>
 /* app page */
@@ -416,6 +432,7 @@ html{overflow-x:clip}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="aq-today" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h8M18 9.5V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="aq-train" viewBox="0 0 24 24"><path d="M7 7.5v9M17 7.5v9M4 10v4M20 10v4M7 12h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -442,7 +459,7 @@ html{overflow-x:clip}
 <filter id="pn" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>
 
-<nav id="nav"><div class="wrap">
+<nav id="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Athletiqa home"><svg class="wm" style="aspect-ratio:16726/1640" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 16726 1640"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1921.3 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3891.6 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(6034.0 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(7812.3 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(9675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(11645.9 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(12828.2 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M14082.3 437.4 L14649.6 -130.0 L14267.8 -130.0 L13700.4 437.4 Z"/><path transform="translate(15343.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></a>
 <div class="links" id="links">
 <a href="member-benefits.html">Membership</a><a href="app.html">App</a><a href="app.html#faq">FAQ</a><a class="m-apply" href="getapp">Get the free app</a>
@@ -450,6 +467,7 @@ html{overflow-x:clip}
 <div class="cta"><a class="btn" href="join.html">Apply to join</a><a class="u" href="getapp">Get the app</a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button></div>
 </div></nav>
 <main id="top">
+<span id="content" tabindex="-1"></span>
 <section class="beta getapp" id="beta"><div class="wrap grid">
 <div><h1>Get the<br>app</h1></div>
 <div>
@@ -466,7 +484,7 @@ html{overflow-x:clip}
 <div><h4>Club</h4><ul><li><a href="member-benefits.html#benefits">Member benefits</a></li><li><a href="member-benefits.html#iq">IQ coach</a></li><li><a href="index.html">Events</a></li><li><a href="member-benefits.html#spaces">Spaces</a></li><li><a href="join.html">Apply to join</a></li></ul></div>
 <div><h4>Social</h4><ul><li><a href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
-<div class="legal"><a href="#top">Privacy policy</a><a href="#top">Health data policy</a><a href="terms.html">Terms and conditions</a><span style="margin-left:auto">Toronto, Canada</span></div>
+<div class="legal"><a href="privacy.html">Privacy policy</a><a href="privacy.html#health">Health data policy</a><a href="terms.html">Terms and conditions</a><a href="support.html">Support</a><span style="margin-left:auto">Toronto, Canada</span></div>
 </div>
 <span class="logo giant" aria-hidden="true"><svg class="wm" style="aspect-ratio:13975/1617" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="8 0 13975 1617"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M247 0H8L544 1490H804L1339 0H1101L679 1219H667ZM287 583H1060V395H287Z"/><path transform="translate(1558.1 0)" d="M46 1297V1490H1200V1297H736V0H512V1297Z"/><path transform="translate(3193.2 0)" d="M120 0V1490H345V842H1087V1490H1312V0H1087V649H345V0Z"/><path transform="translate(5014.4 0)" d="M120 0V1490H345V193H1020V0Z"/><path transform="translate(6472.5 0)" d="M120 0V1490H1055V1297H345V848H1005V656H345V193H1062V0Z"/><path transform="translate(8009.6 0)" d="M46 1297V1490H1200V1297H736V0H512V1297Z"/><path transform="translate(9644.7 0)" d="M345 1490V0H120V1490Z"/><path transform="translate(10498.8 0)" d="M744 -20Q552 -20 400.0 72.0Q248 164 160.0 335.5Q72 507 72 744Q72 983 160.0 1154.5Q248 1326 400.0 1418.0Q552 1510 744 1510Q938 1510 1089.0 1418.0Q1240 1326 1327.5 1154.5Q1415 983 1415 744Q1415 506 1327.5 335.0Q1240 164 1089.0 72.0Q938 -20 744 -20ZM744 185Q873 185 974.0 249.0Q1075 313 1133.5 438.0Q1192 563 1192 744Q1192 926 1133.5 1051.5Q1075 1177 974.0 1241.0Q873 1305 744 1305Q616 1305 514.5 1241.0Q413 1177 354.0 1051.5Q295 926 295 744Q295 563 354.0 438.0Q413 313 514.5 249.0Q616 185 744 185Z"/><path d="M11693.1 453.3 L12253.9 -107.5 L11935.7 -107.5 L11374.9 453.3 Z"/><path transform="translate(12644.0 0)" d="M247 0H8L544 1490H804L1339 0H1101L679 1219H667ZM287 583H1060V395H287Z"/></g></svg></span>
 </footer>
@@ -482,6 +500,5 @@ matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setN
 
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

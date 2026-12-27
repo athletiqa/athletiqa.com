@@ -10,6 +10,18 @@
 <meta name="theme-color" content="#000000">
 <title>Athletiqa · Private members club, Toronto</title>
 <meta name="description" content="Athletiqa is a private members club in Toronto. Group runs, strength clinics, recovery socials and lab nights, with IQ, the coach that grades how strong the evidence is.">
+<link rel="canonical" href="https://athletiqa.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athletiqa">
+<meta property="og:title" content="Athletiqa · Private members club, Toronto">
+<meta property="og:description" content="Athletiqa is a private members club in Toronto. Group runs, strength clinics, recovery socials and lab nights, with IQ, the coach that grades how strong the evidence is.">
+<meta property="og:url" content="https://athletiqa.com/">
+<meta property="og:image" content="https://athletiqa.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Athletiqa members with coffee after a Saturday long run on the Toronto waterfront">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -88,7 +100,7 @@ html.nav-open{overflow:hidden}
 .slide.on .ph{transform:scale(1)}
 .slide .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75))}
 .slide .cap{left:auto;right:var(--pad);bottom:28px}
-.slide h1{font-size:clamp(44px,min(7.4vw,10.5vh),112px);max-width:16ch;margin-bottom:22px}
+.slide h1,.slide .t{font-size:clamp(44px,min(7.4vw,10.5vh),112px);max-width:16ch;margin-bottom:22px}
 .slide h1.logo{font-size:clamp(30px,7vw,104px);--ls:.22em;margin-bottom:28px;font-weight:600;letter-spacing:var(--ls)}
 .slide .sub{font-size:clamp(17px,1.6vw,21px);color:var(--soft);max-width:34ch;margin:0 auto 34px}
 .slide>*{transform:translateY(18px);opacity:0;transition:transform .9s .25s,opacity .9s .25s}
@@ -106,7 +118,8 @@ html.nav-open{overflow:hidden}
 .dots button[aria-current=true]::after{animation:fill var(--dur,7s) linear forwards}
 .paused .dots button[aria-current=true]::after{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-@media(max-width:600px){.hero .arrow{display:none}.slide .cap{display:none}}
+.reduced .pp{display:none}
+@media(max-width:600px){.hero .arrow:not(.pp){display:none}.slide .cap{display:none}}
 
 /* ---------- intro ---------- */
 .intro .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px clamp(40px,6vw,96px);align-items:center}
@@ -236,17 +249,25 @@ html{overflow-x:clip}
 .logo .wm{display:block;height:0.801em;width:auto;overflow:visible;flex:none}
 .logo .wm[role=img]{height:0.801em}
 .giant .wm{height:0.79em;margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:#000;padding:12px 18px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+#content:focus,main:focus{outline:none}
 </style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://athletiqa.com/#org","name":"Athletiqa","url":"https://athletiqa.com/","logo":"https://athletiqa.com/icons/icon-512.png","email":"members@athletiqa.com","description":"A private, application-based members club for Toronto professionals, with a free tracker app.","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/athletiqa/","https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093"]},{"@type":"WebSite","@id":"https://athletiqa.com/#site","url":"https://athletiqa.com/","name":"Athletiqa","publisher":{"@id":"https://athletiqa.com/#org"}}]}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h0" stroke-width="2.6"/></g></symbol>
  </svg>
 
-<nav id="nav"><div class="wrap">
+<nav id="nav" aria-label="Main"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Athletiqa home"><svg class="wm" style="aspect-ratio:16726/1640" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 16726 1640"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1921.3 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3891.6 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(6034.0 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(7812.3 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(9675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(11645.9 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(12828.2 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M14082.3 437.4 L14649.6 -130.0 L14267.8 -130.0 L13700.4 437.4 Z"/><path transform="translate(15343.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></a>
 <div class="links" id="links">
 <a href="member-benefits.html">Membership</a><a href="app.html">App</a><a href="app.html#faq">FAQ</a><a class="m-apply" href="getapp">Get the free app</a>
@@ -255,31 +276,34 @@ html{overflow-x:clip}
 </div></nav>
 
 <main id="top">
+<span id="content" tabindex="-1"></span>
 
 <!-- HERO: three rotating slides -->
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Athletiqa highlights">
  <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 3">
-  <figure class="ph photo"><img src="photos/09-after-the-run.jpg" alt="Members with coffee after a Saturday long run on the waterfront"></figure>
+  <figure class="ph photo"><img width="1600" height="1197" src="photos/09-after-the-run.webp" alt="Members with coffee after a Saturday long run on the waterfront"></figure>
   <span class="label">Private members club · Toronto</span>
-  <h1 class="logo" aria-label="Athletiqa"><svg class="wm" style="aspect-ratio:14760/1640" role="img" aria-label="Athletiqa" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 14760 1640"><title>Athletiqa</title><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3400.1 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(5296.7 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(6829.2 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(8446.8 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(10171.4 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(11107.9 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M12361.9 437.4 L12929.3 -130.0 L12547.5 -130.0 L11980.1 437.4 Z"/><path transform="translate(13376.9 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></h1>
+  <h1 class="logo" aria-label="Athletiqa, a private members club in Toronto"><svg class="wm" style="aspect-ratio:14760/1640" role="img" aria-label="Athletiqa" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 14760 1640"><title>Athletiqa</title><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3400.1 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(5296.7 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(6829.2 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(8446.8 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(10171.4 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(11107.9 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M12361.9 437.4 L12929.3 -130.0 L12547.5 -130.0 L11980.1 437.4 Z"/><path transform="translate(13376.9 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></h1>
+  <p class="sub">Group runs, strength clinics and recovery, built on honest science. For Toronto professionals.</p>
   <a class="ob" href="join.html">Apply to join</a>
  </div>
  <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-  <figure class="ph photo"><img src="photos/14-coach-portrait.jpg" alt="A coach cueing a member's squat at a strength clinic" loading="lazy"></figure>
+  <figure class="ph photo"><img width="1600" height="1197" src="photos/14-coach-portrait.webp" alt="A coach cueing a member's squat at a strength clinic" loading="lazy"></figure>
   <span class="label">What we stand for</span>
-  <h1>Honest science. Good company.</h1>
+  <h2 class="t">Honest science. Good company.</h2>
   <p class="sub">Gyms sell access. Wellness brands sell hype. We bring the evidence and the people.</p>
   <a class="ob" href="#about">About the club</a>
  </div>
  <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-  <figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="A researcher walking members through a study at Lab Night" loading="lazy"></figure>
-  <h1>Your best training partner has read the research.</h1>
+  <figure class="ph photo"><img width="1600" height="1197" src="photos/11-lab-night.webp" alt="A researcher walking members through a study at Lab Night" loading="lazy"></figure>
+  <h2 class="t">Your best training partner has read the research.</h2>
   <a class="ob" href="#events">Find an event</a>
  </div>
  <div class="ctrl">
   <button class="arrow" id="prev" aria-label="Previous slide"><svg><use href="#i-left"/></svg></button>
   <div class="dots" id="dots"></div>
   <button class="arrow" id="next" aria-label="Next slide"><svg><use href="#i-right"/></svg></button>
+  <button class="arrow pp" id="pp" aria-label="Pause slideshow"><svg><use href="#i-pause"/></svg></button>
  </div>
 </section>
 
@@ -291,7 +315,7 @@ html{overflow-x:clip}
   <p>Athletiqa is a private, application-based club for Toronto professionals. We run, lift, recover and eat together, and we check what we do against the research. Members get IQ, a coach that answers from the science and tells you how strong the evidence is.</p>
   <a class="ob" href="#events">See the events</a>
  </div>
- <figure class="ph rv photo"><img src="photos/01-strength-at-dawn.jpg" alt="A member front squatting at dawn, the Toronto skyline behind" loading="lazy"></figure>
+ <figure class="ph rv photo"><img width="1600" height="900" src="photos/01-strength-at-dawn.webp" alt="A member front squatting at dawn, the Toronto skyline behind" loading="lazy"></figure>
 </div></section>
 
 <!-- STATS -->
@@ -314,40 +338,40 @@ html{overflow-x:clip}
  <div class="group rv" id="run">
   <h3>Run<small>Easy pace, long routes, a coffee after</small></h3>
   <div class="tiles">
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/23-saturday-long-run.jpg" alt="Saturday Long Run" loading="lazy"></figure><span class="name">Saturday Long Run</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Run Club" loading="lazy"></figure><span class="name">Run Club</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/24-training-groups.jpg" alt="Training Groups" loading="lazy"></figure><span class="name">Training Groups</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1197" height="1600" src="photos/23-saturday-long-run.webp" alt="Saturday Long Run" loading="lazy"></figure><span class="name">Saturday Long Run</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1066" src="photos/02-waterfront-run.webp" alt="Run Club" loading="lazy"></figure><span class="name">Run Club</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/24-training-groups.webp" alt="Training Groups" loading="lazy"></figure><span class="name">Training Groups</span></a>
   </div>
  </div>
 
  <div class="group rv" id="strength">
   <h3>Strength<small>Technique first, then load</small></h3>
   <div class="tiles">
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Strength Clinics" loading="lazy"></figure><span class="name">Strength Clinics</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/06-members-lounge.jpg" alt="Mobility Sessions" loading="lazy"></figure><span class="name">Mobility Sessions</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/04-testing-day.jpg" alt="Testing Days" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Testing Days</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/05-strength-coaching.webp" alt="Strength Clinics" loading="lazy"></figure><span class="name">Strength Clinics</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1066" src="photos/06-members-lounge.webp" alt="Mobility Sessions" loading="lazy"></figure><span class="name">Mobility Sessions</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/04-testing-day.webp" alt="Testing Days" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Testing Days</span></a>
   </div>
  </div>
 
  <div class="group rv" id="recover">
   <h3>Recover<small>Heat, cold and rest, done properly</small></h3>
   <div class="tiles">
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Sauna and Cold Plunge Socials" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Sauna &amp; Cold Plunge Socials</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/20-treatment.jpg" alt="Recovery Partners" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Recovery Partners</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/25-seasonal-retreat.jpg" alt="Seasonal Retreat" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Seasonal Retreat</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/15-sauna.webp" alt="Sauna and Cold Plunge Socials" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Sauna &amp; Cold Plunge Socials</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1197" height="1600" src="photos/20-treatment.webp" alt="Recovery Partners" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Recovery Partners</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/25-seasonal-retreat.webp" alt="Seasonal Retreat" loading="lazy"></figure><span class="tag">Partner venue</span><span class="name">Seasonal Retreat</span></a>
   </div>
  </div>
 
  <div class="group rv" id="learn">
   <h3>Learn &amp; eat<small>The science, then dinner</small></h3>
   <div class="tiles">
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/11-lab-night.jpg" alt="Lab Nights" loading="lazy"></figure><span class="name">Lab Nights</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/26-guest-speaker.jpg" alt="Guest Speakers" loading="lazy"></figure><span class="name">Guest Speakers</span></a>
-   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img src="photos/27-supper-club.jpg" alt="Supper Club" loading="lazy"></figure><span class="name">Supper Club</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/11-lab-night.webp" alt="Lab Nights" loading="lazy"></figure><span class="name">Lab Nights</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/26-guest-speaker.webp" alt="Guest Speakers" loading="lazy"></figure><span class="name">Guest Speakers</span></a>
+   <a class="tile" href="member-benefits.html#experiences"><figure class="ph photo"><img width="1600" height="1197" src="photos/27-supper-club.webp" alt="Supper Club" loading="lazy"></figure><span class="name">Supper Club</span></a>
   </div>
  </div>
 
- <p class="foot">Events are for members. Tile photos are placeholders.</p>
+ <p class="foot">Events are for members.</p>
 </div></section>
 
 <!-- EVIDENCE NOTES: press-style slider -->
@@ -364,7 +388,7 @@ html{overflow-x:clip}
   <a class="card" href="member-benefits.html#iq"><span class="grade" data-g="2">Preliminary</span><h3>Is zone 2 special?</h3><p>Easy aerobic work is clearly good for you. Whether that exact zone beats other easy intensities is still an open question.</p><span class="by">Cardio</span></a>
   <a class="card" href="member-benefits.html#iq"><span class="grade against">Evidence against</span><h3>The 30-minute anabolic window</h3><p>You don't need a shake within half an hour of training. What you eat across the whole day matters far more.</p><span class="by">Nutrition</span></a>
  </div>
- <div class="wrap"><p class="disc">Sample notes showing how IQ grades evidence. Grades will be reviewed by qualified advisors before launch. Not medical advice.</p></div>
+ <div class="wrap"><p class="disc">Sample notes showing how IQ grades evidence. Not medical advice.</p></div>
 </section>
 
 <!-- FOLLOW -->
@@ -374,12 +398,12 @@ html{overflow-x:clip}
    <svg aria-hidden="true"><use href="#i-ig"/></svg>
    <div><span class="label dim">Follow along</span><h3>@athletiqa</h3></div>
   </a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/02-waterfront-run.jpg" alt="Long run, waterfront" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/15-sauna.jpg" alt="Sauna social" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/26-guest-speaker.jpg" alt="A guest speaker at an evening talk" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/05-strength-coaching.jpg" alt="Strength clinic" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/27-supper-club.jpg" alt="Supper club table" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
-  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img src="photos/28-run-logged.jpg" alt="A runner logging her run on the lakeshore" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1066" src="photos/02-waterfront-run.webp" alt="Long run, waterfront" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1197" src="photos/15-sauna.webp" alt="Sauna social" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1197" src="photos/26-guest-speaker.webp" alt="A guest speaker at an evening talk" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1197" src="photos/05-strength-coaching.webp" alt="Strength clinic" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1197" src="photos/27-supper-club.webp" alt="Supper club table" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
+  <a class="shot" href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram post"><figure class="ph photo"><img width="1600" height="1600" src="photos/28-run-logged.webp" alt="A runner logging her run on the lakeshore" loading="lazy"></figure><span class="ic"><svg><use href="#i-ig"/></svg></span></a>
  </div>
 </div></section>
 
@@ -404,7 +428,7 @@ html{overflow-x:clip}
 <footer><div class="wrap">
  <span class="logo" aria-hidden="true"><svg class="wm" style="aspect-ratio:16726/1640" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="11 0 16726 1640"><g fill="currentColor" transform="translate(0 1510) scale(1 -1)"><path transform="translate(0.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/><path transform="translate(1921.3 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(3891.6 0)" d="M108 0V1490H378V859H1068V1490H1338V0H1068V632H378V0Z"/><path transform="translate(6034.0 0)" d="M108 0V1490H378V226H1035V0Z"/><path transform="translate(7812.3 0)" d="M108 0V1490H1078V1264H378V864H1026V641H378V226H1082V0Z"/><path transform="translate(9675.6 0)" d="M43 1264V1490H1231V1264H771V0H504V1264Z"/><path transform="translate(11645.9 0)" d="M378 1490V0H108V1490Z"/><path transform="translate(12828.2 0)" d="M756 -20Q561 -20 405.5 71.0Q250 162 160.5 333.0Q71 504 71 744Q71 985 160.5 1156.5Q250 1328 405.5 1419.0Q561 1510 756 1510Q952 1510 1106.0 1419.0Q1260 1328 1350.0 1156.5Q1440 985 1440 744Q1440 504 1350.0 333.0Q1260 162 1106.0 71.0Q952 -20 756 -20ZM756 222Q877 222 970.0 282.0Q1063 342 1116.0 458.5Q1169 575 1169 744Q1169 914 1116.0 1031.0Q1063 1148 970.0 1208.0Q877 1268 756 1268Q635 1268 541.5 1208.0Q448 1148 395.0 1031.0Q342 914 342 744Q342 575 395.0 458.5Q448 342 541.5 282.0Q635 222 756 222Z"/><path d="M14082.3 437.4 L14649.6 -130.0 L14267.8 -130.0 L13700.4 437.4 Z"/><path transform="translate(15343.0 0)" d="M300 0H11L537 1490H869L1394 0H1106L708 1184H696ZM310 584H1095V368H310Z"/></g></svg></span>
  <small>© 2026 Athletiqa · Toronto</small>
- <nav aria-label="Legal"><a href="app.html#faq">FAQ</a><a href="#top">Privacy policy</a><a href="#top">Health data policy</a><a href="terms.html">Terms</a></nav>
+ <nav aria-label="Legal"><a href="app.html#faq">FAQ</a><a href="privacy.html">Privacy policy</a><a href="privacy.html#health">Health data policy</a><a href="terms.html">Terms</a><a href="support.html">Contact</a></nav>
  <div class="soc"><a href="https://www.instagram.com/athletiqa/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div>
 </div></footer>
 
@@ -431,7 +455,8 @@ matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setN
 /* hero slider */
 const hero=$('#hero'), slides=$$('.slide'), dots=$('#dots'), DUR=7000;
 hero.style.setProperty('--dur',DUR+'ms');
-let i=0, t=null, paused=false;
+let i=0, t=null, paused=false, held=false;
+if(still)hero.classList.add('reduced');
 slides.forEach((s,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1));b.onclick=()=>go(k,true);dots.append(b)});
 const go=(k,user)=>{
  slides[i].classList.remove('on');slides[i].setAttribute('aria-hidden','true');
@@ -441,10 +466,11 @@ const go=(k,user)=>{
  slides.forEach(s=>s.querySelectorAll('a').forEach(a=>a.tabIndex=s.classList.contains('on')?0:-1));
  if(user)restart();
 };
-const restart=()=>{clearInterval(t);if(!still&&!paused)t=setInterval(()=>go(i+1),DUR)};
+const restart=()=>{clearInterval(t);if(!still&&!paused&&!held)t=setInterval(()=>go(i+1),DUR)};
 $('#prev').onclick=()=>go(i-1,true);$('#next').onclick=()=>go(i+1,true);
 hero.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1,true);if(e.key==='ArrowRight')go(i+1,true)});
-const pause=p=>{paused=p;hero.classList.toggle('paused',p||still);restart()};
+const pause=p=>{paused=p;hero.classList.toggle('paused',p||held||still);restart()};
+const pp=$('#pp');pp.onclick=()=>{held=!held;pp.setAttribute('aria-label',held?'Play slideshow':'Pause slideshow');pp.querySelector('use').setAttribute('href',held?'#i-play':'#i-pause');pause(paused)};
 hero.addEventListener('mouseenter',()=>pause(true));hero.addEventListener('mouseleave',()=>pause(false));
 hero.addEventListener('focusin',()=>pause(true));hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))pause(false)});
 document.addEventListener('visibilitychange',()=>pause(document.hidden));
