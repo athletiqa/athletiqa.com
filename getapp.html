@@ -6,8 +6,21 @@
 /* App Store switch: this page sends every visitor straight to the App Store link below.
    Empty the quotes to show the page instead. */
 const APP_STORE_URL='https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093';
-if(APP_STORE_URL)location.replace(APP_STORE_URL);
+/* Google Analytics (G-FSS1N18NBH, explained on privacy.html): the visit is recorded
+   first, then the page moves on, after 1.2 seconds at most. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+if(APP_STORE_URL){
+  let gone=false;
+  const go=()=>{if(!gone){gone=true;location.replace(APP_STORE_URL)}};
+  gtag('config','G-FSS1N18NBH',{event_callback:go});
+  setTimeout(go,1200);
+}else{
+  gtag('config','G-FSS1N18NBH');
+}
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSS1N18NBH"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
