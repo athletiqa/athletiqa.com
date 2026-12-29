@@ -64,7 +64,7 @@
       "required": [
         "full name",
         "email",
-        "at least one social account (Instagram, LinkedIn, Facebook or X)"
+        "at least one social account (Instagram, LinkedIn, Facebook or X), or on the web form, a tick on \"I don't use social media\" plus a few lines about training background"
       ],
       "optional": [
         "phone",
