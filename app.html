@@ -543,7 +543,7 @@ html{overflow-x:clip}
 <details><summary>Does it have a barcode scanner?</summary><p>Yes. Point the camera at a packaged food's barcode, or type the number in, and the calories and macros fill in for you.</p></details>
 <details><summary>What is IQ?</summary><p>IQ is our evidence coach, coming soon to the app. It answers questions about training, nutrition, recovery and longevity only where scientific consensus is clear. It won't diagnose or treat anything, and when a question touches a health condition it tells you to check with your doctor.</p></details>
 <details><summary>How will IQ decide what to say?</summary><p>It answers only when major scientific bodies agree, in guidelines, position stands and consensus statements. Where the science isn't settled, it says so instead of guessing.</p></details>
-<details><summary>How do I join the club?</summary><p>Download the free app and submit the application form in it. Applications are only taken in the app. The membership team reviews every application, invites you to a short conversation and a guest night, and replies within two weeks.</p></details>
+<details><summary>How do I join the club?</summary><p>Apply online at <a href="apply.html">athletiqa.com/apply</a>, or download the free app and send the application form from the Events tab. The membership team reviews every application, invites you to a short conversation and a guest night, and replies within two weeks.</p></details>
 <details><summary>Do I need to live in Toronto?</summary><p>Not for the app. The club and its events are in Toronto.</p></details>
 <details><summary>Is it on the App Store?</summary><p>Yes. Athletiqa is <a href="https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093">on the App Store</a>, free, for iPhone.</p></details>
 </div></section>
@@ -660,7 +660,7 @@ document.querySelectorAll('.ph').forEach(el=>{
  const cap=document.createElement('figcaption');cap.textContent=el.dataset.k.toUpperCase()+' · '+el.dataset.n;el.appendChild(cap)});
 
 const dots=n=>'<span class="dots">'+[1,2,3,4,5].map(i=>`<i${i<=n?' class="f"':''}></i>`).join('')+'</span>';
-const V=[['Tracker: food, workouts, runs, progress, supplements','Free','Included'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply in the app']];
+const V=[['Tracker: food, workouts, runs, progress, supplements','Free','Included'],['Community','Launch news and open channels','Plus members and coaches'],['Member events','—','Lab Nights, runs, suppers, socials'],['Testing days','—','Body composition, VO2 max, bloodwork'],['Coaching','—','One-to-one plan session'],['How to get it','Download','Apply online or in the app']];
 document.getElementById('vs').innerHTML=V.map(r=>`<tr><td>${r[0]}</td><td${r[1]==='—'?' class="no"':''}>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const nav=document.getElementById('nav'),mb=document.getElementById('menu');
