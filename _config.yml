@@ -1,0 +1,3 @@
+# GitHub Pages: publish the .well-known folder (folders starting with a dot are skipped by default)
+include:
+  - .well-known

@@ -24,6 +24,14 @@
 - [App Store listing](https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093)
 - [Support and app FAQ](https://athletiqa.com/support.html): accounts, backup, Android availability and help
 
+## For agents
+
+- [OpenAPI description](https://athletiqa.com/openapi.json): read-only, no authentication (also at /.well-known/openapi.json)
+- [Club overview JSON](https://athletiqa.com/api/club.json): membership, how to apply, app and contact
+- [Events JSON](https://athletiqa.com/api/events.json): types of member events in Toronto
+- [FAQ JSON](https://athletiqa.com/api/faq.json): questions and answers about the club
+- The API does not accept applications. Send applicants to https://athletiqa.com/apply.html.
+
 ## Policies
 
 - [Privacy policy](https://athletiqa.com/privacy.html)
