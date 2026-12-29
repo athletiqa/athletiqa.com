@@ -367,6 +367,10 @@ html{overflow-x:clip}
 .apply.form .left{min-height:640px}
 .apply.form .right{padding-bottom:56px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12px;color:#666;margin:-8px 0 26px}
+.need{border:1px solid #ddd;padding:14px 18px;margin:0 0 28px;font-size:14.5px;line-height:1.5;color:#333}
+.need b{display:block;font-weight:600;color:#000;margin-bottom:4px}
+.need ul{margin:0 0 6px;padding-left:18px}
+.need p{margin:0;font-size:13.5px;color:#666}
 fieldset{border:0;border-top:1px solid #ddd;margin:0;padding:22px 0 8px}
 legend{font-weight:500;font-size:19px;padding:0 0 12px;float:left;width:100%}
 legend+*{clear:both}
@@ -384,6 +388,7 @@ legend+*{clear:both}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;border:0}
 .grp{font-family:var(--mono);font-size:11.5px;color:#777;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 8px}
 .chip{position:relative}
+.nosoc{margin:2px 0 14px}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid #cfccc6;background:#fff;font-size:14.5px;cursor:pointer;user-select:none}
 .chip input:checked+span{background:#000;color:#fff;border-color:#000}
@@ -456,6 +461,7 @@ legend+*{clear:both}
 <h3>Tell us a little about you.</h3>
 <p class="lead">Athletiqa is a private members club for Toronto professionals. The membership team reviews every application and replies within two weeks.</p>
 <div class="meta"><span>About 2 minutes</span><span>No health questions</span><span>Reply within two weeks</span></div>
+<div class="need" id="need"><b>What you'll need</b><ul><li>Your full name</li><li>An email address the team can reply to</li><li>At least one social profile (Instagram, LinkedIn, Facebook or X), or, if you don't use social media, a few lines about your training</li></ul><p>Everything else is optional. Applying for someone else, or with an assistant? Gather these three first.</p></div>
 
 <form id="af" novalidate>
 <fieldset>
@@ -469,13 +475,15 @@ legend+*{clear:both}
 
 <fieldset>
 <legend>Social</legend>
-<p class="hint">Add at least one, so the membership team can see who's applying.</p>
+<p class="hint">Add at least one, so the membership team can see who's applying. Not on Instagram, Facebook or X? LinkedIn is fine. No social media at all? Tick the box below and tell us about your training instead.</p>
 <div class="two">
 <label class="f"><span>Instagram</span><input name="instagram" autocapitalize="off" spellcheck="false" placeholder="@yourname"></label>
 <label class="f"><span>LinkedIn</span><input name="linkedin" autocapitalize="off" spellcheck="false" placeholder="linkedin.com/in/yourname"></label>
 <label class="f"><span>Facebook</span><input name="facebook" autocapitalize="off" spellcheck="false" placeholder="facebook.com/yourname"></label>
 <label class="f"><span>X</span><input name="x" autocapitalize="off" spellcheck="false" placeholder="@yourname"></label>
 </div>
+<div class="chips nosoc"><label class="chip"><input type="checkbox" name="nosocial" id="nosocial" aria-controls="nosoc-note"><span>I don't use social media</span></label></div>
+<label class="f" id="nosoc-note" hidden><span>Then tell us about your training</span><textarea name="background" placeholder="What you do now, how often, and what you want from a club"></textarea></label>
 <span class="err" id="e-social"></span>
 </fieldset>
 
@@ -548,19 +556,21 @@ const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const v=n=>(f.elements[n].value||'').trim();
 const picked=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
 const SOC=[['instagram','Instagram'],['linkedin','LinkedIn'],['facebook','Facebook'],['x','X']];
+const nsBox=document.getElementById('nosocial'),nsNote=document.getElementById('nosoc-note');
+nsBox.addEventListener('change',()=>{nsNote.hidden=!nsBox.checked;if(nsBox.checked)nsNote.querySelector('textarea').focus()});
 const err=(id,msg,el)=>{document.getElementById(id).textContent=msg;if(el)el.setAttribute('aria-invalid',msg?'true':'false')};
 f.elements.email.addEventListener('blur',()=>{const e=v('email');err('e-email',e&&!EMAIL.test(e)?'That email doesn\u2019t look right.':'',f.elements.email)});
 let mail='',text='';
 f.addEventListener('submit',e=>{
   e.preventDefault();
-  const okName=v('name').length>1,okEmail=EMAIL.test(v('email')),okSoc=SOC.some(([k])=>v(k).length>1);
+  const noSoc=f.elements.nosocial.checked,okName=v('name').length>1,okEmail=EMAIL.test(v('email')),okSoc=SOC.some(([k])=>v(k).length>1)||(noSoc&&v('background').length>=20);
   err('e-name',okName?'':'Add your name.',f.elements.name);
   err('e-email',okEmail?'':'Add an email address the team can reply to.',f.elements.email);
-  err('e-social',okSoc?'':'Add at least one social account.');
-  if(!(okName&&okEmail&&okSoc)){(f.querySelector('[aria-invalid=true]')||f.elements.instagram).focus();return}
+  err('e-social',okSoc?'':(noSoc?'Add a few lines about your training (at least 20 characters).':'Add at least one social account, or tick "I don\'t use social media".'));
+  if(!(okName&&okEmail&&okSoc)){(f.querySelector('[aria-invalid=true]')||(noSoc?f.elements.background:f.elements.instagram)).focus();return}
   const opt=(l,x)=>x?`${l}: ${x}`:null, ints=picked('interests'), evs=picked('events');
   const lines=['Athletiqa club application','',`Name: ${v('name')}`,`Email: ${v('email')}`,opt('Phone',v('phone')),opt('Neighbourhood',v('area')),opt('Work',v('work')),
-    ...SOC.map(([k,l])=>opt(l,v(k))),ints.length?`Interested in: ${ints.join(', ')}`:null,evs.length?`Events: ${evs.join(', ')}`:null,
+    ...SOC.map(([k,l])=>opt(l,v(k))),noSoc?'Social: doesn\'t use social media':null,noSoc&&v('background')?`Training background: ${v('background')}`:null,ints.length?`Interested in: ${ints.join(', ')}`:null,evs.length?`Events: ${evs.join(', ')}`:null,
     ...(v('about')?['','About me:',v('about')]:[]),'','Sent from athletiqa.com/apply.'].filter(l=>l!==null);
   text=lines.join('\n');
   mail=`mailto:${TO}?subject=${encodeURIComponent('Club application: '+v('name'))}&body=${encodeURIComponent(text)}`;
