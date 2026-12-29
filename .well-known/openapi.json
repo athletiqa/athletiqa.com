@@ -1,0 +1,280 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Athletiqa public information API",
+    "version": "1.0.0",
+    "summary": "Read-only facts about Athletiqa, the private members club in Toronto, and its free app.",
+    "description": "Static, read-only JSON for AI agents and assistants: what the club is, what membership includes, events, FAQs and how to apply. No authentication. It does not accept applications or bookings: send applicants to https://athletiqa.com/apply.html.",
+    "contact": {
+      "name": "Athletiqa membership team",
+      "email": "members@athletiqa.com",
+      "url": "https://athletiqa.com/support.html"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://athletiqa.com"
+    }
+  ],
+  "externalDocs": {
+    "description": "Plain-text summary for language models",
+    "url": "https://athletiqa.com/llms.txt"
+  },
+  "paths": {
+    "/api/club.json": {
+      "get": {
+        "operationId": "getClub",
+        "summary": "Club overview, membership, how to apply, app and contact",
+        "responses": {
+          "200": {
+            "description": "Club overview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Club"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events.json": {
+      "get": {
+        "operationId": "listEvents",
+        "summary": "Types of member events in Toronto",
+        "responses": {
+          "200": {
+            "description": "Member events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Events"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/faq.json": {
+      "get": {
+        "operationId": "listFaq",
+        "summary": "Frequently asked questions about the club",
+        "responses": {
+          "200": {
+            "description": "Questions and answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Faq"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Club": {
+        "type": "object",
+        "required": [
+          "name",
+          "summary",
+          "membership",
+          "how_to_apply",
+          "contact"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "location": {
+            "type": "object"
+          },
+          "audience": {
+            "type": "string"
+          },
+          "membership": {
+            "type": "object",
+            "properties": {
+              "access": {
+                "type": "string"
+              },
+              "price": {
+                "type": "object",
+                "properties": {
+                  "published": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "includes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "enhancements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "trial": {
+                "type": "string"
+              },
+              "details_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "how_to_apply": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "apply_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "form": {
+                "type": "object"
+              },
+              "submission": {
+                "type": "string"
+              }
+            }
+          },
+          "health_notes": {
+            "type": "string"
+          },
+          "app": {
+            "type": "object"
+          },
+          "contact": {
+            "type": "object"
+          },
+          "pages": {
+            "type": "object"
+          }
+        }
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "access": {
+            "type": "string"
+          },
+          "schedule_note": {
+            "type": "string"
+          },
+          "details_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "category",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "run",
+                    "strength",
+                    "testing",
+                    "recovery",
+                    "learn",
+                    "eat"
+                  ]
+                },
+                "where": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "details_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Faq": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "question",
+                "answer"
+              ],
+              "properties": {
+                "question": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
