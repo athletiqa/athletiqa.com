@@ -27,6 +27,7 @@
 ## The app
 
 - [Athletiqa app](https://athletiqa.com/app.html): free iPhone app with a macro and calorie tracker, barcode food scanner, strength training log with 451 exercises, runs and cardio, supplements and progress. Club members also get the Club tab. IQ, an evidence coach, is coming soon.
+- [Best free macro tracker apps](https://athletiqa.com/best-free-macro-tracker.html): an honest comparison of free macro trackers (what is free and what is behind a paywall) and how to track macros well
 - [App Store listing](https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093)
 - [Support and app FAQ](https://athletiqa.com/support.html): accounts, backup, Android availability and help
 
