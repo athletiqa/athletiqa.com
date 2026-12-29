@@ -1,0 +1,96 @@
+{
+  "name": "Athletiqa",
+  "updated": "2026-12-29",
+  "url": "https://athletiqa.com/",
+  "summary": "A private, application-based members club in Toronto for professionals who train: a fitness community and a private social club in one. Members run, lift, recover and eat together, start from a baseline testing day, and get plans checked against the research. Athletiqa also makes a free fitness and food tracker app for iPhone.",
+  "location": {
+    "city": "Toronto",
+    "region": "ON",
+    "country": "CA",
+    "where": "The Toronto waterfront, the home club and partner venues across the city."
+  },
+  "audience": "Toronto professionals who want to train well, recover properly and meet people who care about the same things.",
+  "membership": {
+    "access": "By application. Founding membership places are capped.",
+    "price": {
+      "published": false,
+      "note": "Membership fees are not published on the website. Ask the membership team at members@athletiqa.com."
+    },
+    "includes": [
+      "Baseline testing day: VO2 max, body composition and bloodwork at a partner venue",
+      "One-to-one plan session with a coach",
+      "A seat at every member event",
+      "Numbered member card for member events and partner venues",
+      "Two guest nights a year"
+    ],
+    "enhancements": [
+      "Personal coaching",
+      "Repeat testing days",
+      "Nutrition consults with a registered dietitian",
+      "Member rates at vetted physiotherapy, massage and sauna partners"
+    ],
+    "trial": "Events are for members. Applicants may be invited to a guest night while their application is reviewed. The app is free for everyone.",
+    "details_url": "https://athletiqa.com/member-benefits.html"
+  },
+  "how_to_apply": {
+    "steps": [
+      "Send your application online (about two minutes) or in the free app's Events tab",
+      "The membership team reads every application",
+      "A conversation: the team replies within two weeks"
+    ],
+    "apply_url": "https://athletiqa.com/apply.html",
+    "form": {
+      "required": [
+        "full name",
+        "email",
+        "at least one social account (Instagram, LinkedIn, Facebook or X)"
+      ],
+      "optional": [
+        "phone",
+        "neighbourhood",
+        "work",
+        "interests",
+        "events",
+        "about you"
+      ]
+    },
+    "submission": "The web form writes the application into an email to members@athletiqa.com on the applicant's own device; the applicant sends it. This API is read-only and does not accept applications."
+  },
+  "health_notes": "Bloodwork is ordered and reviewed by licensed clinicians through partner labs. Body composition testing includes DEXA scans via partner labs. Athletiqa does not diagnose, treat or give medical advice.",
+  "app": {
+    "name": "Athletiqa",
+    "price": "Free",
+    "platforms": [
+      "iPhone"
+    ],
+    "android": "Not yet",
+    "features": [
+      "Macro and calorie tracker",
+      "Barcode food scanner with about 100,000 packaged foods sold in Canada built in",
+      "Strength training log with 451 exercises",
+      "Runs and cardio",
+      "Supplement tracker",
+      "Progress and body weight",
+      "Club tab for members"
+    ],
+    "integrations": "No Apple Health, Strava or other app connections yet.",
+    "coming_soon": [
+      "IQ, an evidence coach that answers only where scientific consensus is clear"
+    ],
+    "app_store_url": "https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093",
+    "details_url": "https://athletiqa.com/app.html"
+  },
+  "contact": {
+    "email": "members@athletiqa.com",
+    "support_url": "https://athletiqa.com/support.html",
+    "instagram": "https://www.instagram.com/athletiqa/"
+  },
+  "pages": {
+    "overview": "https://athletiqa.com/private-fitness-club-toronto.html",
+    "events": "https://athletiqa.com/events.html",
+    "testing": "https://athletiqa.com/testing.html",
+    "join": "https://athletiqa.com/join.html",
+    "privacy": "https://athletiqa.com/privacy.html",
+    "terms": "https://athletiqa.com/terms.html"
+  }
+}

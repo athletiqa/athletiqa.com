@@ -1,0 +1,81 @@
+{
+  "updated": "2026-12-29",
+  "access": "Events are for members. Each member can bring two guests a year.",
+  "schedule_note": "Members see dates, start times and meeting points in the app. Public dates are not published.",
+  "details_url": "https://athletiqa.com/events.html",
+  "events": [
+    {
+      "id": "saturday-long-run",
+      "name": "Saturday Long Run",
+      "category": "run",
+      "where": "Martin Goodman Trail, Toronto waterfront",
+      "when": "Saturdays",
+      "description": "An easy, conversational pace along the waterfront, then coffee together. No speed needed."
+    },
+    {
+      "id": "run-club",
+      "name": "Run Club",
+      "category": "run",
+      "where": "Across Toronto",
+      "description": "Group runs between Saturdays, kept easy."
+    },
+    {
+      "id": "training-groups",
+      "name": "Training Groups",
+      "category": "run",
+      "description": "Small groups training toward a shared goal, like a race, with a plan built on the research."
+    },
+    {
+      "id": "strength-clinics",
+      "name": "Strength Clinics",
+      "category": "strength",
+      "description": "Coached sessions on squat, hinge, press and pull. Technique first, then load."
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility Sessions",
+      "category": "strength",
+      "description": "Slower sessions that keep you moving well."
+    },
+    {
+      "id": "testing-days",
+      "name": "Testing Days",
+      "category": "testing",
+      "where": "Partner venue",
+      "description": "VO2 max, body composition and bloodwork.",
+      "details_url": "https://athletiqa.com/testing.html"
+    },
+    {
+      "id": "sauna-cold-plunge",
+      "name": "Sauna & Cold Plunge Socials",
+      "category": "recovery",
+      "where": "Partner venues across Toronto",
+      "description": "Rounds of heat and cold, then time to talk, timed around training."
+    },
+    {
+      "id": "seasonal-retreat",
+      "name": "Seasonal Retreat",
+      "category": "recovery",
+      "where": "Partner venue, away from the city",
+      "description": "Training, recovery, good food and time to talk."
+    },
+    {
+      "id": "lab-nights",
+      "name": "Lab Nights",
+      "category": "learn",
+      "description": "A researcher walks members through a study: what it found, what it did not, and what to do with it."
+    },
+    {
+      "id": "guest-speakers",
+      "name": "Guest Speakers",
+      "category": "learn",
+      "description": "Coaches, clinicians and researchers on training, nutrition, recovery and longevity."
+    },
+    {
+      "id": "supper-club",
+      "name": "Supper Club",
+      "category": "eat",
+      "description": "A long table, food that fits how members train, and conversation."
+    }
+  ]
+}
