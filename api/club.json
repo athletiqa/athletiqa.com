@@ -103,6 +103,8 @@
   },
   "contact": {
     "email": "members@athletiqa.com",
+    "partnerships_email": "partners@athletiqa.com",
+    "legal_email": "legal@athletiqa.com",
     "support_url": "https://athletiqa.com/support.html",
     "instagram": "https://www.instagram.com/athletiqa/"
   },
