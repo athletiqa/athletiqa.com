@@ -21,7 +21,7 @@
       "One-to-one plan session with a coach",
       "A seat at every member event",
       "Numbered member card for member events and partner venues",
-      "Two guest nights a year"
+      "Two guest nights a year (see offers)"
     ],
     "enhancements": [
       "Personal coaching",
@@ -29,6 +29,27 @@
       "Nutrition consults with a registered dietitian",
       "Member rates at vetted physiotherapy, massage and sauna partners"
     ],
+    "offers": [
+      {
+        "id": "founding",
+        "name": "Founding membership",
+        "terms": "The first 100 accepted members keep their founding monthly rate for as long as they stay members, with no joining fee. The rate ends if a membership lapses.",
+        "limit": "First 100 accepted members"
+      },
+      {
+        "id": "referral",
+        "name": "Referral credit",
+        "terms": "When someone you refer is accepted and their first month is paid, you and they each get one month's dues credited. Referrals go through the normal application.",
+        "limit": "Up to 3 referral credits per member per year"
+      },
+      {
+        "id": "guests",
+        "name": "Guest nights",
+        "terms": "Bring one guest at a time to two member events a year: run club, strength clinics, sauna socials or Lab Nights. Not testing days, the Supper Club or retreats. Guests must be 18 or older.",
+        "limit": "2 per member per year"
+      }
+    ],
+    "offers_url": "https://athletiqa.com/join.html#offers",
     "trial": "Events are for members. Applicants may be invited to a guest night while their application is reviewed. The app is free for everyone.",
     "details_url": "https://athletiqa.com/member-benefits.html"
   },
