@@ -16,12 +16,12 @@ gtag('js', new Date());
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <title>Apply to join Athletiqa · Private members club in Toronto</title>
-<meta name="description" content="Apply for an Athletiqa membership: a private wellness and social club in Toronto, built on honest science. Apply online in about two minutes, or in the free app.">
+<meta name="description" content="Apply for an Athletiqa membership: a private wellness and social club in Toronto, built on honest science. Apply online in under a minute, or in the free app.">
 <link rel="canonical" href="https://athletiqa.com/join.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Athletiqa">
 <meta property="og:title" content="Apply to join Athletiqa · Private members club in Toronto">
-<meta property="og:description" content="Apply for an Athletiqa membership: a private wellness and social club in Toronto, built on honest science. Apply online in about two minutes, or in the free app.">
+<meta property="og:description" content="Apply for an Athletiqa membership: a private wellness and social club in Toronto, built on honest science. Apply online in under a minute, or in the free app.">
 <meta property="og:url" content="https://athletiqa.com/join.html">
 <meta property="og:image" content="https://athletiqa.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -364,6 +364,43 @@ html{overflow-x:clip}
 .faq details[open] summary::after{content:"–"}
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{max-width:62ch}
+/* application form */
+fieldset{border:0;border-top:1px solid #ddd;margin:0;padding:22px 0 8px}
+legend{font-weight:500;font-size:19px;padding:0 0 12px;float:left;width:100%}
+legend+*{clear:both}
+.hint{font-size:14.5px;color:#555;margin:0 0 14px}
+.f{display:block;margin:0 0 16px}
+.f[hidden]{display:none}
+.f span{display:block;font-size:13.5px;color:#555;margin:0 0 6px}
+.f input,.f textarea{width:100%;font:16px/1.35 var(--sans);color:#000;background:#f4f3f1;border:1px solid #d9d7d2;border-radius:0;padding:13px 14px;-webkit-appearance:none;appearance:none}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:2px solid #000;outline-offset:0;background:#fff}
+.f input[aria-invalid=true]{border-color:#b3261e;background:#fff5f4}
+.err{display:block;color:#b3261e;font-size:13.5px;margin:-8px 0 14px}
+.err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;border:0}
+.chip{position:relative}
+.nosoc{margin:2px 0 14px}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid #cfccc6;background:#fff;font-size:14.5px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:#000;color:#fff;border-color:#000}
+.chip input:checked+span::before{content:"✓";font-size:12px}
+.chip input:focus-visible+span{outline:2px solid #000;outline-offset:2px}
+.send{margin-top:26px;border-top:1px solid #ddd;padding-top:24px}
+.send .btn{gap:10px}
+.done{display:none;border:1px solid #000;padding:22px 22px 8px;margin-top:26px}
+.done h3{margin-bottom:10px}
+.done.on{display:block}
+.done p{color:#333;font-size:16px}
+.done p a{color:#000}
+.right p.hint,.right .small{color:#555}
+.done .row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.done .row .btn{width:auto;flex:1 1 200px}
+.done .ghost{background:#fff;color:#000;border:1px solid #000}
+.done .ghost:hover{background:#eee}
+.alt{margin-top:22px;font-size:14.5px;color:#555}
+.alt a{color:#000}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -409,20 +446,48 @@ html{overflow-x:clip}
 <section class="apply" id="apply">
 <div class="left">
 <figure class="ph photo"><img width="1197" height="1600" src="photos/21-skyline-night.webp" alt="Toronto skyline at night from the lake, full-height" loading="lazy"></figure>
-<div class="ov"><div class="shade"><h1>Applications<br>open</h1><p>Founding membership is capped. Apply online or in the free app.</p></div></div>
+<div class="ov"><div class="shade"><h1>Applications<br>open</h1><p>Founding membership is capped. Apply here in under a minute.</p></div></div>
 </div>
 <div class="right">
 <div class="tabs"><div><span>01</span>Apply</div><div><span>02</span>Review</div><div><span>03</span>Conversation</div></div>
-<h3>Apply online or in the app.</h3>
-<p class="lead">Send your application here on the website, or from the free Athletiqa app. Both go to the same membership team.</p>
-<ol class="steps">
-<li><span>01</span><b>Send your application</b><em>Online in about two minutes, or in the app’s Events tab.</em></li>
-<li><span>02</span><b>A review</b><em>The membership team reads every application.</em></li>
-<li><span>03</span><b>A conversation</b><em>We reply within two weeks.</em></li>
-</ol>
-<a class="btn" href="apply.html">Apply online</a>
-<p class="small">Prefer the app? <a href="getapp">Get the free Athletiqa app</a> and apply from the Events tab.</p>
-<p class="small">Prefer to talk first? <a href="https://calendly.com/team-athletiqa/intro-call" target="_blank" rel="noopener">Book a 30-minute intro call</a> with the membership team.</p>
+<h3>Tell us a little about you.</h3>
+<p class="lead">The membership team reads every application and replies within two weeks.</p>
+<form id="af" novalidate>
+<fieldset>
+<legend class="sr">Your application</legend>
+<label class="f"><span>Full name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+<span class="err" id="e-name"></span>
+<label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com"></label>
+<span class="err" id="e-email"></span>
+<label class="f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="416 555 0123"></label>
+<span class="err" id="e-phone"></span>
+<label class="f" id="soc-field"><span>Instagram or LinkedIn</span><input name="social" autocapitalize="off" spellcheck="false" placeholder="@yourname or linkedin.com/in/yourname"></label>
+<div class="chips nosoc"><label class="chip"><input type="checkbox" name="nosocial" id="nosocial" aria-controls="nosoc-note"><span>I don't use social media</span></label></div>
+<label class="f" id="nosoc-note" hidden><span>Tell us about your training</span><textarea name="background" rows="2" placeholder="A sentence on how you train, and what draws you to the club"></textarea></label>
+<span class="err" id="e-social"></span>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+</fieldset>
+
+<div class="send">
+<button class="btn" type="submit">Send application</button>
+<p class="small">Sends your answers to the membership team at members@athletiqa.com. See the <a href="privacy.html#applications">privacy policy</a>.</p>
+</div>
+</form>
+
+<div class="done" id="sent" tabindex="-1" aria-live="polite">
+<h3>Application sent</h3>
+<p>Thank you. The membership team has your application and replies within two weeks, by email or phone.</p>
+</div>
+
+<div class="done" id="done" tabindex="-1" aria-live="polite">
+<h3 id="done-h">Finish in your email</h3>
+<p id="done-p">Your email app should open with your application written out. Tap Send there. The membership team replies within two weeks.</p>
+<p>Email didn't open? Copy your application and email it to <a href="mailto:members@athletiqa.com">members@athletiqa.com</a>.</p>
+<div class="row"><button class="btn" type="button" id="copy">Copy my application</button><button class="btn ghost" type="button" id="again">Open email again</button></div>
+</div>
+
+<a id="mailgo" href="mailto:members@athletiqa.com" hidden>Open email</a>
+<p class="alt">Prefer the app? You can also apply in the <a href="https://apps.apple.com/ca/app/athletiqa-fitness-food/id6849442093">free Athletiqa app</a>, from the Events tab. Rather talk first? <a href="https://calendly.com/team-athletiqa/intro-call" target="_blank" rel="noopener">Book an intro call</a>.</p>
 </div>
 </section>
 
@@ -448,7 +513,7 @@ html{overflow-x:clip}
 <details><summary>How is Athletiqa different from a gym or wellness club?</summary><p>A gym sells access to equipment, and many wellness clubs sell treatments and trends. Athletiqa is a private members club: a selective community that trains, recovers and eats together, starts from your own test results, and checks what it does against the research.</p></details>
 <details><summary>Is Athletiqa a health and social club?</summary><p>In a way. It's a private social club built around health: the run club, strength clinics, sauna socials and supper club are how members meet, and the baseline test and coaching are how they make progress.</p></details>
 <details><summary>Is there a founding member offer?</summary><p>Yes. The first 100 accepted members keep their founding rate for as long as they stay members, with no joining fee. Members also get a month on us for each referral who is accepted, up to three a year, and two guest nights a year. <a href="#offers">See the terms</a>.</p></details>
-<details><summary>Who is it for?</summary><p>Toronto professionals who want to train well, recover properly and spend time with people who care about the same things. Membership is by application, <a href="apply.html">online</a> or in the free app.</p></details>
+<details><summary>Who is it for?</summary><p>Toronto professionals who want to train well, recover properly and spend time with people who care about the same things. Membership is by application, <a href="#apply">online</a> or in the free app.</p></details>
 </div>
 </div></section>
 
@@ -479,6 +544,53 @@ matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setN
 /* marquee pause */
 const mq=document.getElementById('mq'),mqb=document.getElementById('mqb');
 mqb.addEventListener('click',()=>{const p=mq.classList.toggle('paused');mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Play scrolling text':'Pause scrolling text')});
+
+/* application: sent to members@athletiqa.com through Web3Forms; falls back to the visitor's email app. Same form as apply.html: keep the two in step. */
+const TO='members@athletiqa.com';
+const f=document.getElementById('af'),done=document.getElementById('done');
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const v=n=>(f.elements[n].value||'').trim();
+const nsBox=document.getElementById('nosocial'),nsNote=document.getElementById('nosoc-note'),socField=document.getElementById('soc-field');
+nsBox.addEventListener('change',()=>{nsNote.hidden=!nsBox.checked;socField.hidden=nsBox.checked;if(nsBox.checked)nsNote.querySelector('textarea').focus()});
+const err=(id,msg,el)=>{document.getElementById(id).textContent=msg;if(el)el.setAttribute('aria-invalid',msg?'true':'false')};
+f.elements.email.addEventListener('blur',()=>{const e=v('email');err('e-email',e&&!EMAIL.test(e)?'That email doesn\u2019t look right.':'',f.elements.email)});
+let mail='',text='';
+/* Web3Forms access key: public by design (it only lets the form email members@athletiqa.com). If a send fails, the form falls back to the visitor's email app. */
+const KEY='27e947a5-82d9-468e-af9a-c721734a279d';
+const sent=document.getElementById('sent'),btn=f.querySelector('button[type=submit]');
+const show=el=>{el.classList.add('on');el.focus({preventScroll:true});el.scrollIntoView({behavior:'smooth',block:'center'})};
+const viaEmail=failed=>{
+  if(failed){document.getElementById('done-h').textContent='It didn\u2019t send from the page';document.getElementById('done-p').textContent='Nothing was lost: your email app should open with your application written out. Tap Send there. The membership team replies within two weeks.'}
+  show(done);go.click();
+};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const noSoc=f.elements.nosocial.checked,okName=v('name').length>1,okEmail=EMAIL.test(v('email')),okPhone=v('phone').replace(/\D/g,'').length>=10,okSoc=noSoc?v('background').length>=10:v('social').length>1;
+  err('e-name',okName?'':'Add your name.',f.elements.name);
+  err('e-email',okEmail?'':'Add an email address the team can reply to.',f.elements.email);
+  err('e-phone',okPhone?'':'Add a phone number the team can call.',f.elements.phone);
+  err('e-social',okSoc?'':(noSoc?'Add a sentence about your training.':'Add your Instagram or LinkedIn, or tick "I don\'t use social media".'),noSoc?f.elements.background:f.elements.social);
+  if(!(okName&&okEmail&&okPhone&&okSoc)){f.querySelector('[aria-invalid=true]').focus();return}
+  const lines=['Athletiqa club application','',`Name: ${v('name')}`,`Email: ${v('email')}`,`Phone: ${v('phone')}`,
+    noSoc?'Social: doesn\'t use social media':`Social: ${v('social')}`,noSoc?`How I train: ${v('background')}`:null,'',`Sent from athletiqa.com${location.pathname.replace(/\.html$/,'')}.`].filter(l=>l!==null);
+  text=lines.join('\n');
+  mail=`mailto:${TO}?subject=${encodeURIComponent('Club application: '+v('name'))}&body=${encodeURIComponent(text)}`;
+  go.href=mail;
+  if(!/^[0-9a-f-]{36}$/i.test(KEY)){viaEmail(false);return}
+  btn.disabled=true;btn.textContent='Sending\u2026';
+  const data={access_key:KEY,subject:'Club application: '+v('name'),from_name:'Athletiqa apply form',name:v('name'),email:v('email'),phone:v('phone'),
+    social:noSoc?'Doesn\'t use social media':v('social'),...(noSoc?{how_i_train:v('background')}:{}),source:'athletiqa.com'+location.pathname.replace(/\.html$/,''),botcheck:f.elements.botcheck.checked};
+  let ok=false;
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success===true}catch{}
+  btn.disabled=false;btn.textContent='Send application';
+  if(ok){f.hidden=true;show(sent)}else viaEmail(true);
+});
+const go=document.getElementById('mailgo');
+document.getElementById('again').addEventListener('click',()=>{if(mail)go.click()});
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(`To: ${TO}\n\n${text}`);b.textContent='Copied'}catch{b.textContent='Copy didn\u2019t work: email us instead'}
+});
 
 }
 </script>

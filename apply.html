@@ -464,7 +464,7 @@ legend+*{clear:both}
 <div class="tabs"><div><span>01</span>Apply</div><div><span>02</span>Review</div><div><span>03</span>Conversation</div></div>
 <h3>Tell us a little about you.</h3>
 <p class="lead">Athletiqa is a private members club for Toronto professionals. The membership team reviews every application and replies within two weeks.</p>
-<div class="meta"><span>Under a minute</span><span>Four questions</span><span>Reply within two weeks</span></div>
+<div class="meta"><span>Reply within two weeks</span></div>
 
 <form id="af" novalidate>
 <fieldset>
@@ -529,7 +529,7 @@ document.getElementById('links').addEventListener('click',e=>{if(e.target.closes
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
 matchMedia('(min-width:1021px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
 
-/* application: written into an email on the visitor's own device; nothing is sent from this page */
+/* application: sent to members@athletiqa.com through Web3Forms; falls back to the visitor's email app. Same form as join.html: keep the two in step. */
 const TO='members@athletiqa.com';
 const f=document.getElementById('af'),done=document.getElementById('done');
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -556,14 +556,14 @@ f.addEventListener('submit',async e=>{
   err('e-social',okSoc?'':(noSoc?'Add a sentence about your training.':'Add your Instagram or LinkedIn, or tick "I don\'t use social media".'),noSoc?f.elements.background:f.elements.social);
   if(!(okName&&okEmail&&okPhone&&okSoc)){f.querySelector('[aria-invalid=true]').focus();return}
   const lines=['Athletiqa club application','',`Name: ${v('name')}`,`Email: ${v('email')}`,`Phone: ${v('phone')}`,
-    noSoc?'Social: doesn\'t use social media':`Social: ${v('social')}`,noSoc?`How I train: ${v('background')}`:null,'','Sent from athletiqa.com/apply.'].filter(l=>l!==null);
+    noSoc?'Social: doesn\'t use social media':`Social: ${v('social')}`,noSoc?`How I train: ${v('background')}`:null,'',`Sent from athletiqa.com${location.pathname.replace(/\.html$/,'')}.`].filter(l=>l!==null);
   text=lines.join('\n');
   mail=`mailto:${TO}?subject=${encodeURIComponent('Club application: '+v('name'))}&body=${encodeURIComponent(text)}`;
   go.href=mail;
   if(!/^[0-9a-f-]{36}$/i.test(KEY)){viaEmail(false);return}
   btn.disabled=true;btn.textContent='Sending\u2026';
   const data={access_key:KEY,subject:'Club application: '+v('name'),from_name:'Athletiqa apply form',name:v('name'),email:v('email'),phone:v('phone'),
-    social:noSoc?'Doesn\'t use social media':v('social'),...(noSoc?{how_i_train:v('background')}:{}),source:'athletiqa.com/apply',botcheck:f.elements.botcheck.checked};
+    social:noSoc?'Doesn\'t use social media':v('social'),...(noSoc?{how_i_train:v('background')}:{}),source:'athletiqa.com'+location.pathname.replace(/\.html$/,''),botcheck:f.elements.botcheck.checked};
   let ok=false;
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success===true}catch{}
   btn.disabled=false;btn.textContent='Send application';
