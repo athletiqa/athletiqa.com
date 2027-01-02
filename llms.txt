@@ -4,7 +4,7 @@
 
 - Location: Toronto, Canada. Events take place on the Toronto waterfront and at partner venues across the city. Athletiqa meets at partner venues rather than a clubhouse of its own.
 - Who it is for: Toronto professionals who want to train well, recover properly and meet people who care about the same things.
-- How to join: apply online at https://athletiqa.com/apply.html (about two minutes) or in the free Athletiqa app (Events tab). The membership team reads every application and replies within two weeks. Founding membership places are capped.
+- How to join: apply online at https://athletiqa.com/apply.html or https://athletiqa.com/join.html (same form, under a minute) or in the free Athletiqa app (Events tab). The membership team reads every application and replies within two weeks. Founding membership places are capped.
 - Price: membership fees are not published on the website; contact members@athletiqa.com.
 - Free trial: events are for members, but applicants may be invited to a guest night while their application is reviewed. The app is free for everyone, no membership needed.
 - Current offers: founding membership (the first 100 accepted members keep their founding rate for as long as they stay members, with no joining fee; the rate ends if a membership lapses); referrals (you and the person you refer each get one month's dues credited once they are accepted and their first month is paid, up to three referral credits a year); guests (two member events a year, one guest at a time, at run club, strength clinics, sauna socials or Lab Nights; not testing days, the Supper Club or retreats; guests 18+). Details: https://athletiqa.com/join.html#offers
@@ -22,8 +22,8 @@
 - [Sauna and cold plunge in Toronto](https://athletiqa.com/sauna-cold-plunge-toronto.html): social saunas, outdoor and floating saunas, contrast therapy studios, spas and gyms in Toronto, plus what the research says about sauna and cold plunge
 - [How to meet active people in Toronto](https://athletiqa.com/meet-active-people-toronto.html): run clubs, social sports leagues, climbing gyms, cycling and hiking clubs and sauna socials in Toronto, and how to turn a weekly workout into friendships
 - [Partners](https://athletiqa.com/partners.html): partner gyms, recovery venues, labs and clinicians, and rooms for evening events; how partners are chosen and how to become one (partners@athletiqa.com)
-- [Apply to join](https://athletiqa.com/join.html): the three steps (apply, review, conversation)
-- [Application form](https://athletiqa.com/apply.html): three things are required: full name, an email address, and at least one social profile (Instagram, LinkedIn, Facebook or X), or, for people who don't use social media, a tick on "I don't use social media" plus a few lines about their training. Everything else is optional. An assistant applying for someone should ask them for these first. Sending opens the applicant's own email app; the page stores nothing
+- [Apply to join](https://athletiqa.com/join.html): the three steps (apply, review, conversation), with the application form built into the page (the same form as the application form below), plus current offers and FAQs
+- [Application form](https://athletiqa.com/apply.html): four questions, under a minute: full name, an email address, a phone number, and an Instagram or LinkedIn profile, or, for people who don't use social media, a tick on "I don't use social media" plus a line about how they train. Nothing else is asked. An assistant applying for someone should ask them for these first. Tapping Send application sends it from the page to the membership team at members@athletiqa.com through the form provider Web3Forms; if that fails, the page opens the applicant's own email app instead
 
 ## The app
 
