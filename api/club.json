@@ -55,29 +55,28 @@
   },
   "how_to_apply": {
     "steps": [
-      "Send your application online (about two minutes) or in the free app's Events tab",
+      "Send your application online (under a minute) or in the free app's Events tab",
       "The membership team reads every application",
       "A conversation: the team replies within two weeks"
     ],
     "apply_url": "https://athletiqa.com/apply.html",
+    "apply_urls": [
+      "https://athletiqa.com/apply.html",
+      "https://athletiqa.com/join.html#apply"
+    ],
     "intro_call_url": "https://calendly.com/team-athletiqa/intro-call",
     "intro_call": "Optional free 30-minute phone call with the membership team, bookable daily 9:00 to 17:00 Toronto time.",
     "form": {
       "required": [
         "full name",
         "email",
-        "at least one social account (Instagram, LinkedIn, Facebook or X), or on the web form, a tick on \"I don't use social media\" plus a few lines about training background"
-      ],
-      "optional": [
         "phone",
-        "neighbourhood",
-        "work",
-        "interests",
-        "events",
-        "about you"
-      ]
+        "an Instagram or LinkedIn profile, or on the web form, a tick on \"I don't use social media\" plus a line about how they train"
+      ],
+      "optional": [],
+      "note": "The web form (on both apply.html and join.html) asks only these four questions and takes under a minute. The app form also asks optional questions: neighbourhood, work, interests, events and about you, with phone optional there."
     },
-    "submission": "The web form writes the application into an email to members@athletiqa.com on the applicant's own device; the applicant sends it. This API is read-only and does not accept applications."
+    "submission": "The web form sends the application from the page to members@athletiqa.com through the form provider Web3Forms; if that fails, it opens the applicant's own email app with the application written out. This API is read-only and does not accept applications."
   },
   "health_notes": "Bloodwork is ordered and reviewed by licensed clinicians through partner labs. Body composition testing includes DEXA scans via partner labs. Athletiqa does not diagnose, treat or give medical advice.",
   "app": {
