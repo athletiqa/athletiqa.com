@@ -477,7 +477,7 @@ legend+*{clear:both}
 <span class="err" id="e-phone"></span>
 <label class="f" id="soc-field"><span>Instagram or LinkedIn</span><input name="social" autocapitalize="off" spellcheck="false" placeholder="@yourname or linkedin.com/in/yourname"></label>
 <div class="chips nosoc"><label class="chip"><input type="checkbox" name="nosocial" id="nosocial" aria-controls="nosoc-note"><span>I don't use social media</span></label></div>
-<label class="f" id="nosoc-note" hidden><span>Then tell us how you train</span><textarea name="background" rows="2" placeholder="One or two lines is plenty"></textarea></label>
+<label class="f" id="nosoc-note" hidden><span>Tell us about your training</span><textarea name="background" rows="2" placeholder="A sentence on how you train, and what draws you to the club"></textarea></label>
 <span class="err" id="e-social"></span>
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 </fieldset>
@@ -553,7 +553,7 @@ f.addEventListener('submit',async e=>{
   err('e-name',okName?'':'Add your name.',f.elements.name);
   err('e-email',okEmail?'':'Add an email address the team can reply to.',f.elements.email);
   err('e-phone',okPhone?'':'Add a phone number the team can call.',f.elements.phone);
-  err('e-social',okSoc?'':(noSoc?'Add a line about how you train.':'Add your Instagram or LinkedIn, or tick "I don\'t use social media".'),noSoc?f.elements.background:f.elements.social);
+  err('e-social',okSoc?'':(noSoc?'Add a sentence about your training.':'Add your Instagram or LinkedIn, or tick "I don\'t use social media".'),noSoc?f.elements.background:f.elements.social);
   if(!(okName&&okEmail&&okPhone&&okSoc)){f.querySelector('[aria-invalid=true]').focus();return}
   const lines=['Athletiqa club application','',`Name: ${v('name')}`,`Email: ${v('email')}`,`Phone: ${v('phone')}`,
     noSoc?'Social: doesn\'t use social media':`Social: ${v('social')}`,noSoc?`How I train: ${v('background')}`:null,'','Sent from athletiqa.com/apply.'].filter(l=>l!==null);
